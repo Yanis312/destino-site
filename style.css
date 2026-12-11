@@ -757,7 +757,7 @@ html[data-theme='jour'] .vue-sombre, html[data-theme='nuit'] .vue-clair { displa
 .piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .champ { display: grid; gap: 8px; }
 .champ label { font-size: 15px; font-weight: 600; }
-.champ input {
+.champ input, .champ textarea {
   height: 54px;
   padding: 0 18px;
   border-radius: 14px;
@@ -768,8 +768,10 @@ html[data-theme='jour'] .vue-sombre, html[data-theme='nuit'] .vue-clair { displa
   box-shadow: inset 0 0 0 1px var(--trait);
   transition: box-shadow .2s, background-color .9s var(--doux);
 }
-.champ input::placeholder { color: var(--encre-2); opacity: .6; }
-.champ input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--or-3), 0 0 0 4px rgb(231 196 111 / .22); }
+.champ textarea { height: auto; min-height: 118px; padding: 14px 18px; resize: vertical; line-height: 1.5; font-size: 16px; }
+.champ .facultatif { font-weight: 500; color: var(--encre-2); }
+.champ input::placeholder, .champ textarea::placeholder { color: var(--encre-2); opacity: .6; }
+.champ textarea:focus, .champ input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--or-3), 0 0 0 4px rgb(231 196 111 / .22); }
 .champ input[aria-invalid='true'] { box-shadow: inset 0 0 0 1.5px #d4523f; }
 .demande-estimation { font-size: 15px; color: var(--encre-2); padding: 14px 16px; border-radius: 14px; background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); }
 .demande-estimation b { color: var(--encre); }

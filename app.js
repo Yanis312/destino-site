@@ -590,7 +590,8 @@ zonesSansRappel.forEach((z) => observateurRappel.observe(z))
 /* ---------- Demande de démo ---------- */
 
 const formulaire = document.querySelector('.demande')
-const champs = ['nom', 'telephone', 'cyber'].map((n) => formulaire.elements[n])
+const champs = ['nom', 'cyber', 'email', 'message'].map((n) => formulaire.elements[n])
+const obligatoires = champs.slice(0, 3)
 const etatDemande = formulaire.querySelector('.demande-etat')
 const CLE_BROUILLON = 'destino-demande'
 
@@ -608,22 +609,23 @@ const garder = () => {
 }
 champs.forEach((c) => c.addEventListener('input', () => {
   c.removeAttribute('aria-invalid')
+  if (etatDemande.classList.contains('erreur')) message('')
   garder()
 }))
 
-const telephoneValide = (t) => /^(?:\+?213|0)\s*[5-7](?:[\s.-]*\d){8}$/.test(t.trim())
+const emailValide = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim())
 const message = (texte, erreur = false) => {
   etatDemande.textContent = texte
   etatDemande.classList.toggle('erreur', erreur)
 }
 
 const texteWhatsapp = () => {
-  const [nom, tel, cyber] = champs.map((c) => c.value.trim())
+  const [nom, cyber, , mot] = champs.map((c) => c.value.trim())
   let t = 'Bonjour, je voudrais une démonstration de Destino'
   if (cyber) t += ` pour le cyber ${cyber}`
   t += '.'
   if (nom) t += ` Je suis ${nom}.`
-  if (tel) t += ` Mon numéro : ${tel}.`
+  if (mot) t += ` ${mot}`
   return t
 }
 document.querySelectorAll('[data-whatsapp]').forEach((lien) => lien.addEventListener('click', (e) => {
@@ -635,16 +637,16 @@ document.querySelectorAll('[data-whatsapp]').forEach((lien) => lien.addEventList
 
 formulaire.addEventListener('submit', async (e) => {
   e.preventDefault()
-  const vides = champs.filter((c) => !c.value.trim())
+  const vides = obligatoires.filter((c) => !c.value.trim())
   vides.forEach((c) => c.setAttribute('aria-invalid', 'true'))
   if (vides.length) {
     vides[0].focus()
-    return message('Remplissez votre nom, votre téléphone et le nom du cyber.', true)
+    return message('Remplissez votre nom, le nom du cyber et votre e-mail.', true)
   }
-  if (!telephoneValide(champs[1].value)) {
-    champs[1].setAttribute('aria-invalid', 'true')
-    champs[1].focus()
-    return message('Ce numéro ne ressemble pas à un numéro algérien. Exemple : 0550 12 34 56.', true)
+  if (!emailValide(champs[2].value)) {
+    champs[2].setAttribute('aria-invalid', 'true')
+    champs[2].focus()
+    return message('Cette adresse e-mail semble incomplète. Exemple : nom@exemple.com.', true)
   }
   if (!REGLAGES.formulaire) return message("L'envoi n'est pas encore branché. Écrivez-nous sur WhatsApp en attendant.", true)
   const bouton = formulaire.querySelector('[type=submit]')
@@ -661,8 +663,10 @@ formulaire.addEventListener('submit', async (e) => {
       subject: `Demande de démo Destino : ${donnees.cyber}`,
       from_name: 'Site Destino',
       Nom: donnees.nom,
-      Telephone: donnees.telephone,
       Cyber: donnees.cyber,
+      // « email » : la réponse part directement vers le visiteur.
+      email: donnees.email.trim(),
+      Message: donnees.message.trim() || '(pas de message)',
       Estimation: donnees.estimation,
     }
     for (const [cle, valeur] of Object.entries(champs)) envoi.append(cle, valeur ?? '')
@@ -671,7 +675,7 @@ formulaire.addEventListener('submit', async (e) => {
     if (!reponse.ok || String(retour.success) !== 'true') throw new Error(String(reponse.status))
     localStorage.removeItem(CLE_BROUILLON)
     formulaire.reset()
-    message('Demande envoyée. Nous vous rappelons au numéro indiqué pour fixer la démonstration.')
+    message('Demande envoyée. Nous vous répondons par e-mail pour fixer la démonstration.')
   } catch (err) {
     message("La demande n'est pas partie. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.", true)
   } finally {

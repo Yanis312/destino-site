@@ -27,7 +27,7 @@
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=202612110004">
+<link rel="stylesheet" href="style.css?v=202612110012">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -238,7 +238,7 @@
               <p class="verso-question">Ce prix vous plaît ? Contactez-nous, votre estimation est déjà dans le message.</p>
               <div class="verso-boutons">
                 <a class="bouton bouton-whatsapp" href="#" data-whatsapp="estimation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>WhatsApp</a>
-                <a class="bouton bouton-ligne" href="#demo">Être rappelé</a>
+                <a class="bouton bouton-ligne" href="#demo">Par e-mail</a>
               </div>
             </div>
           </div>
@@ -292,7 +292,7 @@
               <p class="verso-question">Ce prix vous plaît ? Contactez-nous, votre estimation est déjà dans le message.</p>
               <div class="verso-boutons">
                 <a class="bouton bouton-whatsapp" href="#" data-whatsapp="estimation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>WhatsApp</a>
-                <a class="bouton bouton-ligne" href="#demo">Être rappelé</a>
+                <a class="bouton bouton-ligne" href="#demo">Par e-mail</a>
               </div>
             </div>
           </div>
@@ -346,7 +346,7 @@
               <p class="verso-question">Ce prix vous plaît ? Contactez-nous, votre estimation est déjà dans le message.</p>
               <div class="verso-boutons">
                 <a class="bouton bouton-whatsapp" href="#" data-whatsapp="estimation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>WhatsApp</a>
-                <a class="bouton bouton-ligne" href="#demo">Être rappelé</a>
+                <a class="bouton bouton-ligne" href="#demo">Par e-mail</a>
               </div>
             </div>
           </div>
@@ -400,7 +400,7 @@
               <p class="verso-question">Ce prix vous plaît ? Contactez-nous, votre estimation est déjà dans le message.</p>
               <div class="verso-boutons">
                 <a class="bouton bouton-whatsapp" href="#" data-whatsapp="estimation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>WhatsApp</a>
-                <a class="bouton bouton-ligne" href="#demo">Être rappelé</a>
+                <a class="bouton bouton-ligne" href="#demo">Par e-mail</a>
               </div>
             </div>
           </div>
@@ -426,7 +426,7 @@
     <div class="demo-intro">
       <canvas class="logo-vivant demo-logo" width="480" height="480" aria-hidden="true" data-repli="img/logo/chrome-symbole-sombre.svg"></canvas>
       <h2>Voyez Destino avec vos propres démarches</h2>
-      <p>Une démonstration de 30 minutes, sur vos destinations. Laissez vos coordonnées, nous vous rappelons pour fixer le moment.</p>
+      <p>Une démonstration de 30 minutes, sur vos destinations. Laissez votre e-mail et nous vous répondons pour fixer le moment. Vous préférez le téléphone&nbsp;? Écrivez-nous sur WhatsApp.</p>
     </div>
     <form class="demande" novalidate>
       <div class="champ">
@@ -434,19 +434,23 @@
         <input id="nom" name="nom" autocomplete="name" required>
       </div>
       <div class="champ">
-        <label for="telephone">Téléphone</label>
-        <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05 / 06 / 07…" required>
-      </div>
-      <div class="champ">
         <label for="cyber">Nom du cyber</label>
         <input id="cyber" name="cyber" autocomplete="organization" required>
+      </div>
+      <div class="champ">
+        <label for="email">Votre e-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.com" required>
+      </div>
+      <div class="champ">
+        <label for="message">Votre message <span class="facultatif">(facultatif)</span></label>
+        <textarea id="message" name="message" rows="4" maxlength="1500" placeholder="Bonjour, nous voudrions voir Destino pour nos dossiers Canada. Une question : … Vous pouvez aussi nous laisser votre numéro."></textarea>
       </div>
       <p class="demande-estimation">Votre estimation&nbsp;: <b><span data-sortie="total">2&nbsp;800</span>&nbsp;DA par mois</b>, formule <span data-sortie="formule">Silver</span>. <a href="#formules" data-vers-estimation="retourner">Modifier</a></p>
       <input type="hidden" name="estimation" data-sortie="resume">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
-      <p class="demande-note">Ce que vous tapez reste sur votre appareil. Rien ne nous parvient avant que vous appuyiez sur Envoyer.</p>
+      <p class="demande-note">Ce que vous tapez reste sur votre appareil. Rien ne nous parvient avant que vous appuyiez sur le bouton.</p>
       <div class="demande-boutons">
-        <button class="bouton bouton-or" type="submit">Envoyer la demande</button>
+        <button class="bouton bouton-or" type="submit">Être recontacté par e-mail</button>
         <a class="bouton bouton-whatsapp" href="#" data-whatsapp="demande">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>
           Écrire sur WhatsApp
@@ -519,7 +523,7 @@
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
-<script src="app.js?v=202612110004" defer></script>
-<script src="logo-vivant.js?v=202612110004" defer></script>
+<script src="app.js?v=202612110012" defer></script>
+<script src="logo-vivant.js?v=202612110012" defer></script>
 </body>
 </html>
