@@ -657,6 +657,8 @@ formulaire.addEventListener('submit', async (e) => {
     if (donnees._honey) return message('Demande envoyée.')
     const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.formulaire}`, {
       method: 'POST',
+      // FormSubmit reconnaît le formulaire à l'adresse complète de la page (celle qui a été activée).
+      referrerPolicy: 'no-referrer-when-downgrade',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: `Demande de démo Destino : ${donnees.cyber}`,
