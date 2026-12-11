@@ -403,114 +403,98 @@ document.addEventListener('visibilitychange', () => {
 if (enPause) mettreEnPause(true)
 else programmer(DUREE)
 
-/* ---------- Tarifs : les formules et l'estimation ---------- */
+/* ---------- Tarifs : 4 formules, 3 licences, estimation au dos de chaque carte ---------- */
 
+// Prix par licence et par mois, en DA (décision de Yanis du 11 déc.).
 const FORMULES = {
-  essentiel: { nom: 'Essentiel', pays: 2, proprio: 1500, employe: 1000 },
-  pro: { nom: 'Pro', pays: 5, proprio: 1800, employe: 1200 },
-  illimite: { nom: 'Illimité', pays: Infinity, proprio: 2000, employe: 1500 },
+  silver: { nom: 'Silver', pays: '2 pays de destination', full: 1200, pro: 1000, basic: 800 },
+  gold: { nom: 'Gold', pays: "jusqu'à 5 pays de destination", full: 1500, pro: 1200, basic: 1000 },
+  platinum: { nom: 'Platinum', pays: "jusqu'à 10 pays de destination", full: 1800, pro: 1500, basic: 1200 },
+  diamond: { nom: 'Diamond', pays: 'pays sans limite', full: 2000, pro: 1800, basic: 1500 },
 }
-const CLE_ESTIMATION = 'destino-estimation'
+const LICENCES = ['full', 'pro', 'basic']
+const CLE_ESTIMATION = 'destino-estimation-2'
 const da = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0DA`
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')
-const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`
-const formuleConseillee = (pays) => (pays <= 2 ? 'essentiel' : pays <= 5 ? 'pro' : 'illimite')
 
-const reglages = Object.fromEntries([...document.querySelectorAll('[data-reglage]')].map((r) => [r.dataset.reglage, r]))
-let choix = null // formule choisie à la main ; sinon, celle qui convient au nombre de pays
-
+// Une seule estimation pour tout le site : la formule choisie et le nombre de licences.
+const etat = { formule: 'silver', full: 1, pro: 0, basic: 2 }
 try {
   const garde = JSON.parse(localStorage.getItem(CLE_ESTIMATION) || '{}')
-  for (const [cle, r] of Object.entries(reglages)) if (garde[cle] != null) r.value = garde[cle]
-  if (FORMULES[garde.choix]) choix = garde.choix
+  if (FORMULES[garde.formule]) etat.formule = garde.formule
+  for (const l of LICENCES) if (Number.isInteger(garde[l])) etat[l] = garde[l]
 } catch (e) {}
 
-const propre = (r) => {
-  const n = Math.round(Number(r.value))
-  return Number.isFinite(n) ? Math.min(Number(r.max), Math.max(Number(r.min), n)) : Number(r.min)
-}
-
-const estimation = () => {
-  const v = Object.fromEntries(Object.entries(reglages).map(([k, r]) => [k, propre(r)]))
-  const conseil = formuleConseillee(v.pays)
-  // Une formule plus petite que le nombre de pays n'a pas de sens : on remonte à celle qui convient.
-  const ordre = ['essentiel', 'pro', 'illimite']
-  const cle = choix && ordre.indexOf(choix) >= ordre.indexOf(conseil) ? choix : conseil
-  const f = FORMULES[cle]
-  const proprios = v.proprios * f.proprio
-  const employes = v.employes * f.employe
-  const total = proprios + employes
-  return { v, cle, conseil, f, proprios, employes, total }
-}
-
+const totalPour = (cle) => LICENCES.reduce((s, l) => s + etat[l] * FORMULES[cle][l], 0)
 const resumeEstimation = () => {
-  const e = estimation()
-  return `Mon estimation : formule ${e.f.nom}, ${pluriel(e.v.pays, 'pays', 'pays')}, ${pluriel(e.v.proprios, 'licence propriétaire', 'licences propriétaire')}, ${pluriel(e.v.employes, 'licence employé', 'licences employé')}, soit ${da(e.total)} par mois.`
+  const f = FORMULES[etat.formule]
+  return `Mon estimation : formule ${f.nom} (${f.pays}), ${etat.full} licence${etat.full > 1 ? 's' : ''} Full, ${etat.pro} Pro, ${etat.basic} Basic, soit ${da(totalPour(etat.formule))} par mois.`
 }
 const texteEstimation = () => `Bonjour, je voudrais en savoir plus sur Destino. ${resumeEstimation()}`
 
-const sorties = (nom) => document.querySelectorAll(`[data-sortie="${nom}"]`)
-const ecrire = (nom, texte) => sorties(nom).forEach((el) => {
-  if ('value' in el && el.tagName === 'INPUT') el.value = texte
+const ecrire = (nom, texte) => document.querySelectorAll(`[data-sortie="${nom}"]`).forEach((el) => {
+  if (el.tagName === 'INPUT') el.value = texte
   else if (el.textContent !== texte) el.textContent = texte
 })
 
+const borner = (champ, n) => Math.min(Number(champ.max), Math.max(Number(champ.min), Number.isFinite(n) ? Math.round(n) : Number(champ.min)))
+
 const majEstimation = () => {
-  const e = estimation()
-  document.querySelectorAll('[data-palier]').forEach((s) => s.classList.toggle('actif', s.dataset.palier === e.cle))
+  document.querySelectorAll('.formule-carte').forEach((carte) => {
+    const cle = carte.dataset.formule
+    carte.querySelector('[data-total]').textContent = nombre(totalPour(cle))
+    carte.querySelectorAll('[data-licence]').forEach((champ) => {
+      if (document.activeElement !== champ || champ.value !== '') champ.value = etat[champ.dataset.licence]
+    })
+  })
   document.querySelectorAll('[data-pas]').forEach((b) => {
     const champ = document.getElementById(b.dataset.pour)
-    b.disabled = b.dataset.pas === '-1' ? Number(champ.value) <= Number(champ.min) : Number(champ.value) >= Number(champ.max)
+    const v = etat[champ.dataset.licence]
+    b.disabled = b.dataset.pas === '-1' ? v <= Number(champ.min) : v >= Number(champ.max)
   })
-  ecrire('formule', e.f.nom)
-  ecrire('total', nombre(e.total))
-  ecrire('ligne-proprios', pluriel(e.v.proprios, 'licence propriétaire', 'licences propriétaire'))
-  ecrire('prix-proprios', da(e.proprios))
-  ecrire('ligne-employes', pluriel(e.v.employes, 'licence employé', 'licences employé'))
-  ecrire('prix-employes', da(e.employes))
-  ecrire('annee', da(e.total * 12))
+  ecrire('formule', FORMULES[etat.formule].nom)
+  ecrire('total', nombre(totalPour(etat.formule)))
   ecrire('resume', resumeEstimation())
-  const aide = document.querySelector('[data-aide="pays"]')
-  if (aide) aide.textContent = e.conseil === 'illimite'
-    ? '6 pays et plus : formule Illimité, sans limite de pays.'
-    : e.conseil === 'pro' ? 'De 3 à 5 pays : formule Pro.' : '1 ou 2 pays : formule Essentiel.'
-  document.querySelectorAll('.formule-carte').forEach((carte) => {
-    const oui = carte.dataset.formule === e.cle
-    carte.classList.toggle('conseillee', oui)
-    carte.querySelector('.carte-conseil').hidden = !oui
-    const bouton = carte.querySelector('[data-choisir]')
-    bouton.classList.toggle('bouton-or', oui)
-    bouton.classList.toggle('bouton-ligne', !oui)
-  })
-  try { localStorage.setItem(CLE_ESTIMATION, JSON.stringify({ ...e.v, choix })) } catch (err) {}
+  try { localStorage.setItem(CLE_ESTIMATION, JSON.stringify(etat)) } catch (err) {}
 }
 
-Object.values(reglages).forEach((r) => {
-  r.addEventListener('input', () => {
-    // Si l'on change le nombre de pays, la formule suit de nouveau les pays.
-    if (r.dataset.reglage === 'pays') choix = null
-    if (r.value !== '') majEstimation()
+const choisirFormule = (carte) => { etat.formule = carte.dataset.formule }
+document.querySelectorAll('[data-licence]').forEach((champ) => {
+  champ.addEventListener('input', () => {
+    if (champ.value === '') return
+    etat[champ.dataset.licence] = borner(champ, Number(champ.value))
+    choisirFormule(champ.closest('.formule-carte'))
+    majEstimation()
   })
-  // En quittant le champ, on remet un nombre valable (vide ou hors limites).
-  r.addEventListener('change', () => { r.value = propre(r); majEstimation() })
+  champ.addEventListener('change', () => {
+    etat[champ.dataset.licence] = borner(champ, Number(champ.value))
+    champ.value = etat[champ.dataset.licence]
+    majEstimation()
+  })
 })
 document.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => {
   const champ = document.getElementById(b.dataset.pour)
-  champ.value = propre(champ) + Number(b.dataset.pas)
-  champ.value = propre(champ)
-  if (champ.dataset.reglage === 'pays') choix = null
+  const l = champ.dataset.licence
+  etat[l] = borner(champ, etat[l] + Number(b.dataset.pas))
+  choisirFormule(champ.closest('.formule-carte'))
   majEstimation()
 }))
-document.querySelectorAll('[data-choisir]').forEach((b) => b.addEventListener('click', () => {
-  choix = b.dataset.choisir
-  // Choisir une formule ajuste le nombre de pays s'il dépasse ce qu'elle couvre.
-  const bornes = { essentiel: [1, 2], pro: [3, 5], illimite: [6, 99] }[choix]
-  const n = propre(reglages.pays)
-  if (n < bornes[0] || n > bornes[1]) reglages.pays.value = n < bornes[0] ? bornes[0] : bornes[1]
-  choix = null
-  majEstimation()
-  document.getElementById('estimation').scrollIntoView({ behavior: mouvementReduit ? 'auto' : 'smooth', block: 'start' })
-}))
+
+// Retourner une carte : le dos sert à l'estimation.
+const tourner = (carte, dos) => {
+  carte.classList.toggle('tournee', dos)
+  carte.querySelector('.carte-recto').inert = dos
+  carte.querySelector('.carte-verso').inert = !dos
+  if (dos) {
+    choisirFormule(carte)
+    majEstimation()
+    carte.style.setProperty('--rx', '0deg')
+    carte.style.setProperty('--ry', '0deg')
+  }
+  setTimeout(() => (dos ? carte.querySelector('.carte-verso .pas[data-pas="1"]') : carte.querySelector('[data-tourner]')).focus({ preventScroll: true }), mouvementReduit ? 0 : 450)
+}
+document.querySelectorAll('[data-tourner]').forEach((b) => b.addEventListener('click', () => tourner(b.closest('.formule-carte'), true)))
+document.querySelectorAll('[data-retourner]').forEach((b) => b.addEventListener('click', () => tourner(b.closest('.formule-carte'), false)))
 majEstimation()
 
 /* ---------- Cartes : défilement à la souris, flèches, reflet qui suit le pointeur ---------- */
@@ -557,7 +541,7 @@ addEventListener('pointerup', () => {
 if (!mouvementReduit && matchMedia('(hover: hover)').matches) {
   document.querySelectorAll('.formule-carte').forEach((carte) => {
     carte.addEventListener('pointermove', (e) => {
-      if (saisie?.bouge) return
+      if (saisie?.bouge || carte.classList.contains('tournee')) return
       const r = carte.getBoundingClientRect()
       const x = (e.clientX - r.left) / r.width
       const y = (e.clientY - r.top) / r.height
@@ -576,11 +560,11 @@ if (!mouvementReduit && matchMedia('(hover: hover)').matches) {
 /* ---------- Le rappel de l'estimation, en bas de l'écran ---------- */
 
 const rappel = document.querySelector('.rappel')
-const zonesSansRappel = [hero, document.getElementById('estimation'), document.getElementById('demo')]
+const zonesSansRappel = [hero, document.querySelector('.formules'), document.getElementById('demo')]
 const visibles = new Set()
 const observateurRappel = new IntersectionObserver((entrees) => {
   entrees.forEach((en) => (en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target)))
-  // Caché sur le héro, sur le calculateur et sur le formulaire, qui montrent déjà le prix.
+  // Caché sur le héro, sur les cartes et sur le formulaire, qui montrent déjà le prix.
   rappel.toggleAttribute('data-cache', visibles.size > 0)
 }, { threshold: 0.12 })
 zonesSansRappel.forEach((z) => observateurRappel.observe(z))
