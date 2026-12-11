@@ -3,7 +3,9 @@
 // À compléter avant la mise en ligne définitive.
 const REGLAGES = {
   whatsapp: '14389948668', // numéro au format international sans « + » ni espaces, ex. 213550000000
-  email: 'yanisgaroui1@gmail.com', // les demandes de démo arrivent à cette adresse (service FormSubmit, sans compte)
+  email: 'yanisgaroui1@gmail.com',
+  // Alias FormSubmit de cette adresse : l'adresse ne paraît pas dans l'envoi.
+  formulaire: '57602bd8ad8e96e9cfee2c95dbaf843e', // les demandes de démo arrivent à cette adresse (service FormSubmit, sans compte)
 }
 
 // [clé, ville, pays, côté du texte (g ou d), position du monument dans la photo en %, drapeau]
@@ -501,7 +503,7 @@ const allerEstimation = (retourner) => {
   const zone = document.getElementById('formules')
   const piste = zone.querySelector('.formules-piste')
   const carte = zone.querySelector(`.formule-carte[data-formule="${etat.formule}"]`)
-  const entete = document.querySelector('.barre').getBoundingClientRect().height
+  const entete = document.querySelector('.barre').getBoundingClientRect().bottom
   const haut = zone.getBoundingClientRect().top + scrollY - entete - 20
   const doux = mouvementReduit ? 'auto' : 'smooth'
   scrollTo({ top: Math.max(0, haut), behavior: doux })
@@ -653,14 +655,14 @@ formulaire.addEventListener('submit', async (e) => {
     const donnees = Object.fromEntries(new FormData(formulaire))
     // Piège à robots : ce champ caché reste vide pour une vraie personne.
     if (donnees._honey) return message('Demande envoyée.')
-    const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.email}`, {
+    const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.formulaire}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: `Demande de démo Destino : ${donnees.cyber}`,
         _template: 'table',
         Nom: donnees.nom,
-        Téléphone: donnees.telephone,
+        Telephone: donnees.telephone,
         Cyber: donnees.cyber,
         Estimation: donnees.estimation,
       }),
@@ -676,3 +678,24 @@ formulaire.addEventListener('submit', async (e) => {
     bouton.disabled = false
   }
 })
+
+// En-tête : le lien de la section où l'on se trouve passe en or.
+const liensBarre = [...document.querySelectorAll('.barre-liens a')]
+const sectionsBarre = liensBarre.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean)
+const suivreSection = new IntersectionObserver((entrees) => {
+  for (const e of entrees) {
+    if (!e.isIntersecting) continue
+    liensBarre.forEach((a) => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id))
+  }
+}, { rootMargin: '-45% 0px -50% 0px' })
+sectionsBarre.forEach((s) => suivreSection.observe(s))
+
+// Navigateurs sans « popover » : la fenêtre d'aide s'ouvre quand même.
+if (!HTMLElement.prototype.hasOwnProperty('popover')) {
+  const aide = document.getElementById('aide-licences')
+  aide.hidden = true
+  aide.classList.add('aide-secours')
+  document.querySelectorAll('[popovertarget="aide-licences"]').forEach((b) => b.addEventListener('click', () => {
+    aide.hidden = b.getAttribute('popovertargetaction') === 'hide' ? true : !aide.hidden
+  }))
+}

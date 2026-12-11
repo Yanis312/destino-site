@@ -27,7 +27,7 @@
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=202612102338">
+<link rel="stylesheet" href="style.css?v=202612102353">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -185,6 +185,7 @@
       <div><dt>Pro</dt><dd>Le superviseur. Ses dossiers, plus les pages que le propriétaire lui confie : tableau de bord, équipe, services, destinations.</dd></div>
       <div><dt>Basic</dt><dd>L'employé. Les dossiers qu'on lui confie, les messages et l'agenda.</dd></div>
     </dl>
+    <button class="bouton-aide" type="button" popovertarget="aide-licences"><span class="aide-rond" aria-hidden="true">?</span>Comparer Full, Pro et Basic</button>
 
     <div class="formules" id="formules" data-defile>
       <div class="formules-piste" tabindex="0" aria-label="Formules, faites glisser pour les voir toutes">
@@ -193,17 +194,20 @@
             <div class="carte-face carte-recto">
               <div class="carte-plaque">
                 <div class="carte-reflet" aria-hidden="true"></div>
+                <img class="plaque-embleme" src="img/logo/chrome-symbole-sombre.svg" alt="" width="30" height="30">
+                <span class="eclats" aria-hidden="true"><i></i><i></i><i></i></span>
                 <h3>Silver</h3>
                 <p class="plaque-pays">2 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;200</b>&nbsp;DA par mois</p>
               <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
               <div class="verso-tete">
                 <h3><span class="pastille" aria-hidden="true"></span>Silver</h3>
-                <button class="verso-retour" type="button" data-retourner>Retour</button>
+                <span class="verso-actions"><button class="verso-aide" type="button" popovertarget="aide-licences" aria-label="Comparer les licences">?</button><button class="verso-retour" type="button" data-retourner>Retour</button></span>
               </div>
               <p class="carte-pays">2 pays de destination</p>
             <div class="verso-ligne">
@@ -244,17 +248,20 @@
             <div class="carte-face carte-recto">
               <div class="carte-plaque">
                 <div class="carte-reflet" aria-hidden="true"></div>
+                <img class="plaque-embleme" src="img/logo/chrome-symbole-sombre.svg" alt="" width="30" height="30">
+                <span class="eclats" aria-hidden="true"><i></i><i></i><i></i></span>
                 <h3>Gold</h3>
                 <p class="plaque-pays">Jusqu'à 5 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;500</b>&nbsp;DA par mois</p>
               <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
               <div class="verso-tete">
                 <h3><span class="pastille" aria-hidden="true"></span>Gold</h3>
-                <button class="verso-retour" type="button" data-retourner>Retour</button>
+                <span class="verso-actions"><button class="verso-aide" type="button" popovertarget="aide-licences" aria-label="Comparer les licences">?</button><button class="verso-retour" type="button" data-retourner>Retour</button></span>
               </div>
               <p class="carte-pays">Jusqu'à 5 pays de destination</p>
             <div class="verso-ligne">
@@ -295,17 +302,20 @@
             <div class="carte-face carte-recto">
               <div class="carte-plaque">
                 <div class="carte-reflet" aria-hidden="true"></div>
+                <img class="plaque-embleme" src="img/logo/chrome-symbole-sombre.svg" alt="" width="30" height="30">
+                <span class="eclats" aria-hidden="true"><i></i><i></i><i></i></span>
                 <h3>Platinum</h3>
                 <p class="plaque-pays">Jusqu'à 10 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;800</b>&nbsp;DA par mois</p>
               <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
               <div class="verso-tete">
                 <h3><span class="pastille" aria-hidden="true"></span>Platinum</h3>
-                <button class="verso-retour" type="button" data-retourner>Retour</button>
+                <span class="verso-actions"><button class="verso-aide" type="button" popovertarget="aide-licences" aria-label="Comparer les licences">?</button><button class="verso-retour" type="button" data-retourner>Retour</button></span>
               </div>
               <p class="carte-pays">Jusqu'à 10 pays de destination</p>
             <div class="verso-ligne">
@@ -346,17 +356,20 @@
             <div class="carte-face carte-recto">
               <div class="carte-plaque">
                 <div class="carte-reflet" aria-hidden="true"></div>
+                <img class="plaque-embleme" src="img/logo/chrome-symbole-sombre.svg" alt="" width="30" height="30">
+                <span class="eclats" aria-hidden="true"><i></i><i></i><i></i></span>
                 <h3>Diamond</h3>
                 <p class="plaque-pays">Pays sans limite</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>2&nbsp;000</b>&nbsp;DA par mois</p>
               <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
               <div class="verso-tete">
                 <h3><span class="pastille" aria-hidden="true"></span>Diamond</h3>
-                <button class="verso-retour" type="button" data-retourner>Retour</button>
+                <span class="verso-actions"><button class="verso-aide" type="button" popovertarget="aide-licences" aria-label="Comparer les licences">?</button><button class="verso-retour" type="button" data-retourner>Retour</button></span>
               </div>
               <p class="carte-pays">Pays sans limite</p>
             <div class="verso-ligne">
@@ -444,6 +457,35 @@
   </section>
 </main>
 
+<div class="aide-licences" id="aide-licences" popover aria-labelledby="aide-titre">
+  <div class="aide-tete">
+    <h3 id="aide-titre">Full, Pro ou Basic&nbsp;?</h3>
+    <button class="aide-fermer" type="button" popovertarget="aide-licences" popovertargetaction="hide" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="aide-intro">Chaque personne qui se connecte a sa licence. Elle décide de ce que la personne voit et peut faire.</p>
+  <div class="aide-defile">
+    <table class="aide-table">
+      <thead>
+        <tr><td></td><th scope="col">Full<small>Propriétaire</small></th><th scope="col">Pro<small>Superviseur</small></th><th scope="col">Basic<small>Employé</small></th></tr>
+      </thead>
+      <tbody>
+          <tr><th scope="row">Dossiers des étudiants</th><td>Tous</td><td>Les siens</td><td>Ceux qu'on lui confie</td></tr>
+          <tr><th scope="row">Messages et agenda</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td></tr>
+          <tr><th scope="row">Tableau de bord du cyber</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Équipe et licences</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Services et destinations</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Démarches et apparence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Journal des actions</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Abonnement</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="non" role="img" aria-label="Non"></span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="aide-pied">« Si confié » : le propriétaire choisit les pages de chaque Pro, et peut les changer à tout moment.</p>
+</div>
+
+
 <footer class="pied">
   <div class="pied-haut">
     <a class="marque" href="#" aria-label="Destino, haut de page">
@@ -477,7 +519,7 @@
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
-<script src="app.js?v=202612102338" defer></script>
-<script src="logo-vivant.js?v=202612102338" defer></script>
+<script src="app.js?v=202612102353" defer></script>
+<script src="logo-vivant.js?v=202612102353" defer></script>
 </body>
 </html>
