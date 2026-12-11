@@ -3,9 +3,8 @@
 // À compléter avant la mise en ligne définitive.
 const REGLAGES = {
   whatsapp: '14389948668', // numéro au format international sans « + » ni espaces, ex. 213550000000
-  email: 'yanisgaroui1@gmail.com',
-  // Alias FormSubmit de cette adresse : l'adresse ne paraît pas dans l'envoi.
-  formulaire: '57602bd8ad8e96e9cfee2c95dbaf843e', // les demandes de démo arrivent à cette adresse (service FormSubmit, sans compte)
+  // Clé publique Web3Forms : les demandes de démo arrivent dans la boîte mail liée à cette clé.
+  formulaire: 'bf652967-dfe0-4e6a-86b6-8bee3656f239',
 }
 
 // [clé, ville, pays, côté du texte (g ou d), position du monument dans la photo en %, drapeau]
@@ -647,7 +646,7 @@ formulaire.addEventListener('submit', async (e) => {
     champs[1].focus()
     return message('Ce numéro ne ressemble pas à un numéro algérien. Exemple : 0550 12 34 56.', true)
   }
-  if (!REGLAGES.email) return message("L'envoi n'est pas encore branché. Écrivez-nous sur WhatsApp en attendant.", true)
+  if (!REGLAGES.formulaire) return message("L'envoi n'est pas encore branché. Écrivez-nous sur WhatsApp en attendant.", true)
   const bouton = formulaire.querySelector('[type=submit]')
   bouton.disabled = true
   message('Envoi en cours…')
@@ -655,14 +654,13 @@ formulaire.addEventListener('submit', async (e) => {
     const donnees = Object.fromEntries(new FormData(formulaire))
     // Piège à robots : ce champ caché reste vide pour une vraie personne.
     if (donnees._honey) return message('Demande envoyée.')
-    const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.formulaire}`, {
+    const reponse = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      // FormSubmit reconnaît le formulaire à l'adresse complète de la page (celle qui a été activée).
-      referrerPolicy: 'no-referrer-when-downgrade',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: `Demande de démo Destino : ${donnees.cyber}`,
-        _template: 'table',
+        access_key: REGLAGES.formulaire,
+        subject: `Demande de démo Destino : ${donnees.cyber}`,
+        from_name: 'Site Destino',
         Nom: donnees.nom,
         Telephone: donnees.telephone,
         Cyber: donnees.cyber,
