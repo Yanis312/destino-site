@@ -425,8 +425,13 @@ try {
   if (FORMULES[garde.choix]) choix = garde.choix
 } catch (e) {}
 
+const propre = (r) => {
+  const n = Math.round(Number(r.value))
+  return Number.isFinite(n) ? Math.min(Number(r.max), Math.max(Number(r.min), n)) : Number(r.min)
+}
+
 const estimation = () => {
-  const v = Object.fromEntries(Object.entries(reglages).map(([k, r]) => [k, Number(r.value)]))
+  const v = Object.fromEntries(Object.entries(reglages).map(([k, r]) => [k, propre(r)]))
   const conseil = formuleConseillee(v.pays)
   // Une formule plus petite que le nombre de pays n'a pas de sens : on remonte à celle qui convient.
   const ordre = ['essentiel', 'pro', 'illimite']
@@ -440,7 +445,7 @@ const estimation = () => {
 
 const resumeEstimation = () => {
   const e = estimation()
-  return `Mon estimation : formule ${e.f.nom}, ${pluriel(e.v.pays, 'pays', 'pays')}, ${pluriel(e.v.proprios, 'propriétaire', 'propriétaires')}, ${pluriel(e.v.employes, 'employé', 'employés')}, ${e.v.etudiants} étudiants, soit ${da(e.total)} par mois.`
+  return `Mon estimation : formule ${e.f.nom}, ${pluriel(e.v.pays, 'pays', 'pays')}, ${pluriel(e.v.proprios, 'licence propriétaire', 'licences propriétaire')}, ${pluriel(e.v.employes, 'licence employé', 'licences employé')}, soit ${da(e.total)} par mois.`
 }
 const texteEstimation = () => `Bonjour, je voudrais en savoir plus sur Destino. ${resumeEstimation()}`
 
@@ -452,19 +457,18 @@ const ecrire = (nom, texte) => sorties(nom).forEach((el) => {
 
 const majEstimation = () => {
   const e = estimation()
-  for (const [k, r] of Object.entries(reglages)) {
-    const pct = ((r.value - r.min) / (r.max - r.min)) * 100
-    r.style.setProperty('--p', `${pct}%`)
-    document.querySelectorAll(`[data-valeur="${k}"]`).forEach((o) => { o.textContent = r.value })
-  }
+  document.querySelectorAll('[data-palier]').forEach((s) => s.classList.toggle('actif', s.dataset.palier === e.cle))
+  document.querySelectorAll('[data-pas]').forEach((b) => {
+    const champ = document.getElementById(b.dataset.pour)
+    b.disabled = b.dataset.pas === '-1' ? Number(champ.value) <= Number(champ.min) : Number(champ.value) >= Number(champ.max)
+  })
   ecrire('formule', e.f.nom)
   ecrire('total', nombre(e.total))
-  ecrire('ligne-proprios', pluriel(e.v.proprios, 'propriétaire', 'propriétaires'))
+  ecrire('ligne-proprios', pluriel(e.v.proprios, 'licence propriétaire', 'licences propriétaire'))
   ecrire('prix-proprios', da(e.proprios))
-  ecrire('ligne-employes', pluriel(e.v.employes, 'employé', 'employés'))
+  ecrire('ligne-employes', pluriel(e.v.employes, 'licence employé', 'licences employé'))
   ecrire('prix-employes', da(e.employes))
   ecrire('annee', da(e.total * 12))
-  ecrire('par-etudiant', `${da(e.total / e.v.etudiants)} par mois`)
   ecrire('resume', resumeEstimation())
   const aide = document.querySelector('[data-aide="pays"]')
   if (aide) aide.textContent = e.conseil === 'illimite'
@@ -481,16 +485,29 @@ const majEstimation = () => {
   try { localStorage.setItem(CLE_ESTIMATION, JSON.stringify({ ...e.v, choix })) } catch (err) {}
 }
 
-Object.values(reglages).forEach((r) => r.addEventListener('input', () => {
-  // Si l'on bouge le nombre de pays, la formule suit de nouveau les pays.
-  if (r.dataset.reglage === 'pays') choix = null
+Object.values(reglages).forEach((r) => {
+  r.addEventListener('input', () => {
+    // Si l'on change le nombre de pays, la formule suit de nouveau les pays.
+    if (r.dataset.reglage === 'pays') choix = null
+    if (r.value !== '') majEstimation()
+  })
+  // En quittant le champ, on remet un nombre valable (vide ou hors limites).
+  r.addEventListener('change', () => { r.value = propre(r); majEstimation() })
+})
+document.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => {
+  const champ = document.getElementById(b.dataset.pour)
+  champ.value = propre(champ) + Number(b.dataset.pas)
+  champ.value = propre(champ)
+  if (champ.dataset.reglage === 'pays') choix = null
   majEstimation()
 }))
 document.querySelectorAll('[data-choisir]').forEach((b) => b.addEventListener('click', () => {
   choix = b.dataset.choisir
   // Choisir une formule ajuste le nombre de pays s'il dépasse ce qu'elle couvre.
-  const max = FORMULES[choix].pays
-  if (Number(reglages.pays.value) > max) reglages.pays.value = max
+  const bornes = { essentiel: [1, 2], pro: [3, 5], illimite: [6, 99] }[choix]
+  const n = propre(reglages.pays)
+  if (n < bornes[0] || n > bornes[1]) reglages.pays.value = n < bornes[0] ? bornes[0] : bornes[1]
+  choix = null
   majEstimation()
   document.getElementById('estimation').scrollIntoView({ behavior: mouvementReduit ? 'auto' : 'smooth', block: 'start' })
 }))

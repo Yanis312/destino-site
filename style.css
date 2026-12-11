@@ -583,49 +583,39 @@ html[data-theme='jour'] .vue-sombre, html[data-theme='nuit'] .vue-clair { displa
   scroll-margin-top: 90px;
 }
 .calcul-reglages h3 { font: 600 clamp(30px, 3.2vw, 42px)/1.08 var(--titre); margin-bottom: 30px; max-width: 18ch; }
-.reglage { padding: 20px 0; border-top: 1px solid var(--trait); }
-.reglage-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.reglage-tete label { font-weight: 600; }
-.reglage output { font: 600 34px/1 var(--titre); color: var(--encre); font-variant-numeric: lining-nums tabular-nums; min-width: 2ch; text-align: right; }
-.reglage-aide { margin-top: 10px; font-size: 14px; color: var(--or-texte); font-weight: 600; min-height: 1.4em; }
-
-input[type='range'] {
-  --p: 50%;
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 28px;
-  background: transparent;
-  cursor: pointer;
-}
-input[type='range']::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--or-3), var(--or-2)) 0 / var(--p) 100% no-repeat, var(--trait);
-}
-input[type='range']::-moz-range-track { height: 6px; border-radius: 6px; background: var(--trait); }
-input[type='range']::-moz-range-progress { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--or-3), var(--or-2)); }
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
-  margin-top: -10px;
-  border-radius: 50%;
-  background: var(--chrome);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 0 0 1px rgb(120 84 20 / .4), 0 4px 10px rgb(120 84 20 / .4);
-  transition: transform .2s var(--ressort);
-}
-input[type='range']:active::-webkit-slider-thumb { transform: scale(1.15); }
-input[type='range']::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
+.reglage { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; border-top: 1px solid var(--trait); }
+.reglage-texte label { font-weight: 600; font-size: 17px; }
+.reglage-texte p { margin-top: 4px; font-size: 14px; color: var(--encre-2); }
+.compteur-nombre { display: flex; align-items: center; gap: 6px; flex: none; padding: 5px; border-radius: 999px; background: var(--fond-2); box-shadow: inset 0 0 0 1px var(--trait); }
+.compteur-nombre input {
+  width: 3.2ch;
   border: 0;
-  border-radius: 50%;
-  background: var(--chrome);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 0 0 1px rgb(120 84 20 / .4), 0 4px 10px rgb(120 84 20 / .4);
+  background: none;
+  text-align: center;
+  font: 600 32px/1 var(--titre);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--encre);
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
-input[type='range']:focus-visible { outline: none; }
-input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(231 196 111 / .35), 0 4px 10px rgb(120 84 20 / .4); }
+.compteur-nombre input::-webkit-inner-spin-button, .compteur-nombre input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.compteur-nombre input:focus-visible { outline: 2px solid var(--or-2); outline-offset: 4px; border-radius: 8px; }
+.pas {
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  color: #3a2a08;
+  background: var(--chrome);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 4px 10px -4px rgb(120 84 20 / .6);
+  transition: transform .2s var(--ressort), opacity .2s;
+}
+.pas:active { transform: scale(.9); }
+.pas[disabled] { opacity: .35; cursor: default; }
+.pas svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.paliers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: -6px 0 18px; }
+.paliers span { padding: 10px 12px; border-radius: 12px; font-size: 13px; color: var(--encre-2); background: var(--fond-2); box-shadow: inset 0 0 0 1px var(--trait); transition: background-color .3s, color .3s, box-shadow .3s; }
+.paliers b { display: block; font-size: 14px; color: var(--encre); }
+.paliers span.actif { color: #3a2a08; background: var(--chrome); box-shadow: 0 8px 18px -10px rgb(150 104 26 / .8); }
+.paliers span.actif b { color: #1d1505; }
 
 .calcul-resultat {
   position: sticky;

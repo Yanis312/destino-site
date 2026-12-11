@@ -224,21 +224,33 @@
       <div class="calcul-reglages">
         <h3>Estimez le prix pour votre cyber</h3>
         <div class="reglage">
-          <div class="reglage-tete"><label for="c-pays">Pays de destination que vous traitez</label><output for="c-pays" data-valeur="pays">3</output></div>
-          <input id="c-pays" type="range" min="1" max="10" step="1" value="3" data-reglage="pays">
-          <p class="reglage-aide" data-aide="pays"></p>
+          <div class="reglage-texte"><label for="c-pays">Pays de destination</label><p>Le nombre de pays où vous envoyez des étudiants.</p></div>
+          <div class="compteur-nombre">
+            <button class="pas" type="button" data-pas="-1" data-pour="c-pays" aria-label="Moins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <input id="c-pays" type="number" inputmode="numeric" min="1" max="99" step="1" value="3" data-reglage="pays">
+            <button class="pas" type="button" data-pas="1" data-pour="c-pays" aria-label="Plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+          </div>
+        </div>
+        <div class="paliers" aria-hidden="true">
+          <span data-palier="essentiel"><b>Essentiel</b> 1 ou 2 pays</span>
+          <span data-palier="pro"><b>Pro</b> 3 à 5 pays</span>
+          <span data-palier="illimite"><b>Illimité</b> 6 et plus</span>
         </div>
         <div class="reglage">
-          <div class="reglage-tete"><label for="c-proprios">Propriétaires</label><output for="c-proprios" data-valeur="proprios">1</output></div>
-          <input id="c-proprios" type="range" min="1" max="3" step="1" value="1" data-reglage="proprios">
+          <div class="reglage-texte"><label for="c-proprios">Licences propriétaire</label><p>Vous, et un associé si vous en avez un.</p></div>
+          <div class="compteur-nombre">
+            <button class="pas" type="button" data-pas="-1" data-pour="c-proprios" aria-label="Moins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <input id="c-proprios" type="number" inputmode="numeric" min="1" max="5" step="1" value="1" data-reglage="proprios">
+            <button class="pas" type="button" data-pas="1" data-pour="c-proprios" aria-label="Plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+          </div>
         </div>
         <div class="reglage">
-          <div class="reglage-tete"><label for="c-employes">Employés qui suivent des dossiers</label><output for="c-employes" data-valeur="employes">2</output></div>
-          <input id="c-employes" type="range" min="0" max="20" step="1" value="2" data-reglage="employes">
-        </div>
-        <div class="reglage">
-          <div class="reglage-tete"><label for="c-etudiants">Étudiants suivis en même temps</label><output for="c-etudiants" data-valeur="etudiants">30</output></div>
-          <input id="c-etudiants" type="range" min="5" max="300" step="5" value="30" data-reglage="etudiants">
+          <div class="reglage-texte"><label for="c-employes">Licences employé</label><p>Une par employé qui suit des dossiers.</p></div>
+          <div class="compteur-nombre">
+            <button class="pas" type="button" data-pas="-1" data-pour="c-employes" aria-label="Moins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <input id="c-employes" type="number" inputmode="numeric" min="0" max="99" step="1" value="2" data-reglage="employes">
+            <button class="pas" type="button" data-pas="1" data-pour="c-employes" aria-label="Plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+          </div>
         </div>
       </div>
       <div class="calcul-resultat" aria-live="polite">
@@ -248,7 +260,6 @@
           <div><dt data-sortie="ligne-proprios">1 propriétaire</dt><dd data-sortie="prix-proprios">1&nbsp;800 DA</dd></div>
           <div><dt data-sortie="ligne-employes">2 employés</dt><dd data-sortie="prix-employes">2&nbsp;400 DA</dd></div>
           <div><dt>Sur une année</dt><dd data-sortie="annee">50&nbsp;400 DA</dd></div>
-          <div><dt>Par étudiant suivi</dt><dd data-sortie="par-etudiant">140 DA par mois</dd></div>
         </dl>
         <div class="resultat-boutons">
           <a class="bouton bouton-or" href="#demo">Demander une démo</a>
