@@ -27,7 +27,7 @@
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612102338">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,7 +86,7 @@
     <p>Destino réunit les pièces, les étapes, les échéances et les messages de vos étudiants. Ils suivent leur dossier sur leur téléphone. Vous voyez tout votre cyber d'un coup d'œil.</p>
     <div class="hero-boutons">
       <a class="bouton bouton-or" href="#demo">Demander une démo</a>
-      <a class="bouton bouton-perle" href="#tarifs">Estimer mon prix</a>
+      <a class="bouton bouton-perle" href="#formules" data-vers-estimation>Estimer mon prix</a>
     </div>
     <p class="hero-prix">À partir de <b>1&nbsp;200&nbsp;DA</b> par mois, l'espace des étudiants compris.</p>
   </div>
@@ -186,21 +186,18 @@
       <div><dt>Basic</dt><dd>L'employé. Les dossiers qu'on lui confie, les messages et l'agenda.</dd></div>
     </dl>
 
-    <div class="formules" data-defile>
+    <div class="formules" id="formules" data-defile>
       <div class="formules-piste" tabindex="0" aria-label="Formules, faites glisser pour les voir toutes">
         <article class="formule-carte" data-formule="silver">
           <div class="carte-interieur">
             <div class="carte-face carte-recto">
-              <div class="carte-reflet" aria-hidden="true"></div>
-              <h3><span class="pastille" aria-hidden="true"></span>Silver</h3>
-              <p class="carte-pays">2 pays de destination</p>
-              <p class="carte-prix">À partir de <b>1&nbsp;200</b>&nbsp;DA <span>par mois</span></p>
-              <ul class="carte-licences">
-                <li><b>Full</b><span>1&nbsp;200&nbsp;DA</span></li>
-                <li><b>Pro</b><span>1&nbsp;000&nbsp;DA</span></li>
-                <li><b>Basic</b><span>800&nbsp;DA</span></li>
-              </ul>
-              <p class="carte-note">Par licence et par mois. L'espace des étudiants est compris.</p>
+              <div class="carte-plaque">
+                <div class="carte-reflet" aria-hidden="true"></div>
+                <h3>Silver</h3>
+                <p class="plaque-pays">2 pays de destination</p>
+              </div>
+              <p class="carte-prix"><span>À partir de</span><b>1&nbsp;200</b>&nbsp;DA par mois</p>
+              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
@@ -245,16 +242,13 @@
         <article class="formule-carte" data-formule="gold">
           <div class="carte-interieur">
             <div class="carte-face carte-recto">
-              <div class="carte-reflet" aria-hidden="true"></div>
-              <h3><span class="pastille" aria-hidden="true"></span>Gold</h3>
-              <p class="carte-pays">Jusqu'à 5 pays de destination</p>
-              <p class="carte-prix">À partir de <b>1&nbsp;500</b>&nbsp;DA <span>par mois</span></p>
-              <ul class="carte-licences">
-                <li><b>Full</b><span>1&nbsp;500&nbsp;DA</span></li>
-                <li><b>Pro</b><span>1&nbsp;200&nbsp;DA</span></li>
-                <li><b>Basic</b><span>1&nbsp;000&nbsp;DA</span></li>
-              </ul>
-              <p class="carte-note">Par licence et par mois. L'espace des étudiants est compris.</p>
+              <div class="carte-plaque">
+                <div class="carte-reflet" aria-hidden="true"></div>
+                <h3>Gold</h3>
+                <p class="plaque-pays">Jusqu'à 5 pays de destination</p>
+              </div>
+              <p class="carte-prix"><span>À partir de</span><b>1&nbsp;500</b>&nbsp;DA par mois</p>
+              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
@@ -299,16 +293,13 @@
         <article class="formule-carte" data-formule="platinum">
           <div class="carte-interieur">
             <div class="carte-face carte-recto">
-              <div class="carte-reflet" aria-hidden="true"></div>
-              <h3><span class="pastille" aria-hidden="true"></span>Platinum</h3>
-              <p class="carte-pays">Jusqu'à 10 pays de destination</p>
-              <p class="carte-prix">À partir de <b>1&nbsp;800</b>&nbsp;DA <span>par mois</span></p>
-              <ul class="carte-licences">
-                <li><b>Full</b><span>1&nbsp;800&nbsp;DA</span></li>
-                <li><b>Pro</b><span>1&nbsp;500&nbsp;DA</span></li>
-                <li><b>Basic</b><span>1&nbsp;200&nbsp;DA</span></li>
-              </ul>
-              <p class="carte-note">Par licence et par mois. L'espace des étudiants est compris.</p>
+              <div class="carte-plaque">
+                <div class="carte-reflet" aria-hidden="true"></div>
+                <h3>Platinum</h3>
+                <p class="plaque-pays">Jusqu'à 10 pays de destination</p>
+              </div>
+              <p class="carte-prix"><span>À partir de</span><b>1&nbsp;800</b>&nbsp;DA par mois</p>
+              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
@@ -353,16 +344,13 @@
         <article class="formule-carte" data-formule="diamond">
           <div class="carte-interieur">
             <div class="carte-face carte-recto">
-              <div class="carte-reflet" aria-hidden="true"></div>
-              <h3><span class="pastille" aria-hidden="true"></span>Diamond</h3>
-              <p class="carte-pays">Pays sans limite</p>
-              <p class="carte-prix">À partir de <b>2&nbsp;000</b>&nbsp;DA <span>par mois</span></p>
-              <ul class="carte-licences">
-                <li><b>Full</b><span>2&nbsp;000&nbsp;DA</span></li>
-                <li><b>Pro</b><span>1&nbsp;800&nbsp;DA</span></li>
-                <li><b>Basic</b><span>1&nbsp;500&nbsp;DA</span></li>
-              </ul>
-              <p class="carte-note">Par licence et par mois. L'espace des étudiants est compris.</p>
+              <div class="carte-plaque">
+                <div class="carte-reflet" aria-hidden="true"></div>
+                <h3>Diamond</h3>
+                <p class="plaque-pays">Pays sans limite</p>
+              </div>
+              <p class="carte-prix"><span>À partir de</span><b>2&nbsp;000</b>&nbsp;DA par mois</p>
+              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
             <div class="carte-face carte-verso" inert>
@@ -440,7 +428,7 @@
         <label for="cyber">Nom du cyber</label>
         <input id="cyber" name="cyber" autocomplete="organization" required>
       </div>
-      <p class="demande-estimation">Votre estimation&nbsp;: <b><span data-sortie="total">2&nbsp;800</span>&nbsp;DA par mois</b>, formule <span data-sortie="formule">Silver</span>. <a href="#tarifs">Modifier</a></p>
+      <p class="demande-estimation">Votre estimation&nbsp;: <b><span data-sortie="total">2&nbsp;800</span>&nbsp;DA par mois</b>, formule <span data-sortie="formule">Silver</span>. <a href="#formules" data-vers-estimation="retourner">Modifier</a></p>
       <input type="hidden" name="estimation" data-sortie="resume">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
       <p class="demande-note">Ce que vous tapez reste sur votre appareil. Rien ne nous parvient avant que vous appuyiez sur Envoyer.</p>
@@ -484,12 +472,12 @@
 </footer>
 
 <aside class="rappel" aria-label="Votre estimation" data-cache>
-  <p class="rappel-texte"><span>Votre estimation</span> <b><span data-sortie="total">2&nbsp;800</span>&nbsp;DA</b> par mois</p>
-  <a class="bouton bouton-or bouton-petit" href="#tarifs">Ajuster</a>
+  <p class="rappel-texte"><span>Votre estimation</span> <b><span data-sortie="total">2&nbsp;800</span>&nbsp;DA</b><span class="rappel-mois"> par mois</span></p>
+  <a class="bouton bouton-or bouton-petit" href="#formules" data-vers-estimation="retourner">Ajuster</a>
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
-<script src="app.js" defer></script>
-<script src="logo-vivant.js" defer></script>
+<script src="app.js?v=202612102338" defer></script>
+<script src="logo-vivant.js?v=202612102338" defer></script>
 </body>
 </html>

@@ -495,6 +495,23 @@ const tourner = (carte, dos) => {
 }
 document.querySelectorAll('[data-tourner]').forEach((b) => b.addEventListener('click', () => tourner(b.closest('.formule-carte'), true)))
 document.querySelectorAll('[data-retourner]').forEach((b) => b.addEventListener('click', () => tourner(b.closest('.formule-carte'), false)))
+
+// Aller à l'estimation : la page se pose pile sous l'en-tête, sur la carte de la formule choisie.
+const allerEstimation = (retourner) => {
+  const zone = document.getElementById('formules')
+  const piste = zone.querySelector('.formules-piste')
+  const carte = zone.querySelector(`.formule-carte[data-formule="${etat.formule}"]`)
+  const entete = document.querySelector('.barre').getBoundingClientRect().height
+  const haut = zone.getBoundingClientRect().top + scrollY - entete - 20
+  const doux = mouvementReduit ? 'auto' : 'smooth'
+  scrollTo({ top: Math.max(0, haut), behavior: doux })
+  piste.scrollTo({ left: carte.offsetLeft - piste.offsetLeft - parseFloat(getComputedStyle(piste).paddingLeft), behavior: doux })
+  if (retourner && !carte.classList.contains('tournee')) setTimeout(() => tourner(carte, true), mouvementReduit ? 0 : 650)
+}
+document.querySelectorAll('[data-vers-estimation]').forEach((lien) => lien.addEventListener('click', (e) => {
+  e.preventDefault()
+  allerEstimation(lien.dataset.versEstimation === 'retourner')
+}))
 majEstimation()
 
 /* ---------- Cartes : défilement à la souris, flèches, reflet qui suit le pointeur ---------- */
