@@ -654,19 +654,19 @@ formulaire.addEventListener('submit', async (e) => {
     const donnees = Object.fromEntries(new FormData(formulaire))
     // Piège à robots : ce champ caché reste vide pour une vraie personne.
     if (donnees._honey) return message('Demande envoyée.')
-    const reponse = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: REGLAGES.formulaire,
-        subject: `Demande de démo Destino : ${donnees.cyber}`,
-        from_name: 'Site Destino',
-        Nom: donnees.nom,
-        Telephone: donnees.telephone,
-        Cyber: donnees.cyber,
-        Estimation: donnees.estimation,
-      }),
-    })
+    // Envoi en FormData : requête simple, sans contrôle CORS préalable.
+    const envoi = new FormData()
+    const champs = {
+      access_key: REGLAGES.formulaire,
+      subject: `Demande de démo Destino : ${donnees.cyber}`,
+      from_name: 'Site Destino',
+      Nom: donnees.nom,
+      Telephone: donnees.telephone,
+      Cyber: donnees.cyber,
+      Estimation: donnees.estimation,
+    }
+    for (const [cle, valeur] of Object.entries(champs)) envoi.append(cle, valeur ?? '')
+    const reponse = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: envoi })
     const retour = await reponse.json().catch(() => ({}))
     if (!reponse.ok || String(retour.success) !== 'true') throw new Error(String(reponse.status))
     localStorage.removeItem(CLE_BROUILLON)
