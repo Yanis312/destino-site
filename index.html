@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr" data-theme="jour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destino, le suivi des dossiers d'études et de visa pour les cybers</title>
+<meta name="description" content="Destino aide les cybers et agences d'études en Algérie à suivre chaque dossier d'études et de visa : pièces, étapes, échéances et messages, de la première pièce jusqu'au départ.">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:title" content="Destino, le dossier jusqu'au départ">
+<meta property="og:description" content="Le suivi des dossiers d'études et de visa pour les cybers, pour toutes vos destinations.">
+<meta property="og:image" content="img/villes/paris-jour-1920.webp">
+<link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+  // Avant l'affichage : le mode choisi la dernière fois, sinon celui du téléphone.
+  try {
+    const m = localStorage.getItem('destino-mode')
+    const nuit = m ? m === 'nuit' : matchMedia('(prefers-color-scheme: dark)').matches
+    document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Destino",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "fr",
+  "description": "Logiciel de suivi des dossiers d'études et de visa pour les cybers et agences d'études en Algérie.",
+  "areaServed": "DZ",
+  "creator": [{"@type": "Person", "name": "Sidali Hemdane"}, {"@type": "Person", "name": "Yanis Garoui"}]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icone-whatsapp" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="#" aria-label="Destino, haut de page">
+    <img class="marque-symbole" src="img/logo/chrome-symbole-sombre.svg" alt="" width="34" height="34">
+    <span>Destino</span>
+  </a>
+  <nav class="barre-liens" aria-label="Navigation principale">
+    <a href="#fonctionnement">Comment ça marche</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#confiance">Sécurité</a>
+  </nav>
+  <div class="barre-actions">
+    <div class="veilleuse" data-etat="jour"></div>
+    <a class="bouton bouton-or bouton-petit" href="#demo">Demander une démo</a>
+  </div>
+</header>
+
+<section class="hero" aria-label="Destinations d'études">
+  <div class="hero-scene" aria-hidden="true">
+    <div class="ville-photo visible" data-ville="paris">
+      <img class="photo-jour" alt="" fetchpriority="high" sizes="100vw"
+        src="img/villes/paris-jour-1920.webp"
+        srcset="img/villes/paris-jour-960.webp 960w, img/villes/paris-jour-1920.webp 1920w">
+      <img class="photo-nuit" alt="" sizes="100vw"
+        src="img/villes/paris-nuit-1920.webp"
+        srcset="img/villes/paris-nuit-960.webp 960w, img/villes/paris-nuit-1920.webp 1920w">
+    </div>
+    <div class="ville-photo" data-ville="">
+      <img class="photo-jour" alt="" sizes="100vw" decoding="async">
+      <img class="photo-nuit" alt="" sizes="100vw" decoding="async">
+    </div>
+    <div class="soleil"></div>
+      <div class="lune"></div>
+  </div>
+  <div class="hero-voile" aria-hidden="true"></div>
+
+  <div class="hero-texte">
+    <h1>Chaque dossier d'études et de visa, suivi jusqu'au départ.</h1>
+    <p>Destino réunit les pièces, les étapes, les échéances et les messages de vos étudiants. Ils suivent leur dossier sur leur téléphone. Vous voyez tout votre cyber d'un coup d'œil.</p>
+    <div class="hero-boutons">
+      <a class="bouton bouton-or" href="#demo">Demander une démo</a>
+      <a class="bouton bouton-perle" href="#estimation">Estimer mon prix</a>
+    </div>
+    <p class="hero-prix">À partir de <b>1&nbsp;500&nbsp;DA</b> par mois pour le propriétaire, l'espace des étudiants compris.</p>
+  </div>
+
+  <div class="hero-destination">
+    <p class="trajet" aria-hidden="true">
+      <span>Alger</span>
+      <svg class="trajet-ligne" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M6 10H394"/><circle cx="6" cy="10" r="4"/></svg>
+    </p>
+    <p class="ville" aria-label="France, Paris"><span class="ville-drapeau" aria-hidden="true" style="background-image: url(img/drapeaux/fr.svg)"></span><span class="ville-pays">France</span> <span class="ville-nom">Paris</span></p>
+  </div>
+
+  <div class="hero-commandes">
+    <p class="compteur"><span class="compteur-actuel">1</span> sur <span class="compteur-total">10</span></p>
+    <button class="rond" type="button" data-sens="-1" aria-label="Ville précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+    </button>
+    <button class="rond pause" type="button" aria-pressed="false" aria-label="Mettre en pause le défilement des villes">
+      <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="icone-lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9-5.5z"/></svg>
+    </button>
+    <button class="rond" type="button" data-sens="1" aria-label="Ville suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="progression" aria-hidden="true"><span></span></div>
+</section>
+
+<main id="contenu">
+  <section class="probleme">
+    <h2>Quand un cyber grandit, le suivi des dossiers prend toute la journée.</h2>
+    <ul class="probleme-liste">
+      <li><strong>Des pièces partout.</strong> Passeports, relevés et attestations arrivent par WhatsApp, par e-mail ou sur une clé USB. Il faut les retrouver au moment du dépôt.</li>
+      <li><strong>Des dates notées à la main.</strong> Un dépôt Campus France, une admission, un rendez-vous de visa&nbsp;: une date ratée peut coûter une année à l'étudiant.</li>
+      <li><strong>Le téléphone qui sonne sans arrêt.</strong> «&nbsp;Mon dossier en est où&nbsp;?&nbsp;» revient dix fois par jour, pour chaque étudiant.</li>
+      <li><strong>Un employé absent, des dossiers bloqués.</strong> Personne d'autre ne sait où il en était, ni ce qu'il avait promis à l'étudiant.</li>
+    </ul>
+  </section>
+
+  <section class="fonctionnement" id="fonctionnement">
+    <h2>Comment ça marche</h2>
+    <div class="etapes">
+      <article class="etape">
+        <div class="etape-texte">
+          <h3>Vous créez le dossier et invitez l'étudiant</h3>
+          <p>Nom, téléphone et démarche&nbsp;: le dossier se crée avec toutes les étapes de la destination choisie. L'invitation part par WhatsApp ou par e-mail.</p>
+        </div>
+        <figure class="ecran ecran-bureau"><img class="vue-clair" src="img/app/cyber-dossier-clair.webp" alt="Destino : la fiche d'un dossier, avec le bouton pour inviter l'étudiant" loading="lazy" width="1440" height="900"><img class="vue-sombre" src="img/app/cyber-dossier-sombre.webp" alt="" loading="lazy" width="1440" height="900"></figure>
+      </article>
+      <article class="etape">
+        <div class="etape-texte">
+          <h3>L'étudiant envoie ses pièces depuis son téléphone</h3>
+          <p>Il voit sa prochaine étape, photographie ses documents et les envoie. Si une pièce est refusée, il lit pourquoi et la renvoie.</p>
+        </div>
+        <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-pieces-clair.webp" alt="Espace de l'étudiant sur téléphone : les pièces à envoyer" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-pieces-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
+      </article>
+      <article class="etape">
+        <div class="etape-texte">
+          <h3>Vous suivez chaque dossier jusqu'au départ</h3>
+          <p>Chaque matin, Destino vous montre les pièces à vérifier, les échéances proches et les messages en attente. Vous savez où agir sans ouvrir chaque dossier.</p>
+        </div>
+        <figure class="ecran ecran-bureau"><img class="vue-clair" src="img/app/cyber-journee-clair.webp" alt="Destino : la journée du cyber, avec les échéances et les dossiers récents" loading="lazy" width="1440" height="900"><img class="vue-sombre" src="img/app/cyber-journee-sombre.webp" alt="" loading="lazy" width="1440" height="900"></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="atouts">
+    <h2>Ce que Destino change dans votre cyber</h2>
+    <dl class="atouts-liste">
+      <div><dt>Toutes vos destinations</dt><dd>France, Canada, Belgique, Allemagne, Espagne, Italie, Turquie, Malaisie et bien d'autres. Partez d'un modèle de démarche ou créez la vôtre.</dd></div>
+      <div><dt>Une équipe organisée</dt><dd>Chaque employé suit ses dossiers. Vous transférez un dossier en un clic et voyez la charge de chacun.</dd></div>
+      <div><dt>Les messages avec le dossier</dt><dd>Vous répondez à l'étudiant avec son résumé sous les yeux&nbsp;: vœux, étape en cours, paiements.</dd></div>
+      <div><dt>Les formulaires officiels</dt><dd>Vous déposez le formulaire vierge une fois. L'étudiant le télécharge, le remplit et le renvoie.</dd></div>
+      <div><dt>Les vœux suivis par écrit</dt><dd>L'étudiant propose ses établissements, vous validez ou vous le mettez en garde. Tout reste dans le dossier.</dd></div>
+      <div><dt>Votre cyber à vos couleurs</dt><dd>Votre logo et votre couleur apparaissent dans l'espace de vos étudiants.</dd></div>
+    </dl>
+  </section>
+
+  <section class="etudiant">
+    <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-accueil-clair.webp" alt="Accueil de l'étudiant : son projet, son conseiller et sa prochaine étape" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-accueil-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
+    <div class="etudiant-texte">
+      <h2>Vos étudiants savent toujours où ils en sont</h2>
+      <p>Leur destination, leur conseiller, leur prochaine étape et la date à ne pas manquer. Ils n'ont plus besoin d'appeler pour le savoir&nbsp;: c'est écrit sur leur téléphone.</p>
+      <p>Pour un étudiant mineur, l'accord parental fait partie du dossier.</p>
+    </div>
+  </section>
+
+  <section class="tarifs" id="tarifs">
+    <div class="tarifs-intro">
+      <h2>Tarifs</h2>
+      <p>Un prix par mois et par personne qui se connecte à Destino. La formule dépend du nombre de pays de destination que votre cyber traite. L'espace de vos étudiants est compris.</p>
+    </div>
+
+    <div class="formules" data-defile>
+      <div class="formules-piste" tabindex="0" aria-label="Formules, faites glisser pour les voir toutes">
+        <article class="formule-carte" data-formule="essentiel">
+          <div class="carte-reflet" aria-hidden="true"></div>
+          <h3>Essentiel</h3>
+          <p class="carte-pays">2 pays de destination</p>
+          <p class="carte-prix"><b>1&nbsp;500</b> DA <span>par mois, propriétaire</span></p>
+          <p class="carte-employe">+ <b>1&nbsp;000 DA</b> par employé et par mois</p>
+          <p class="carte-texte">Pour un cyber qui se concentre sur deux pays, par exemple la France et le Canada.</p>
+          <p class="carte-conseil" hidden>Conseillé pour votre cyber</p>
+          <button class="bouton bouton-ligne" type="button" data-choisir="essentiel">Estimer avec Essentiel</button>
+        </article>
+        <article class="formule-carte" data-formule="pro">
+          <div class="carte-reflet" aria-hidden="true"></div>
+          <h3>Pro</h3>
+          <p class="carte-pays">5 pays de destination</p>
+          <p class="carte-prix"><b>1&nbsp;800</b> DA <span>par mois, propriétaire</span></p>
+          <p class="carte-employe">+ <b>1&nbsp;200 DA</b> par employé et par mois</p>
+          <p class="carte-texte">Pour un cyber qui envoie ses étudiants dans plusieurs pays d'Europe, au Canada ou en Turquie.</p>
+          <p class="carte-conseil" hidden>Conseillé pour votre cyber</p>
+          <button class="bouton bouton-ligne" type="button" data-choisir="pro">Estimer avec Pro</button>
+        </article>
+        <article class="formule-carte" data-formule="illimite">
+          <div class="carte-reflet" aria-hidden="true"></div>
+          <h3>Illimité</h3>
+          <p class="carte-pays">Tous les pays</p>
+          <p class="carte-prix"><b>2&nbsp;000</b> DA <span>par mois, propriétaire</span></p>
+          <p class="carte-employe">+ <b>1&nbsp;500 DA</b> par employé et par mois</p>
+          <p class="carte-texte">Pour un cyber qui accompagne vers toutes les destinations, sans limite de pays.</p>
+          <p class="carte-conseil" hidden>Conseillé pour votre cyber</p>
+          <button class="bouton bouton-ligne" type="button" data-choisir="illimite">Estimer avec Illimité</button>
+        </article>
+      </div>
+      <div class="formules-commandes">
+        <p class="glisser">Faites glisser pour comparer</p>
+        <button class="rond rond-encre" type="button" data-defiler="-1" aria-label="Formule précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+        <button class="rond rond-encre" type="button" data-defiler="1" aria-label="Formule suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="calcul" id="estimation">
+      <div class="calcul-reglages">
+        <h3>Estimez le prix pour votre cyber</h3>
+        <div class="reglage">
+          <div class="reglage-tete"><label for="c-pays">Pays de destination que vous traitez</label><output for="c-pays" data-valeur="pays">3</output></div>
+          <input id="c-pays" type="range" min="1" max="10" step="1" value="3" data-reglage="pays">
+          <p class="reglage-aide" data-aide="pays"></p>
+        </div>
+        <div class="reglage">
+          <div class="reglage-tete"><label for="c-proprios">Propriétaires</label><output for="c-proprios" data-valeur="proprios">1</output></div>
+          <input id="c-proprios" type="range" min="1" max="3" step="1" value="1" data-reglage="proprios">
+        </div>
+        <div class="reglage">
+          <div class="reglage-tete"><label for="c-employes">Employés qui suivent des dossiers</label><output for="c-employes" data-valeur="employes">2</output></div>
+          <input id="c-employes" type="range" min="0" max="20" step="1" value="2" data-reglage="employes">
+        </div>
+        <div class="reglage">
+          <div class="reglage-tete"><label for="c-etudiants">Étudiants suivis en même temps</label><output for="c-etudiants" data-valeur="etudiants">30</output></div>
+          <input id="c-etudiants" type="range" min="5" max="300" step="5" value="30" data-reglage="etudiants">
+        </div>
+      </div>
+      <div class="calcul-resultat" aria-live="polite">
+        <p class="resultat-formule">Formule <b data-sortie="formule">Pro</b></p>
+        <p class="resultat-total"><b data-sortie="total">4&nbsp;200</b> DA <span>par mois</span></p>
+        <dl class="resultat-detail">
+          <div><dt data-sortie="ligne-proprios">1 propriétaire</dt><dd data-sortie="prix-proprios">1&nbsp;800 DA</dd></div>
+          <div><dt data-sortie="ligne-employes">2 employés</dt><dd data-sortie="prix-employes">2&nbsp;400 DA</dd></div>
+          <div><dt>Sur une année</dt><dd data-sortie="annee">50&nbsp;400 DA</dd></div>
+          <div><dt>Par étudiant suivi</dt><dd data-sortie="par-etudiant">140 DA par mois</dd></div>
+        </dl>
+        <div class="resultat-boutons">
+          <a class="bouton bouton-or" href="#demo">Demander une démo</a>
+          <a class="bouton bouton-whatsapp" href="#" data-whatsapp="estimation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+            Recevoir sur WhatsApp
+          </a>
+        </div>
+        <p class="resultat-note">Estimation indicative, sans engagement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="confiance" id="confiance">
+    <h2>Vos dossiers restent à vous</h2>
+    <div class="confiance-texte">
+      <p><strong>Chaque cyber est isolé.</strong> Un autre cyber ne peut jamais voir vos étudiants ni leurs documents. Dans votre équipe, chacun ne voit que ce que vous lui confiez.</p>
+      <p><strong>Pensé pour la loi algérienne.</strong> Destino est conçu pour respecter la loi 18-07 sur les données personnelles, modifiée en 2025. L'étudiant sait ce que le cyber fait de ses données et donne son accord.</p>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="demo-intro">
+      <canvas class="logo-vivant demo-logo" width="480" height="480" aria-hidden="true" data-repli="img/logo/chrome-symbole-sombre.svg"></canvas>
+      <h2>Voyez Destino avec vos propres démarches</h2>
+      <p>Une démonstration de 30 minutes, sur vos destinations. Laissez vos coordonnées, nous vous rappelons pour fixer le moment.</p>
+    </div>
+    <form class="demande" novalidate>
+      <div class="champ">
+        <label for="nom">Votre nom</label>
+        <input id="nom" name="nom" autocomplete="name" required>
+      </div>
+      <div class="champ">
+        <label for="telephone">Téléphone</label>
+        <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05 / 06 / 07…" required>
+      </div>
+      <div class="champ">
+        <label for="cyber">Nom du cyber</label>
+        <input id="cyber" name="cyber" autocomplete="organization" required>
+      </div>
+      <p class="demande-estimation">Votre estimation&nbsp;: <b><span data-sortie="total">4&nbsp;200</span>&nbsp;DA par mois</b>, formule <span data-sortie="formule">Pro</span>. <a href="#estimation">Modifier</a></p>
+      <input type="hidden" name="estimation" data-sortie="resume">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
+      <p class="demande-note">Ce que vous tapez reste sur votre appareil. Rien ne nous parvient avant que vous appuyiez sur Envoyer.</p>
+      <div class="demande-boutons">
+        <button class="bouton bouton-or" type="submit">Envoyer la demande</button>
+        <a class="bouton bouton-whatsapp" href="#" data-whatsapp="demande">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+          Écrire sur WhatsApp
+        </a>
+      </div>
+      <p class="demande-etat" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="pied-haut">
+    <a class="marque" href="#" aria-label="Destino, haut de page">
+      <img class="marque-symbole" src="img/logo/chrome-symbole-sombre.svg" alt="" width="34" height="34">
+      <span>Destino</span>
+    </a>
+    <p class="pied-devise">Le dossier, jusqu'au départ.</p>
+  </div>
+  <p class="credits">Développé par Sidali Hemdane et Yanis Garoui</p>
+  <details class="photos">
+    <summary>Crédits des photos</summary>
+    <ul class="photos-liste">
+      <li>Paris : <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_the_Tour_Montparnasse,_1_May_2012_N2.jpg" rel="noopener">Getfunky</a>, CC BY 2.0</li>
+      <li>Montréal : <a href="https://commons.wikimedia.org/wiki/File:Montreal_Twilight_Panorama_2006.jpg" rel="noopener">Diliff</a>, CC BY-SA 3.0</li>
+      <li>Istanbul : <a href="https://commons.wikimedia.org/wiki/File:New_Mosque_in_2025_(cropped).jpg" rel="noopener">Jorge Franganillo</a>, CC BY 4.0</li>
+      <li>Rome : <a href="https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg" rel="noopener">Wilfredo Rodríguez (Wilfredor)</a>, CC0</li>
+      <li>Londres : <a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg" rel="noopener">Diliff</a>, CC BY-SA 3.0</li>
+      <li>Madrid : <a href="https://commons.wikimedia.org/wiki/File:Callao_in_the_twilight_zone.jpg" rel="noopener">César Astudillo</a>, CC BY-SA 2.0</li>
+      <li>Kuala Lumpur : <a href="https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg" rel="noopener">James Kerwin from Tbilisi</a>, CC BY 2.0</li>
+      <li>New York : <a href="https://commons.wikimedia.org/wiki/File:Moonrise_over_Manhattan_-_From_Jersey_City_Shoreline_-_New_Jersey_-_USA_-_05.jpg" rel="noopener">Adam Jones, Ph.D.</a>, CC BY-SA 3.0</li>
+      <li>Sofia : <a href="https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral,_Sofia,_Bulgaria_30.12.2012_-_panoramio.jpg" rel="noopener">Nikolai Karaneschev</a>, CC BY 3.0</li>
+      <li>Sydney : <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg" rel="noopener">Benh LIEU SONG (Flickr)</a>, CC BY-SA 4.0</li>
+    </ul>
+    <p>Photos de Wikimedia Commons, recadrées et compressées. Liens vers chaque photo et sa licence.</p>
+  </details>
+</footer>
+
+<aside class="rappel" aria-label="Votre estimation" data-cache>
+  <p class="rappel-texte"><span>Votre estimation</span> <b><span data-sortie="total">4&nbsp;200</span>&nbsp;DA</b> par mois</p>
+  <a class="bouton bouton-or bouton-petit" href="#estimation">Ajuster</a>
+  <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
+</aside>
+
+<script src="app.js" defer></script>
+<script src="logo-vivant.js" defer></script>
+</body>
+</html>

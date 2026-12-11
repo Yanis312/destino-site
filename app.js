@@ -1,0 +1,659 @@
+// Destino, site vitrine. Aucune bibliothèque.
+
+// À compléter avant la mise en ligne définitive.
+const REGLAGES = {
+  whatsapp: '14389948668', // numéro au format international sans « + » ni espaces, ex. 213550000000
+  email: 'yanisgaroui1@gmail.com', // les demandes de démo arrivent à cette adresse (service FormSubmit, sans compte)
+}
+
+// [clé, ville, pays, côté du texte (g ou d), position du monument dans la photo en %, drapeau]
+// Le texte se place du côté libre pour ne jamais cacher le monument ; sur téléphone, la photo se cadre sur lui.
+const DESTINATIONS = [
+  ['paris', 'Paris', 'France', 'd', 14, 'fr'],
+  ['montreal', 'Montréal', 'Canada', 'g', 55, 'ca'],
+  ['istanbul', 'Istanbul', 'Turquie', 'd', 40, 'tr'],
+  ['rome', 'Rome', 'Italie', 'g', 62, 'it'],
+  ['londres', 'Londres', 'Angleterre', 'g', 68, 'gb-eng'],
+  ['madrid', 'Madrid', 'Espagne', 'd', 16, 'es'],
+  ['kuala-lumpur', 'Kuala Lumpur', 'Malaisie', 'd', 48, 'my'],
+  ['new-york', 'New York', 'États-Unis', 'd', 27, 'us'],
+  ['sofia', 'Sofia', 'Bulgarie', 'g', 52, 'bg'],
+  ['sydney', 'Sydney', 'Australie', 'd', 30, 'au'],
+]
+const DUREE = 8000
+const PASSAGE = 3200
+const racine = document.documentElement
+const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* ---------- Mode jour / nuit ---------- */
+
+const hero = document.querySelector('.hero')
+let finPassage = 0
+
+const appliquerMode = (mode, anime = true) => {
+  if (racine.dataset.theme === mode) return
+  clearTimeout(finPassage)
+  hero.classList.remove('lever', 'coucher')
+  if (anime && !mouvementReduit) {
+    void hero.offsetWidth
+    hero.classList.add(mode === 'jour' ? 'lever' : 'coucher')
+    finPassage = setTimeout(() => hero.classList.remove('lever', 'coucher'), PASSAGE + 100)
+  }
+  racine.dataset.theme = mode
+  try { localStorage.setItem('destino-mode', mode) } catch (e) {}
+  veilleuse.etat(mode)
+}
+const basculerMode = () => appliquerMode(racine.dataset.theme === 'nuit' ? 'jour' : 'nuit')
+
+/* ---------- La veilleuse : le soleil se couche, la lune se lève. On tire le fil pour changer de mode ---------- */
+
+const veilleuse = (() => {
+  const boite = document.querySelector('.veilleuse')
+  const NS = 'http://www.w3.org/2000/svg'
+  const ACCROCHE = { x: 26.4, y: 27.6 }
+  const REPOS = 10
+  const TRACTION_MAX = 44
+  const SEUIL = 20
+  const ANGLE_MAX = Math.PI / 2
+  const RAIDEUR = 520
+  const AMORTI_LONGUEUR = 10
+  const PESANTEUR = 80
+  const AMORTI_ANGLE = 6
+  const borne = (v, min, max) => Math.min(max, Math.max(min, v))
+
+  boite.innerHTML = `
+    <button type="button" class="veilleuse-lampe">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <clipPath id="v-fenetre"><circle cx="20" cy="19" r="10"/></clipPath>
+          <linearGradient id="v-ciel-jour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset=".75" stop-color="#ffe7b3"/></linearGradient>
+          <linearGradient id="v-ciel-nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1533"/><stop offset="1" stop-color="#2c3770"/></linearGradient>
+          <radialGradient id="v-crepuscule" cx=".5" cy=".95" r=".8"><stop offset="0" stop-color="#ff9a4a"/><stop offset=".55" stop-color="#e2557a" stop-opacity=".75"/><stop offset="1" stop-color="#5a3f9a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="v-soleil" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#ffd25a"/><stop offset="1" stop-color="#ec9a1c"/></radialGradient>
+          <radialGradient id="v-halo"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="v-lune" cx=".4" cy=".35"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#d9d3bd"/></radialGradient>
+          <linearGradient id="v-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".5" stop-color="#c39436"/><stop offset="1" stop-color="#e7c46f"/></linearGradient>
+          <mask id="v-croissant"><rect x="0" y="30" width="40" height="30" fill="#fff"/><circle cx="18" cy="44.6" r="4.2" fill="#000"/></mask>
+        </defs>
+        <path d="M20 -14V8.4" stroke="var(--fil)" stroke-width=".8" stroke-linecap="round"/>
+        <g clip-path="url(#v-fenetre)">
+          <rect x="8" y="7" width="24" height="24" fill="url(#v-ciel-jour)"/>
+          <rect class="v-ciel-nuit" x="8" y="7" width="24" height="24" fill="url(#v-ciel-nuit)"/>
+          <rect class="v-crepuscule" x="8" y="7" width="24" height="24" fill="url(#v-crepuscule)"/>
+          <g class="v-etoiles" fill="#f4ecd6"><circle cx="14" cy="13" r=".55"/><circle cx="25.5" cy="11.5" r=".45"/><circle cx="27" cy="17" r=".35"/></g>
+          <g class="v-roue">
+            <circle cx="20" cy="19.5" r="7" fill="url(#v-halo)"/>
+            <circle cx="20" cy="19.5" r="4.3" fill="url(#v-soleil)"/>
+            <g transform="rotate(180 20 46.5)">
+              <circle cx="20" cy="46.5" r="4" fill="url(#v-lune)" mask="url(#v-croissant)"/>
+            </g>
+          </g>
+          <path class="v-ville" d="M8 31V25.6h3.2v-2.2h1.6v-1.6h1v1.6h1.4v2.6h2.2v-4.6l1.3-1.6 1.3 1.6v4.6h2v-3.2h2.6v1.8h1.4v-3.4h1.2l.8-1.4.8 1.4v3.4h2.2V31Z"/>
+        </g>
+        <circle cx="20" cy="19" r="10.4" fill="none" stroke="url(#v-or)" stroke-width="1.3"/>
+        <path d="M13.2 12.6a9 9 0 0 1 5-3" stroke="#fff" stroke-opacity=".55" stroke-width=".9" fill="none" stroke-linecap="round"/>
+        <rect x="18.4" y="7.4" width="3.2" height="2" rx=".8" fill="url(#v-or)"/>
+      </svg>
+    </button>
+    <svg class="veilleuse-toile" viewBox="0 0 40 40" aria-hidden="true">
+      <line x1="${ACCROCHE.x}" y1="${ACCROCHE.y}" x2="${ACCROCHE.x}" y2="${ACCROCHE.y + REPOS}" stroke="var(--fil)" stroke-width=".7" stroke-linecap="round"/>
+      <g class="pompon">
+        <path d="M-1 0h2l1.6 5.6a2.6 2.6 0 0 1-5.2 0z" fill="url(#v-or)"/>
+        <rect x="-1.2" y="1.8" width=".9" height="3" rx=".45" fill="#fff" fill-opacity=".55"/>
+        <circle class="veilleuse-poignee" cx="0" cy="6" r="12" fill="transparent"/>
+      </g>
+    </svg>`
+
+  const lampe = boite.querySelector('.veilleuse-lampe')
+  const toile = boite.querySelector('.veilleuse-toile')
+  const ligne = toile.querySelector('line')
+  const pompon = toile.querySelector('.pompon')
+  const poignee = toile.querySelector('.veilleuse-poignee')
+  let fil = { angle: 0, vAngle: 0, longueur: REPOS, vLongueur: 0 }
+  let image = 0
+  let geste = null
+
+  const dessiner = () => {
+    const x = ACCROCHE.x + fil.longueur * Math.sin(fil.angle)
+    const y = ACCROCHE.y + fil.longueur * Math.cos(fil.angle)
+    ligne.setAttribute('x2', x.toFixed(2))
+    ligne.setAttribute('y2', y.toFixed(2))
+    pompon.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((-fil.angle * 180) / Math.PI).toFixed(2)})`)
+  }
+
+  const lancer = () => {
+    cancelAnimationFrame(image)
+    if (mouvementReduit) {
+      fil = { angle: 0, vAngle: 0, longueur: REPOS, vLongueur: 0 }
+      return dessiner()
+    }
+    let avant = performance.now()
+    const pas = (maintenant) => {
+      const dt = Math.min((maintenant - avant) / 1000, 1 / 30)
+      avant = maintenant
+      const f = fil
+      f.vLongueur += (-RAIDEUR * (f.longueur - REPOS) - AMORTI_LONGUEUR * f.vLongueur) * dt
+      f.longueur = borne(f.longueur + f.vLongueur * dt, REPOS - 6, REPOS + TRACTION_MAX)
+      f.vAngle += (-PESANTEUR * Math.sin(f.angle) - AMORTI_ANGLE * f.vAngle) * dt
+      f.angle += f.vAngle * dt
+      if (Math.abs(f.angle) > ANGLE_MAX) {
+        f.angle = Math.sign(f.angle) * ANGLE_MAX
+        f.vAngle *= -0.3
+      }
+      dessiner()
+      const calme = Math.abs(f.angle) < 0.002 && Math.abs(f.vAngle) < 0.02 && Math.abs(f.longueur - REPOS) < 0.05 && Math.abs(f.vLongueur) < 0.5
+      if (calme) {
+        fil = { angle: 0, vAngle: 0, longueur: REPOS, vLongueur: 0 }
+        return dessiner()
+      }
+      image = requestAnimationFrame(pas)
+    }
+    image = requestAnimationFrame(pas)
+  }
+
+  const accroche = () => {
+    const r = toile.getBoundingClientRect()
+    return { x: r.left + ACCROCHE.x, y: r.top + ACCROCHE.y }
+  }
+  const position = (e) => {
+    const a = accroche()
+    const dx = e.clientX - a.x
+    const dy = e.clientY - a.y
+    return { distance: Math.hypot(dx, dy), angle: borne(Math.atan2(dx, dy), -ANGLE_MAX, ANGLE_MAX) }
+  }
+
+  poignee.addEventListener('pointerdown', (e) => {
+    e.preventDefault()
+    poignee.setPointerCapture(e.pointerId)
+    cancelAnimationFrame(image)
+    const p = position(e)
+    geste = { prise: p.distance - fil.longueur, bascule: false, depart: { x: e.clientX, y: e.clientY }, bouge: false, precedent: { angle: fil.angle, temps: performance.now() } }
+  })
+  poignee.addEventListener('pointermove', (e) => {
+    const g = geste
+    if (!g) return
+    if (Math.hypot(e.clientX - g.depart.x, e.clientY - g.depart.y) > 3) g.bouge = true
+    const p = position(e)
+    const maintenant = performance.now()
+    const dt = Math.max((maintenant - g.precedent.temps) / 1000, 1 / 120)
+    fil.vAngle = fil.vAngle * 0.5 + ((p.angle - g.precedent.angle) / dt) * 0.5
+    fil.angle = p.angle
+    fil.longueur = borne(p.distance - g.prise, REPOS, REPOS + TRACTION_MAX)
+    fil.vLongueur = 0
+    g.precedent = { angle: p.angle, temps: maintenant }
+    if (!g.bascule && fil.longueur * Math.cos(fil.angle) - REPOS > SEUIL) {
+      g.bascule = true
+      basculerMode()
+    }
+    dessiner()
+  })
+  const lacher = () => {
+    const g = geste
+    geste = null
+    if (!g) return
+    if (!g.bouge) {
+      basculerMode()
+      fil.vLongueur = 240
+    }
+    fil.vAngle = borne(fil.vAngle, -14, 14)
+    lancer()
+  }
+  poignee.addEventListener('pointerup', lacher)
+  poignee.addEventListener('pointercancel', lacher)
+
+  lampe.addEventListener('click', () => {
+    basculerMode()
+    fil.vLongueur = 220
+    fil.vAngle += (Math.random() < 0.5 ? -1 : 1) * 1.6
+    lancer()
+  })
+
+  // La roue tourne toujours dans le même sens : le soleil se couche à droite et revient par la gauche.
+  let tour = racine.dataset.theme === 'nuit' ? 180 : 0
+  let finTour = 0
+  const etat = (mode) => {
+    const nuit = mode === 'nuit'
+    if (boite.classList.contains('prete') && boite.dataset.etat !== mode) {
+      tour += 180
+      boite.classList.remove('passe')
+      void boite.offsetWidth
+      boite.classList.add('passe')
+      clearTimeout(finTour)
+      finTour = setTimeout(() => boite.classList.remove('passe'), 1700)
+    }
+    boite.dataset.etat = mode
+    boite.style.setProperty('--tour', `${tour}deg`)
+    lampe.setAttribute('aria-label', nuit ? 'Passer en mode jour' : 'Passer en mode nuit')
+    lampe.title = `${nuit ? 'Mode nuit' : 'Mode jour'}. Tirez le fil ou touchez le soleil.`
+  }
+  etat(racine.dataset.theme)
+  dessiner()
+  boite.getBoundingClientRect()
+  boite.classList.add('prete')
+  return { etat }
+})()
+
+/* ---------- En-tête qui se pose sur la page au défilement ---------- */
+
+const barre = document.querySelector('.barre')
+const surveiller = () => barre.classList.toggle('collee', scrollY > innerHeight * 0.75 - 60)
+addEventListener('scroll', surveiller, { passive: true })
+surveiller()
+
+/* ---------- Les villes ---------- */
+
+const scenes = [...hero.querySelectorAll('.ville-photo')]
+const ville = hero.querySelector('.ville')
+const trajet = hero.querySelector('.trajet')
+const compteur = hero.querySelector('.compteur-actuel')
+const pause = hero.querySelector('.pause')
+const progression = hero.querySelector('.progression')
+hero.querySelector('.compteur-total').textContent = DESTINATIONS.length
+
+let index = 0
+let visible = 0
+// Première ville, déjà dans la page : son côté et son cadrage.
+hero.dataset.cote = DESTINATIONS[0][3]
+scenes[0].style.setProperty('--x', `${DESTINATIONS[0][4]}%`)
+let minuteur = 0
+let enPause = mouvementReduit
+let reste = DUREE
+let debut = 0
+
+const sources = (cle, moment) => ({
+  src: `img/villes/${cle}-${moment}-1920.webp`,
+  srcset: `img/villes/${cle}-${moment}-960.webp 960w, img/villes/${cle}-${moment}-1920.webp 1920w`,
+})
+const charger = (img, s) => new Promise((ok) => {
+  img.srcset = s.srcset
+  img.src = s.src
+  if (img.complete && img.naturalWidth) return ok()
+  img.addEventListener('load', ok, { once: true })
+  img.addEventListener('error', ok, { once: true })
+})
+const precharger = (i) => {
+  const [cle] = DESTINATIONS[i % DESTINATIONS.length]
+  for (const moment of ['jour', 'nuit']) {
+    const img = new Image()
+    img.sizes = '100vw'
+    Object.assign(img, sources(cle, moment))
+  }
+}
+
+// Le pays puis la ville s'écrivent lettre par lettre, comme à la machine à écrire, et restent affichés.
+const elPays = ville.querySelector('.ville-pays')
+const elNom = ville.querySelector('.ville-nom')
+const elDrapeau = ville.querySelector('.ville-drapeau')
+const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms))
+let frappe = 0
+const ecrireVille = async (nomPays, nomVille, code) => {
+  const jeton = ++frappe
+  ville.setAttribute('aria-label', `${nomPays}, ${nomVille}`)
+  elDrapeau.style.backgroundImage = `url(img/drapeaux/${code}.svg)`
+  relancer(elDrapeau, 'apparait')
+  if (mouvementReduit) {
+    elPays.textContent = nomPays
+    elNom.textContent = nomVille
+    return
+  }
+  elPays.textContent = ''
+  elNom.textContent = ''
+  const taper = async (el, texte, ms) => {
+    el.classList.add('curseur')
+    for (const c of texte) {
+      if (jeton !== frappe) return false
+      el.textContent += c
+      await attendre(ms + Math.random() * 45)
+    }
+    return jeton === frappe
+  }
+  await attendre(250)
+  if (!(await taper(elPays, nomPays, 80))) return
+  elPays.classList.remove('curseur')
+  await attendre(180)
+  if (!(await taper(elNom, nomVille, 55))) return
+  await attendre(1500)
+  if (jeton === frappe) elNom.classList.remove('curseur')
+}
+const relancer = (el, classe) => {
+  el.classList.remove(classe)
+  void el.offsetWidth
+  el.classList.add(classe)
+}
+
+let finBascule = 0
+const afficher = async (i) => {
+  index = (i + DESTINATIONS.length) % DESTINATIONS.length
+  const [cle, nom, nomPays, cote, monument, drapeau] = DESTINATIONS[index]
+  const suivante = scenes[1 - visible]
+  suivante.dataset.ville = cle
+  suivante.style.setProperty('--x', `${monument}%`)
+  const [jour, nuit] = suivante.querySelectorAll('img')
+  const actuel = racine.dataset.theme
+  // Le mode affiché d'abord ; l'autre suit, pour un passage jour/nuit sans attente.
+  await charger(actuel === 'jour' ? jour : nuit, sources(cle, actuel))
+  charger(actuel === 'jour' ? nuit : jour, sources(cle, actuel === 'jour' ? 'nuit' : 'jour'))
+  if (suivante.dataset.ville !== cle) return
+  scenes[visible].classList.remove('visible')
+  relancer(suivante, 'visible')
+  visible = 1 - visible
+  const ecrire = () => {
+    // En grand le pays, plus parlant pour l'étudiant ; la ville reste sur le trajet.
+    elPays.classList.remove('curseur')
+    elNom.classList.remove('curseur')
+    ecrireVille(nomPays, nom, drapeau)
+    relancer(trajet, 'anime')
+  }
+  if (!hero.dataset.cote || hero.dataset.cote === cote || mouvementReduit) {
+    hero.dataset.cote = cote
+    ecrire()
+  } else {
+    // Le texte s'efface, change de côté, puis revient.
+    hero.classList.add('bascule')
+    clearTimeout(finBascule)
+    finBascule = setTimeout(() => {
+      hero.dataset.cote = cote
+      ecrire()
+      hero.classList.remove('bascule')
+    }, 480)
+  }
+  compteur.textContent = index + 1
+  relancer(progression, 'court')
+  precharger(index + 1)
+}
+
+const programmer = (delai) => {
+  clearTimeout(minuteur)
+  debut = Date.now()
+  reste = delai
+  minuteur = setTimeout(() => {
+    afficher(index + 1)
+    programmer(DUREE)
+  }, delai)
+}
+const mettreEnPause = (oui) => {
+  enPause = oui
+  pause.setAttribute('aria-pressed', String(oui))
+  pause.setAttribute('aria-label', oui ? 'Reprendre le défilement des villes' : 'Mettre en pause le défilement des villes')
+  hero.classList.toggle('en-pause', oui)
+  if (oui) {
+    clearTimeout(minuteur)
+    reste = Math.max(400, reste - (Date.now() - debut))
+  } else programmer(reste)
+}
+
+hero.style.setProperty('--duree', `${DUREE / 1000}s`)
+ecrireVille(DESTINATIONS[0][2], DESTINATIONS[0][1], DESTINATIONS[0][5])
+trajet.classList.add('anime')
+progression.classList.add('court')
+precharger(1)
+pause.addEventListener('click', () => mettreEnPause(!enPause))
+hero.querySelectorAll('[data-sens]').forEach((b) => b.addEventListener('click', () => {
+  afficher(index + Number(b.dataset.sens))
+  if (!enPause) programmer(DUREE)
+}))
+document.addEventListener('visibilitychange', () => {
+  if (enPause) return
+  if (document.hidden) {
+    clearTimeout(minuteur)
+    reste = Math.max(400, reste - (Date.now() - debut))
+  } else programmer(reste)
+})
+if (enPause) mettreEnPause(true)
+else programmer(DUREE)
+
+/* ---------- Tarifs : les formules et l'estimation ---------- */
+
+const FORMULES = {
+  essentiel: { nom: 'Essentiel', pays: 2, proprio: 1500, employe: 1000 },
+  pro: { nom: 'Pro', pays: 5, proprio: 1800, employe: 1200 },
+  illimite: { nom: 'Illimité', pays: Infinity, proprio: 2000, employe: 1500 },
+}
+const CLE_ESTIMATION = 'destino-estimation'
+const da = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0DA`
+const nombre = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')
+const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`
+const formuleConseillee = (pays) => (pays <= 2 ? 'essentiel' : pays <= 5 ? 'pro' : 'illimite')
+
+const reglages = Object.fromEntries([...document.querySelectorAll('[data-reglage]')].map((r) => [r.dataset.reglage, r]))
+let choix = null // formule choisie à la main ; sinon, celle qui convient au nombre de pays
+
+try {
+  const garde = JSON.parse(localStorage.getItem(CLE_ESTIMATION) || '{}')
+  for (const [cle, r] of Object.entries(reglages)) if (garde[cle] != null) r.value = garde[cle]
+  if (FORMULES[garde.choix]) choix = garde.choix
+} catch (e) {}
+
+const estimation = () => {
+  const v = Object.fromEntries(Object.entries(reglages).map(([k, r]) => [k, Number(r.value)]))
+  const conseil = formuleConseillee(v.pays)
+  // Une formule plus petite que le nombre de pays n'a pas de sens : on remonte à celle qui convient.
+  const ordre = ['essentiel', 'pro', 'illimite']
+  const cle = choix && ordre.indexOf(choix) >= ordre.indexOf(conseil) ? choix : conseil
+  const f = FORMULES[cle]
+  const proprios = v.proprios * f.proprio
+  const employes = v.employes * f.employe
+  const total = proprios + employes
+  return { v, cle, conseil, f, proprios, employes, total }
+}
+
+const resumeEstimation = () => {
+  const e = estimation()
+  return `Mon estimation : formule ${e.f.nom}, ${pluriel(e.v.pays, 'pays', 'pays')}, ${pluriel(e.v.proprios, 'propriétaire', 'propriétaires')}, ${pluriel(e.v.employes, 'employé', 'employés')}, ${e.v.etudiants} étudiants, soit ${da(e.total)} par mois.`
+}
+const texteEstimation = () => `Bonjour, je voudrais en savoir plus sur Destino. ${resumeEstimation()}`
+
+const sorties = (nom) => document.querySelectorAll(`[data-sortie="${nom}"]`)
+const ecrire = (nom, texte) => sorties(nom).forEach((el) => {
+  if ('value' in el && el.tagName === 'INPUT') el.value = texte
+  else if (el.textContent !== texte) el.textContent = texte
+})
+
+const majEstimation = () => {
+  const e = estimation()
+  for (const [k, r] of Object.entries(reglages)) {
+    const pct = ((r.value - r.min) / (r.max - r.min)) * 100
+    r.style.setProperty('--p', `${pct}%`)
+    document.querySelectorAll(`[data-valeur="${k}"]`).forEach((o) => { o.textContent = r.value })
+  }
+  ecrire('formule', e.f.nom)
+  ecrire('total', nombre(e.total))
+  ecrire('ligne-proprios', pluriel(e.v.proprios, 'propriétaire', 'propriétaires'))
+  ecrire('prix-proprios', da(e.proprios))
+  ecrire('ligne-employes', pluriel(e.v.employes, 'employé', 'employés'))
+  ecrire('prix-employes', da(e.employes))
+  ecrire('annee', da(e.total * 12))
+  ecrire('par-etudiant', `${da(e.total / e.v.etudiants)} par mois`)
+  ecrire('resume', resumeEstimation())
+  const aide = document.querySelector('[data-aide="pays"]')
+  if (aide) aide.textContent = e.conseil === 'illimite'
+    ? 'Plus de 5 pays : formule Illimité.'
+    : `Jusqu'à ${FORMULES[e.conseil].pays} pays : formule ${FORMULES[e.conseil].nom}.`
+  document.querySelectorAll('.formule-carte').forEach((carte) => {
+    const oui = carte.dataset.formule === e.cle
+    carte.classList.toggle('conseillee', oui)
+    carte.querySelector('.carte-conseil').hidden = !oui
+    const bouton = carte.querySelector('[data-choisir]')
+    bouton.classList.toggle('bouton-or', oui)
+    bouton.classList.toggle('bouton-ligne', !oui)
+  })
+  try { localStorage.setItem(CLE_ESTIMATION, JSON.stringify({ ...e.v, choix })) } catch (err) {}
+}
+
+Object.values(reglages).forEach((r) => r.addEventListener('input', () => {
+  // Si l'on bouge le nombre de pays, la formule suit de nouveau les pays.
+  if (r.dataset.reglage === 'pays') choix = null
+  majEstimation()
+}))
+document.querySelectorAll('[data-choisir]').forEach((b) => b.addEventListener('click', () => {
+  choix = b.dataset.choisir
+  // Choisir une formule ajuste le nombre de pays s'il dépasse ce qu'elle couvre.
+  const max = FORMULES[choix].pays
+  if (Number(reglages.pays.value) > max) reglages.pays.value = max
+  majEstimation()
+  document.getElementById('estimation').scrollIntoView({ behavior: mouvementReduit ? 'auto' : 'smooth', block: 'start' })
+}))
+majEstimation()
+
+/* ---------- Cartes : défilement à la souris, flèches, reflet qui suit le pointeur ---------- */
+
+const piste = document.querySelector('.formules-piste')
+const fleches = [...document.querySelectorAll('[data-defiler]')]
+const pas = () => (piste.querySelector('.formule-carte')?.getBoundingClientRect().width ?? 300) + 24
+const majFleches = () => {
+  const fin = piste.scrollWidth - piste.clientWidth - 24
+  fleches.forEach((b) => { b.disabled = b.dataset.defiler === '-1' ? piste.scrollLeft <= 4 : piste.scrollLeft >= fin })
+  document.querySelector('.formules-commandes').hidden = fin <= 0
+}
+fleches.forEach((b) => b.addEventListener('click', () => {
+  piste.scrollBy({ left: Number(b.dataset.defiler) * pas(), behavior: mouvementReduit ? 'auto' : 'smooth' })
+}))
+piste.addEventListener('scroll', majFleches, { passive: true })
+addEventListener('resize', majFleches)
+majFleches()
+
+// Glisser à la souris (au doigt, le navigateur s'en charge).
+let saisie = null
+piste.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a')) return
+  saisie = { x: e.clientX, depart: piste.scrollLeft, bouge: false }
+})
+addEventListener('pointermove', (e) => {
+  if (!saisie) return
+  const dx = e.clientX - saisie.x
+  if (!saisie.bouge && Math.abs(dx) > 4) { saisie.bouge = true; piste.classList.add('saisie') }
+  if (saisie.bouge) piste.scrollLeft = saisie.depart - dx
+})
+addEventListener('pointerup', () => {
+  if (!saisie) return
+  const bouge = saisie.bouge
+  saisie = null
+  piste.classList.remove('saisie')
+  if (bouge) {
+    // On se cale sur la carte la plus proche.
+    const i = Math.round(piste.scrollLeft / pas())
+    piste.scrollTo({ left: i * pas(), behavior: mouvementReduit ? 'auto' : 'smooth' })
+  }
+})
+
+if (!mouvementReduit && matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.formule-carte').forEach((carte) => {
+    carte.addEventListener('pointermove', (e) => {
+      if (saisie?.bouge) return
+      const r = carte.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width
+      const y = (e.clientY - r.top) / r.height
+      carte.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`)
+      carte.style.setProperty('--my', `${(y * 100).toFixed(1)}%`)
+      carte.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`)
+      carte.style.setProperty('--rx', `${((0.5 - y) * 6).toFixed(2)}deg`)
+    })
+    carte.addEventListener('pointerleave', () => {
+      carte.style.setProperty('--rx', '0deg')
+      carte.style.setProperty('--ry', '0deg')
+    })
+  })
+}
+
+/* ---------- Le rappel de l'estimation, en bas de l'écran ---------- */
+
+const rappel = document.querySelector('.rappel')
+const zonesSansRappel = [hero, document.getElementById('estimation'), document.getElementById('demo')]
+const visibles = new Set()
+const observateurRappel = new IntersectionObserver((entrees) => {
+  entrees.forEach((en) => (en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target)))
+  // Caché sur le héro, sur le calculateur et sur le formulaire, qui montrent déjà le prix.
+  rappel.toggleAttribute('data-cache', visibles.size > 0)
+}, { threshold: 0.12 })
+zonesSansRappel.forEach((z) => observateurRappel.observe(z))
+
+/* ---------- Demande de démo ---------- */
+
+const formulaire = document.querySelector('.demande')
+const champs = ['nom', 'telephone', 'cyber'].map((n) => formulaire.elements[n])
+const etatDemande = formulaire.querySelector('.demande-etat')
+const CLE_BROUILLON = 'destino-demande'
+
+// Le brouillon reste seulement dans ce navigateur (stockage local), jamais envoyé sans clic.
+try {
+  const brouillon = JSON.parse(localStorage.getItem(CLE_BROUILLON) || '{}')
+  champs.forEach((c) => { if (brouillon[c.name]) c.value = brouillon[c.name] })
+} catch (e) {}
+const garder = () => {
+  try {
+    const valeurs = Object.fromEntries(champs.map((c) => [c.name, c.value]))
+    if (champs.some((c) => c.value.trim())) localStorage.setItem(CLE_BROUILLON, JSON.stringify(valeurs))
+    else localStorage.removeItem(CLE_BROUILLON)
+  } catch (e) {}
+}
+champs.forEach((c) => c.addEventListener('input', () => {
+  c.removeAttribute('aria-invalid')
+  garder()
+}))
+
+const telephoneValide = (t) => /^(?:\+?213|0)\s*[5-7](?:[\s.-]*\d){8}$/.test(t.trim())
+const message = (texte, erreur = false) => {
+  etatDemande.textContent = texte
+  etatDemande.classList.toggle('erreur', erreur)
+}
+
+const texteWhatsapp = () => {
+  const [nom, tel, cyber] = champs.map((c) => c.value.trim())
+  let t = 'Bonjour, je voudrais une démonstration de Destino'
+  if (cyber) t += ` pour le cyber ${cyber}`
+  t += '.'
+  if (nom) t += ` Je suis ${nom}.`
+  if (tel) t += ` Mon numéro : ${tel}.`
+  return t
+}
+document.querySelectorAll('[data-whatsapp]').forEach((lien) => lien.addEventListener('click', (e) => {
+  e.preventDefault()
+  const texte = lien.dataset.whatsapp === 'estimation' ? texteEstimation() : `${texteWhatsapp()} ${resumeEstimation()}`
+  const base = REGLAGES.whatsapp ? `https://wa.me/${REGLAGES.whatsapp}` : 'https://wa.me/'
+  window.open(`${base}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener')
+}))
+
+formulaire.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const vides = champs.filter((c) => !c.value.trim())
+  vides.forEach((c) => c.setAttribute('aria-invalid', 'true'))
+  if (vides.length) {
+    vides[0].focus()
+    return message('Remplissez votre nom, votre téléphone et le nom du cyber.', true)
+  }
+  if (!telephoneValide(champs[1].value)) {
+    champs[1].setAttribute('aria-invalid', 'true')
+    champs[1].focus()
+    return message('Ce numéro ne ressemble pas à un numéro algérien. Exemple : 0550 12 34 56.', true)
+  }
+  if (!REGLAGES.email) return message("L'envoi n'est pas encore branché. Écrivez-nous sur WhatsApp en attendant.", true)
+  const bouton = formulaire.querySelector('[type=submit]')
+  bouton.disabled = true
+  message('Envoi en cours…')
+  try {
+    const donnees = Object.fromEntries(new FormData(formulaire))
+    // Piège à robots : ce champ caché reste vide pour une vraie personne.
+    if (donnees._honey) return message('Demande envoyée.')
+    const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Demande de démo Destino : ${donnees.cyber}`,
+        _template: 'table',
+        Nom: donnees.nom,
+        Téléphone: donnees.telephone,
+        Cyber: donnees.cyber,
+        Estimation: donnees.estimation,
+      }),
+    })
+    const retour = await reponse.json().catch(() => ({}))
+    if (!reponse.ok || String(retour.success) !== 'true') throw new Error(String(reponse.status))
+    localStorage.removeItem(CLE_BROUILLON)
+    formulaire.reset()
+    message('Demande envoyée. Nous vous rappelons au numéro indiqué pour fixer la démonstration.')
+  } catch (err) {
+    message("La demande n'est pas partie. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.", true)
+  } finally {
+    bouton.disabled = false
+  }
+})

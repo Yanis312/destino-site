@@ -1,0 +1,52 @@
+{
+ "paris": {
+  "page": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_the_Tour_Montparnasse,_1_May_2012_N2.jpg",
+  "licence": "CC BY 2.0",
+  "auteur": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/39731845@N03\">Getfunky</a>"
+ },
+ "londres": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "<a href=\"https://en.wikipedia.org/wiki/User:Diliff\" class=\"extiw\" title=\"en:User:Diliff\">Diliff</a>"
+ },
+ "sydney": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg",
+  "licence": "CC BY-SA 4.0",
+  "auteur": "<a href=\"//commons.wikimedia.org/wiki/User:Benh\" title=\"User:Benh\">Benh LIEU SONG</a> (<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/75729488@N03\">Flickr</a>)"
+ },
+ "istanbul": {
+  "page": "https://commons.wikimedia.org/wiki/File:New_Mosque_in_2025_(cropped).jpg",
+  "licence": "CC BY 4.0",
+  "auteur": "Jorge Franganillo"
+ },
+ "new-york": {
+  "page": "https://commons.wikimedia.org/wiki/File:Moonrise_over_Manhattan_-_From_Jersey_City_Shoreline_-_New_Jersey_-_USA_-_05.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "<a href=\"//commons.wikimedia.org/wiki/User:Adam63\" title=\"User:Adam63\">Adam Jones, Ph.D.</a>"
+ },
+ "kuala-lumpur": {
+  "page": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg",
+  "licence": "CC BY 2.0",
+  "auteur": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/47716103@N03\">James Kerwin</a> from Tbilisi"
+ },
+ "rome": {
+  "page": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg",
+  "licence": "CC0",
+  "auteur": "<bdi>Wilfredo Rodríguez (Wilfredor)</bdi>"
+ },
+ "sofia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral,_Sofia,_Bulgaria_30.12.2012_-_panoramio.jpg",
+  "licence": "CC BY 3.0",
+  "auteur": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161030190604/http://www.panoramio.com/user/3794713?with_photo_id=119287916\">Nikolai Karaneschev</a>"
+ },
+ "montreal": {
+  "page": "https://commons.wikimedia.org/wiki/File:Montreal_Twilight_Panorama_2006.jpg",
+  "licence": "CC BY-SA 3.0",
+  "auteur": "<a href=\"//commons.wikimedia.org/wiki/User:Diliff\" title=\"User:Diliff\">Diliff</a>"
+ },
+ "madrid": {
+  "page": "https://commons.wikimedia.org/wiki/File:Callao_in_the_twilight_zone.jpg",
+  "licence": "CC BY-SA 2.0",
+  "auteur": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/cesarastudillo/\">César Astudillo</a>"
+ }
+}
