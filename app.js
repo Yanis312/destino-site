@@ -40,7 +40,7 @@ const appliquerMode = (mode, anime = true) => {
     finPassage = setTimeout(() => hero.classList.remove('lever', 'coucher'), PASSAGE + 100)
   }
   racine.dataset.theme = mode
-  try { localStorage.setItem('destino-mode', mode) } catch (e) {}
+  try { sessionStorage.setItem('destino-mode', mode) } catch (e) {}
   veilleuse.etat(mode)
 }
 const basculerMode = () => appliquerMode(racine.dataset.theme === 'nuit' ? 'jour' : 'nuit')
@@ -100,7 +100,7 @@ const veilleuse = (() => {
       <g class="pompon">
         <path d="M-1 0h2l1.6 5.6a2.6 2.6 0 0 1-5.2 0z" fill="url(#v-or)"/>
         <rect x="-1.2" y="1.8" width=".9" height="3" rx=".45" fill="#fff" fill-opacity=".55"/>
-        <circle class="veilleuse-poignee" cx="0" cy="6" r="12" fill="transparent"/>
+        <circle class="veilleuse-poignee" cx="0" cy="6" r="16" fill="transparent"/>
       </g>
     </svg>`
 
@@ -164,7 +164,7 @@ const veilleuse = (() => {
 
   poignee.addEventListener('pointerdown', (e) => {
     e.preventDefault()
-    poignee.setPointerCapture(e.pointerId)
+    try { poignee.setPointerCapture(e.pointerId) } catch (err) {}
     cancelAnimationFrame(image)
     const p = position(e)
     geste = { prise: p.distance - fil.longueur, bascule: false, depart: { x: e.clientX, y: e.clientY }, bouge: false, precedent: { angle: fil.angle, temps: performance.now() } }
@@ -172,7 +172,7 @@ const veilleuse = (() => {
   poignee.addEventListener('pointermove', (e) => {
     const g = geste
     if (!g) return
-    if (Math.hypot(e.clientX - g.depart.x, e.clientY - g.depart.y) > 3) g.bouge = true
+    if (Math.hypot(e.clientX - g.depart.x, e.clientY - g.depart.y) > 12) g.bouge = true
     const p = position(e)
     const maintenant = performance.now()
     const dt = Math.max((maintenant - g.precedent.temps) / 1000, 1 / 120)
@@ -191,7 +191,8 @@ const veilleuse = (() => {
     const g = geste
     geste = null
     if (!g) return
-    if (!g.bouge) {
+    // Un toucher, ou un tirage même court vers le bas, change le mode.
+    if (!g.bascule && (!g.bouge || fil.longueur * Math.cos(fil.angle) - REPOS > 4)) {
       basculerMode()
       fil.vLongueur = 240
     }
@@ -467,8 +468,8 @@ const majEstimation = () => {
   ecrire('resume', resumeEstimation())
   const aide = document.querySelector('[data-aide="pays"]')
   if (aide) aide.textContent = e.conseil === 'illimite'
-    ? 'Plus de 5 pays : formule Illimité.'
-    : `Jusqu'à ${FORMULES[e.conseil].pays} pays : formule ${FORMULES[e.conseil].nom}.`
+    ? '6 pays et plus : formule Illimité, sans limite de pays.'
+    : e.conseil === 'pro' ? 'De 3 à 5 pays : formule Pro.' : '1 ou 2 pays : formule Essentiel.'
   document.querySelectorAll('.formule-carte').forEach((carte) => {
     const oui = carte.dataset.formule === e.cle
     carte.classList.toggle('conseillee', oui)

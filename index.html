@@ -20,8 +20,10 @@
 <script>
   // Avant l'affichage : le mode choisi la dernière fois, sinon celui du téléphone.
   try {
-    const m = localStorage.getItem('destino-mode')
-    const nuit = m ? m === 'nuit' : matchMedia('(prefers-color-scheme: dark)').matches
+    // Le choix du visiteur vaut pour sa visite ; sinon, jour de 7 h à 20 h à son heure, nuit le reste du temps.
+    const m = sessionStorage.getItem('destino-mode')
+    const h = new Date().getHours()
+    const nuit = m ? m === 'nuit' : h < 7 || h >= 20
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
@@ -183,7 +185,7 @@
         <article class="formule-carte" data-formule="essentiel">
           <div class="carte-reflet" aria-hidden="true"></div>
           <h3>Essentiel</h3>
-          <p class="carte-pays">2 pays de destination</p>
+          <p class="carte-pays">1 ou 2 pays de destination</p>
           <p class="carte-prix"><b>1&nbsp;500</b> DA <span>par mois, propriétaire</span></p>
           <p class="carte-employe">+ <b>1&nbsp;000 DA</b> par employé et par mois</p>
           <p class="carte-texte">Pour un cyber qui se concentre sur deux pays, par exemple la France et le Canada.</p>
@@ -193,7 +195,7 @@
         <article class="formule-carte" data-formule="pro">
           <div class="carte-reflet" aria-hidden="true"></div>
           <h3>Pro</h3>
-          <p class="carte-pays">5 pays de destination</p>
+          <p class="carte-pays">De 3 à 5 pays de destination</p>
           <p class="carte-prix"><b>1&nbsp;800</b> DA <span>par mois, propriétaire</span></p>
           <p class="carte-employe">+ <b>1&nbsp;200 DA</b> par employé et par mois</p>
           <p class="carte-texte">Pour un cyber qui envoie ses étudiants dans plusieurs pays d'Europe, au Canada ou en Turquie.</p>
@@ -203,7 +205,7 @@
         <article class="formule-carte" data-formule="illimite">
           <div class="carte-reflet" aria-hidden="true"></div>
           <h3>Illimité</h3>
-          <p class="carte-pays">Tous les pays</p>
+          <p class="carte-pays">6 pays et plus, sans limite</p>
           <p class="carte-prix"><b>2&nbsp;000</b> DA <span>par mois, propriétaire</span></p>
           <p class="carte-employe">+ <b>1&nbsp;500 DA</b> par employé et par mois</p>
           <p class="carte-texte">Pour un cyber qui accompagne vers toutes les destinations, sans limite de pays.</p>

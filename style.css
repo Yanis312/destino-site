@@ -171,6 +171,8 @@ a { color: inherit; }
 .veilleuse { position: relative; width: 40px; height: 40px; flex: none; }
 .veilleuse-lampe { position: absolute; inset: 0; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; color: inherit; transition: transform .2s var(--ressort); }
 .veilleuse-lampe:active { transform: scale(.94); }
+/* Zone à toucher plus large que le dessin, pour le doigt. */
+.veilleuse-lampe::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
 .veilleuse svg { width: 40px; height: 40px; overflow: visible; display: block; }
 .veilleuse-toile { position: absolute; inset: 0; pointer-events: none; }
 .veilleuse-poignee { pointer-events: auto; cursor: grab; touch-action: none; }
