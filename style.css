@@ -25,7 +25,8 @@
 
 html[data-theme='jour'] {
   --fond: #ffffff;
-  --fond-2: #f2f4f7;
+  --fond-2: #f6efe0;
+  --halo-section: radial-gradient(ellipse 70% 60% at 85% 0%, rgb(231 196 111 / .28), transparent 70%), radial-gradient(ellipse 50% 50% at 0% 100%, rgb(195 148 54 / .14), transparent 70%);
   --encre: #13161d;
   --encre-2: #4c525e;
   --trait: rgb(19 22 29 / .12);
@@ -36,6 +37,7 @@ html[data-theme='jour'] {
 html[data-theme='nuit'] {
   --fond: #0a0e1a;
   --fond-2: #10162a;
+  --halo-section: radial-gradient(ellipse 70% 60% at 85% 0%, rgb(231 196 111 / .14), transparent 70%), radial-gradient(ellipse 50% 50% at 0% 100%, rgb(120 140 220 / .10), transparent 70%);
   --encre: #ede9e0;
   --encre-2: #a3a9b8;
   --trait: rgb(237 233 224 / .12);
@@ -249,86 +251,16 @@ a { color: inherit; }
   object-fit: cover;
   object-position: var(--x, 50%) 45%;
 }
-.ville-photo.visible { animation: rapproche 14s linear forwards; }
-@keyframes rapproche { from { transform: scale(1.02); } to { transform: scale(1.12); } }
 
+.ville-photo img { opacity: 0; transition: opacity .9s ease; }
 html[data-theme='jour'] .photo-jour,
-html[data-theme='nuit'] .photo-nuit { z-index: 2; }
+html[data-theme='nuit'] .photo-nuit { opacity: 1; }
 
-/* Lever du soleil : le jour s'ouvre depuis l'horizon, la ville passe par l'aube dorée. */
-.hero.lever .photo-jour {
-  -webkit-mask-image: radial-gradient(ellipse 150% 120% at 50% 82%, #000 calc(var(--r) - 55%), transparent var(--r));
-  mask-image: radial-gradient(ellipse 150% 120% at 50% 82%, #000 calc(var(--r) - 55%), transparent var(--r));
-  animation: lever 3.2s linear both;
-}
-.hero.lever .photo-nuit { animation: aube 3.2s ease-out both; }
-@keyframes lever {
-  0% { --r: 0%; filter: brightness(.85) saturate(1.7) sepia(.55) hue-rotate(-15deg); }
-  55% { filter: brightness(1.05) saturate(1.35) sepia(.25) hue-rotate(-6deg); }
-  100% { --r: 210%; filter: none; }
-}
-@keyframes aube {
-  0% { filter: none; }
-  60% { filter: brightness(1.25) saturate(1.3) sepia(.45) hue-rotate(-20deg); }
-  100% { filter: brightness(1.3) saturate(1.2) sepia(.5) hue-rotate(-20deg); }
-}
-/* Coucher : la ville rougit, puis la nuit descend du ciel. */
-.hero.coucher .photo-nuit {
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--r) - 60%), transparent var(--r));
-  mask-image: linear-gradient(180deg, #000 calc(var(--r) - 60%), transparent var(--r));
-  animation: coucher 3.2s cubic-bezier(.5, 0, .6, 1) both;
-}
-.hero.coucher .photo-jour { animation: rougeoie 3.2s ease-out both; }
-@keyframes coucher { 0%, 12% { --r: 0%; } 100% { --r: 170%; } }
-@keyframes rougeoie {
-  0% { filter: none; }
-  40% { filter: brightness(.95) saturate(1.6) sepia(.55) hue-rotate(-20deg); }
-  100% { filter: brightness(.55) saturate(1.3) sepia(.7) hue-rotate(-30deg); }
-}
-.soleil {
-  position: absolute;
-  inset: -30% 0;
-  z-index: 4;
-  opacity: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at 50% 78%, rgb(255 244 214) 0 2.2%, rgb(255 214 140 / .85) 4.5%, transparent 16%),
-    radial-gradient(ellipse 60% 34% at 50% 80%, rgb(255 170 80 / .8), rgb(230 90 80 / .35) 55%, transparent 85%),
-    linear-gradient(0deg, transparent 15%, rgb(255 140 70 / .28) 30%, transparent 60%);
-}
-.hero.lever .soleil { animation: soleil-monte 3.2s ease-in-out both; }
-.hero.coucher .soleil { animation: soleil-descend 3.2s ease-in-out both; }
-@keyframes soleil-monte {
-  0% { opacity: 0; transform: translateY(22%); }
-  35% { opacity: 1; }
-  70% { opacity: .75; }
-  100% { opacity: 0; transform: translateY(-18%); }
-}
-@keyframes soleil-descend {
-  0% { opacity: 0; transform: translateY(-16%); }
-  30% { opacity: 1; }
-  65% { opacity: .6; }
-  100% { opacity: 0; transform: translateY(24%); }
-}
-
-.lune {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  opacity: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at 76% 20%, rgb(250 247 236) 0 1.5%, rgb(220 230 255 / .5) 2.4%, transparent 7%),
-    radial-gradient(circle at 76% 20%, rgb(150 175 255 / .3), transparent 26%);
-}
-.hero.coucher .lune { animation: lune-monte 3.2s var(--doux) both; }
-@keyframes lune-monte {
-  0%, 35% { opacity: 0; transform: translateY(18%); }
-  80% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-2%); }
-}
+/* Changement d'ambiance : la nouvelle page s'ouvre en cercle depuis la lampe (app.js). */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+html.en-bascule *, html.en-bascule *::before, html.en-bascule *::after { transition: none !important; }
 
 .hero-voile {
   z-index: 3;
@@ -450,12 +382,13 @@ h2 {
   font: 600 clamp(36px, 4.6vw, 60px)/1.04 var(--titre);
   letter-spacing: -.012em;
   max-width: 20ch;
+  width: fit-content;
   text-wrap: balance;
 }
 h2::after {
   content: '';
   display: block;
-  width: 64px;
+  width: 100%;
   height: 3px;
   margin-top: 18px;
   border-radius: 3px;
@@ -885,8 +818,7 @@ html[data-theme='nuit'] .demande-etat.erreur { color: #ffb0a4; }
   .formule-carte { transform: none !important; }
   .carte-interieur { transition: none; }
   .ville-photo { transition-duration: .01s; }
-  .ville-photo.visible { animation: none; }
-  .hero.lever .photo-jour, .hero.coucher .photo-nuit, .hero.coucher .photo-jour, .hero .soleil, .hero .lune { animation: none; -webkit-mask-image: none; mask-image: none; }
+  .ville-photo img { transition: none; }
   .curseur::after { display: none; }
   .ville-drapeau.apparait { animation: none; }
   .trajet-ligne path { stroke-dashoffset: 0; animation: none !important; }
@@ -972,3 +904,7 @@ html[data-theme='nuit'] .demande-etat.erreur { color: #ffb0a4; }
   .bouton-or::before, .carte-plaque::after, .eclats i, .aide-licences:popover-open { animation: none; }
 }
 .aide-secours { position: fixed; inset: 0; z-index: 60; }
+
+/* Un peu de chaleur : halos dorés sur les bandes et les tarifs. */
+.fonctionnement, .etudiant, .confiance { background-image: var(--halo-section); }
+.tarifs, .demo { background-image: radial-gradient(ellipse 60% 45% at 50% 0%, rgb(231 196 111 / .16), transparent 70%); }

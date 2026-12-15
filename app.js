@@ -10,39 +10,48 @@ const REGLAGES = {
 // [clé, ville, pays, côté du texte (g ou d), position du monument dans la photo en %, drapeau]
 // Le texte se place du côté libre pour ne jamais cacher le monument ; sur téléphone, la photo se cadre sur lui.
 const DESTINATIONS = [
-  ['paris', 'Paris', 'France', 'd', 14, 'fr'],
-  ['montreal', 'Montréal', 'Canada', 'g', 55, 'ca'],
-  ['istanbul', 'Istanbul', 'Turquie', 'd', 40, 'tr'],
-  ['rome', 'Rome', 'Italie', 'g', 62, 'it'],
-  ['londres', 'Londres', 'Angleterre', 'g', 68, 'gb-eng'],
-  ['madrid', 'Madrid', 'Espagne', 'd', 16, 'es'],
-  ['kuala-lumpur', 'Kuala Lumpur', 'Malaisie', 'd', 48, 'my'],
-  ['new-york', 'New York', 'États-Unis', 'd', 27, 'us'],
-  ['sofia', 'Sofia', 'Bulgarie', 'g', 52, 'bg'],
-  ['sydney', 'Sydney', 'Australie', 'd', 30, 'au'],
+  ['paris', 'Paris', 'France', 'd', 50, 'fr'],
+  ['montreal', 'Montréal', 'Canada', 'g', 50, 'ca'],
+  ['istanbul', 'Istanbul', 'Turquie', 'd', 50, 'tr'],
+  ['rome', 'Rome', 'Italie', 'd', 50, 'it'],
+  ['londres', 'Londres', 'Angleterre', 'g', 50, 'gb-eng'],
+  ['madrid', 'Madrid', 'Espagne', 'd', 50, 'es'],
+  ['kuala-lumpur', 'Kuala Lumpur', 'Malaisie', 'd', 50, 'my'],
+  ['new-york', 'New York', 'États-Unis', 'd', 50, 'us'],
+  ['sofia', 'Sofia', 'Bulgarie', 'g', 50, 'bg'],
+  ['sydney', 'Sydney', 'Australie', 'd', 50, 'au'],
 ]
 const DUREE = 8000
-const PASSAGE = 3200
 const racine = document.documentElement
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ---------- Mode jour / nuit ---------- */
 
 const hero = document.querySelector('.hero')
-let finPassage = 0
 
-const appliquerMode = (mode, anime = true) => {
-  if (racine.dataset.theme === mode) return
-  clearTimeout(finPassage)
-  hero.classList.remove('lever', 'coucher')
-  if (anime && !mouvementReduit) {
-    void hero.offsetWidth
-    hero.classList.add(mode === 'jour' ? 'lever' : 'coucher')
-    finPassage = setTimeout(() => hero.classList.remove('lever', 'coucher'), PASSAGE + 100)
-  }
+const changerMode = (mode) => {
   racine.dataset.theme = mode
   try { sessionStorage.setItem('destino-mode', mode) } catch (e) {}
   veilleuse.etat(mode)
+}
+// La nouvelle ambiance s'ouvre en cercle depuis la lampe, sur toute la page.
+const appliquerMode = (mode, anime = true) => {
+  if (racine.dataset.theme === mode) return
+  if (!anime || mouvementReduit || !document.startViewTransition) return changerMode(mode)
+  const lampe = document.querySelector('.veilleuse-lampe')
+  const r = lampe ? lampe.getBoundingClientRect() : { left: innerWidth, top: 0, width: 0, height: 0 }
+  const x = r.left + r.width / 2
+  const y = r.top + r.height / 2
+  const rayon = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  racine.classList.add('en-bascule')
+  const passage = document.startViewTransition(() => changerMode(mode))
+  passage.ready.then(() => {
+    racine.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rayon}px at ${x}px ${y}px)`] },
+      { duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+    )
+  }).catch(() => {})
+  passage.finished.finally(() => racine.classList.remove('en-bascule'))
 }
 const basculerMode = () => appliquerMode(racine.dataset.theme === 'nuit' ? 'jour' : 'nuit')
 
@@ -262,11 +271,16 @@ let enPause = mouvementReduit
 let reste = DUREE
 let debut = 0
 
-const sources = (cle, moment) => ({
-  src: `img/villes/${cle}-${moment}-1920.webp`,
-  srcset: `img/villes/${cle}-${moment}-960.webp 960w, img/villes/${cle}-${moment}-1920.webp 1920w`,
-})
+// Écran en hauteur (téléphone) : un recadrage vertical, net, au lieu d'une bande de la photo agrandie.
+const enHauteur = matchMedia('(max-aspect-ratio: 4/5)')
+const sources = (cle, moment) => {
+  const f = (suffixe) => `img/villes/${cle}-${moment}-${suffixe}.webp?v=2`
+  return enHauteur.matches
+    ? { src: f('p1080'), srcset: `${f('p720')} 720w, ${f('p1080')} 1080w, ${f('p1440')} 1440w` }
+    : { src: f('1920'), srcset: `${f('960')} 960w, ${f('1920')} 1920w, ${f('2880')} 2880w` }
+}
 const charger = (img, s) => new Promise((ok) => {
+  img.closest('picture')?.querySelectorAll('source').forEach((el) => el.remove())
   img.srcset = s.srcset
   img.src = s.src
   if (img.complete && img.naturalWidth) return ok()
@@ -622,7 +636,7 @@ const message = (texte, erreur = false) => {
 const texteWhatsapp = () => {
   const [nom, cyber, , mot] = champs.map((c) => c.value.trim())
   let t = 'Bonjour, je voudrais une démonstration de Destino'
-  if (cyber) t += ` pour le cyber ${cyber}`
+  if (cyber) t += ` pour ${cyber}`
   t += '.'
   if (nom) t += ` Je suis ${nom}.`
   if (mot) t += ` ${mot}`
@@ -641,7 +655,7 @@ formulaire.addEventListener('submit', async (e) => {
   vides.forEach((c) => c.setAttribute('aria-invalid', 'true'))
   if (vides.length) {
     vides[0].focus()
-    return message('Remplissez votre nom, le nom du cyber et votre e-mail.', true)
+    return message('Remplissez votre nom, le nom de votre agence et votre e-mail.', true)
   }
   if (!emailValide(champs[2].value)) {
     champs[2].setAttribute('aria-invalid', 'true')

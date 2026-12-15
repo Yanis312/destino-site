@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destino, le suivi des dossiers d'études et de visa pour les cybers</title>
-<meta name="description" content="Destino aide les cybers et agences d'études en Algérie à suivre chaque dossier d'études et de visa : pièces, étapes, échéances et messages, de la première pièce jusqu'au départ.">
+<title>Destino, le suivi des dossiers d'études et de visa pour les agences et les cybers</title>
+<meta name="description" content="Destino aide les agences d'études et les cybers en Algérie à suivre chaque dossier d'études et de visa : pièces, étapes, échéances et messages, de la première pièce jusqu'au départ.">
 <meta name="theme-color" content="#0a0e1a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_DZ">
 <meta property="og:title" content="Destino, le dossier jusqu'au départ">
-<meta property="og:description" content="Le suivi des dossiers d'études et de visa pour les cybers, pour toutes vos destinations.">
-<meta property="og:image" content="img/villes/paris-jour-1920.webp">
+<meta property="og:description" content="Le suivi des dossiers d'études et de visa pour les agences et les cybers, pour toutes vos destinations.">
+<meta property="og:image" content="img/villes/paris-jour-1920.webp?v=2">
 <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
 <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
@@ -27,7 +27,7 @@
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=202612110012">
+<link rel="stylesheet" href="style.css?v=202612151405">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "inLanguage": "fr",
-  "description": "Logiciel de suivi des dossiers d'études et de visa pour les cybers et agences d'études en Algérie.",
+  "description": "Logiciel de suivi des dossiers d'études et de visa pour les agences d'études et les cybers en Algérie.",
   "areaServed": "DZ",
   "creator": [{"@type": "Person", "name": "Sidali Hemdane"}, {"@type": "Person", "name": "Yanis Garoui"}]
 }
@@ -65,25 +65,27 @@
 <section class="hero" aria-label="Destinations d'études">
   <div class="hero-scene" aria-hidden="true">
     <div class="ville-photo visible" data-ville="paris">
-      <img class="photo-jour" alt="" fetchpriority="high" sizes="100vw"
-        src="img/villes/paris-jour-1920.webp"
-        srcset="img/villes/paris-jour-960.webp 960w, img/villes/paris-jour-1920.webp 1920w">
-      <img class="photo-nuit" alt="" sizes="100vw"
-        src="img/villes/paris-nuit-1920.webp"
-        srcset="img/villes/paris-nuit-960.webp 960w, img/villes/paris-nuit-1920.webp 1920w">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-jour-p720.webp?v=2 720w, img/villes/paris-jour-p1080.webp?v=2 1080w, img/villes/paris-jour-p1440.webp?v=2 1440w">
+        <img class="photo-jour" alt="" fetchpriority="high" sizes="100vw" src="img/villes/paris-jour-1920.webp?v=2"
+          srcset="img/villes/paris-jour-960.webp?v=2 960w, img/villes/paris-jour-1920.webp?v=2 1920w, img/villes/paris-jour-2880.webp?v=2 2880w">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-nuit-p720.webp?v=2 720w, img/villes/paris-nuit-p1080.webp?v=2 1080w, img/villes/paris-nuit-p1440.webp?v=2 1440w">
+        <img class="photo-nuit" alt="" sizes="100vw" src="img/villes/paris-nuit-1920.webp?v=2"
+          srcset="img/villes/paris-nuit-960.webp?v=2 960w, img/villes/paris-nuit-1920.webp?v=2 1920w, img/villes/paris-nuit-2880.webp?v=2 2880w">
+      </picture>
     </div>
     <div class="ville-photo" data-ville="">
       <img class="photo-jour" alt="" sizes="100vw" decoding="async">
       <img class="photo-nuit" alt="" sizes="100vw" decoding="async">
     </div>
-    <div class="soleil"></div>
-      <div class="lune"></div>
   </div>
   <div class="hero-voile" aria-hidden="true"></div>
 
   <div class="hero-texte">
     <h1>Chaque dossier d'études et de visa, suivi jusqu'au départ.</h1>
-    <p>Destino réunit les pièces, les étapes, les échéances et les messages de vos étudiants. Ils suivent leur dossier sur leur téléphone. Vous voyez tout votre cyber d'un coup d'œil.</p>
+    <p>Destino réunit les pièces, les étapes, les échéances et les messages de vos étudiants. Ils suivent leur dossier sur leur téléphone. Vous voyez toute votre agence d'un coup d'œil.</p>
     <div class="hero-boutons">
       <a class="bouton bouton-or" href="#demo">Demander une démo</a>
       <a class="bouton bouton-perle" href="#formules" data-vers-estimation>Estimer mon prix</a>
@@ -117,7 +119,7 @@
 
 <main id="contenu">
   <section class="probleme">
-    <h2>Quand un cyber grandit, le suivi des dossiers prend toute la journée.</h2>
+    <h2>Quand une agence grandit, le suivi des dossiers prend toute la journée.</h2>
     <ul class="probleme-liste">
       <li><strong>Des pièces partout.</strong> Passeports, relevés et attestations arrivent par WhatsApp, par e-mail ou sur une clé USB. Il faut les retrouver au moment du dépôt.</li>
       <li><strong>Des dates notées à la main.</strong> Un dépôt Campus France, une admission, un rendez-vous de visa&nbsp;: une date ratée peut coûter une année à l'étudiant.</li>
@@ -154,14 +156,14 @@
   </section>
 
   <section class="atouts">
-    <h2>Ce que Destino change dans votre cyber</h2>
+    <h2>Ce que Destino change dans votre agence</h2>
     <dl class="atouts-liste">
       <div><dt>Toutes vos destinations</dt><dd>France, Canada, Belgique, Allemagne, Espagne, Italie, Turquie, Malaisie et bien d'autres. Partez d'un modèle de démarche ou créez la vôtre.</dd></div>
       <div><dt>Une équipe organisée</dt><dd>Chaque employé suit ses dossiers. Vous transférez un dossier en un clic et voyez la charge de chacun.</dd></div>
       <div><dt>Les messages avec le dossier</dt><dd>Vous répondez à l'étudiant avec son résumé sous les yeux&nbsp;: vœux, étape en cours, paiements.</dd></div>
       <div><dt>Les formulaires officiels</dt><dd>Vous déposez le formulaire vierge une fois. L'étudiant le télécharge, le remplit et le renvoie.</dd></div>
       <div><dt>Les vœux suivis par écrit</dt><dd>L'étudiant propose ses établissements, vous validez ou vous le mettez en garde. Tout reste dans le dossier.</dd></div>
-      <div><dt>Votre cyber à vos couleurs</dt><dd>Votre logo et votre couleur apparaissent dans l'espace de vos étudiants.</dd></div>
+      <div><dt>Votre agence à vos couleurs</dt><dd>Votre logo et votre couleur apparaissent dans l'espace de vos étudiants.</dd></div>
     </dl>
   </section>
 
@@ -170,6 +172,7 @@
     <div class="etudiant-texte">
       <h2>Vos étudiants savent toujours où ils en sont</h2>
       <p>Leur destination, leur conseiller, leur prochaine étape et la date à ne pas manquer. Ils n'ont plus besoin d'appeler pour le savoir&nbsp;: c'est écrit sur leur téléphone.</p>
+      <p>Destino s'installe sur l'écran d'accueil, sur Android comme sur iPhone, et s'ouvre comme une application. Rien à télécharger dans un magasin d'applications.</p>
       <p>Pour un étudiant mineur, l'accord parental fait partie du dossier.</p>
     </div>
   </section>
@@ -177,11 +180,11 @@
   <section class="tarifs" id="tarifs">
     <div class="tarifs-intro">
       <h2>Tarifs</h2>
-      <p>Votre formule dépend du nombre de pays que votre cyber traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos étudiants est compris.</p>
+      <p>Votre formule dépend du nombre de pays que votre agence traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos étudiants est compris.</p>
     </div>
 
     <dl class="licences">
-      <div><dt>Full</dt><dd>Le propriétaire. Tout le cyber : dossiers, équipe, réglages et abonnement.</dd></div>
+      <div><dt>Full</dt><dd>Le propriétaire. Toute l'agence : dossiers, équipe, réglages et abonnement.</dd></div>
       <div><dt>Pro</dt><dd>Le superviseur. Ses dossiers, plus les pages que le propriétaire lui confie : tableau de bord, équipe, services, destinations.</dd></div>
       <div><dt>Basic</dt><dd>L'employé. Les dossiers qu'on lui confie, les messages et l'agenda.</dd></div>
     </dl>
@@ -417,8 +420,8 @@
   <section class="confiance" id="confiance">
     <h2>Vos dossiers restent à vous</h2>
     <div class="confiance-texte">
-      <p><strong>Chaque cyber est isolé.</strong> Un autre cyber ne peut jamais voir vos étudiants ni leurs documents. Dans votre équipe, chacun ne voit que ce que vous lui confiez.</p>
-      <p><strong>Pensé pour la loi algérienne.</strong> Destino est conçu pour respecter la loi 18-07 sur les données personnelles, modifiée en 2025. L'étudiant sait ce que le cyber fait de ses données et donne son accord.</p>
+      <p><strong>Chaque agence est isolée.</strong> Une autre agence ne peut jamais voir vos étudiants ni leurs documents. Dans votre équipe, chacun ne voit que ce que vous lui confiez.</p>
+      <p><strong>Pensé pour la loi algérienne.</strong> Destino est conçu pour respecter la loi 18-07 sur les données personnelles, modifiée en 2025. L'étudiant sait ce que l'agence fait de ses données et donne son accord.</p>
     </div>
   </section>
 
@@ -434,7 +437,7 @@
         <input id="nom" name="nom" autocomplete="name" required>
       </div>
       <div class="champ">
-        <label for="cyber">Nom du cyber</label>
+        <label for="cyber">Nom de l'agence ou du cyber</label>
         <input id="cyber" name="cyber" autocomplete="organization" required>
       </div>
       <div class="champ">
@@ -477,7 +480,7 @@
       <tbody>
           <tr><th scope="row">Dossiers des étudiants</th><td>Tous</td><td>Les siens</td><td>Ceux qu'on lui confie</td></tr>
           <tr><th scope="row">Messages et agenda</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td></tr>
-          <tr><th scope="row">Tableau de bord du cyber</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Tableau de bord de l'agence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Équipe et licences</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Services et destinations</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Démarches et apparence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
@@ -502,16 +505,16 @@
   <details class="photos">
     <summary>Crédits des photos</summary>
     <ul class="photos-liste">
-      <li>Paris : <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_the_Tour_Montparnasse,_1_May_2012_N2.jpg" rel="noopener">Getfunky</a>, CC BY 2.0</li>
-      <li>Montréal : <a href="https://commons.wikimedia.org/wiki/File:Montreal_Twilight_Panorama_2006.jpg" rel="noopener">Diliff</a>, CC BY-SA 3.0</li>
-      <li>Istanbul : <a href="https://commons.wikimedia.org/wiki/File:New_Mosque_in_2025_(cropped).jpg" rel="noopener">Jorge Franganillo</a>, CC BY 4.0</li>
-      <li>Rome : <a href="https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg" rel="noopener">Wilfredo Rodríguez (Wilfredor)</a>, CC0</li>
-      <li>Londres : <a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg" rel="noopener">Diliff</a>, CC BY-SA 3.0</li>
-      <li>Madrid : <a href="https://commons.wikimedia.org/wiki/File:Callao_in_the_twilight_zone.jpg" rel="noopener">César Astudillo</a>, CC BY-SA 2.0</li>
-      <li>Kuala Lumpur : <a href="https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg" rel="noopener">James Kerwin from Tbilisi</a>, CC BY 2.0</li>
-      <li>New York : <a href="https://commons.wikimedia.org/wiki/File:Moonrise_over_Manhattan_-_From_Jersey_City_Shoreline_-_New_Jersey_-_USA_-_05.jpg" rel="noopener">Adam Jones, Ph.D.</a>, CC BY-SA 3.0</li>
-      <li>Sofia : <a href="https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral,_Sofia,_Bulgaria_30.12.2012_-_panoramio.jpg" rel="noopener">Nikolai Karaneschev</a>, CC BY 3.0</li>
-      <li>Sydney : <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg" rel="noopener">Benh LIEU SONG (Flickr)</a>, CC BY-SA 4.0</li>
+      <li>Paris : jour <a href="https://commons.wikimedia.org/wiki/File:Front_de_Seine_as_seen_from_Pont_Mirabeau,_22_April_2014.jpg" rel="noopener">DXR</a>, CC BY-SA 2.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Front_de_Seine_as_seen_from_Pont_Mirabeau_140412_1.jpg" rel="noopener">DXR</a>, CC BY-SA 3.0</li>
+      <li>Montréal : jour <a href="https://commons.wikimedia.org/wiki/File:Vista_de_Montreal_desde_el_Monte_Royal,_Canad%C3%A1,_2017-08-12,_DD_70-74_PAN.jpg" rel="noopener">Diego Delso</a>, CC BY-SA 4.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Vista_de_Montreal_desde_el_Monte_Royal,_Canad%C3%A1,_2017-08-12,_DD_126-137_HDR_PAN.jpg" rel="noopener">Diego Delso</a>, CC BY-SA 4.0</li>
+      <li>Istanbul : jour <a href="https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg" rel="noopener">Moonik</a>, CC BY-SA 3.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Mezquita_de_Solim%C3%A1n,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_147-149_HDR.jpg" rel="noopener">Diego Delso</a>, CC BY-SA 4.0</li>
+      <li>Rome : jour <a href="https://commons.wikimedia.org/wiki/File:Foro_Romano_visto_dal_Vittoriano_Roma.jpg" rel="noopener">This Photo was taken by Wolfgang Moroder. Feel free to use m</a>, CC BY-SA 3.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg" rel="noopener">Diliff</a>, CC BY-SA 2.5</li>
+      <li>Londres : jour <a href="https://commons.wikimedia.org/wiki/File:City_of_London_skyline_from_London_City_Hall_-_Oct_2008_-_Aligned.jpg" rel="noopener">David Illif with image-alignment and Photoshoping by User:Co</a>, CC BY-SA 4.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Dusk_Feb_2006.jpg" rel="noopener">Diliff</a>, CC BY-SA 3.0</li>
+      <li>Madrid : jour <a href="https://commons.wikimedia.org/wiki/File:Monumento_a_Alfonso_XII_de_Espa%C3%B1a_en_los_Jardines_del_Retiro_-_04.jpg" rel="noopener">Carlos Delgado</a>, CC BY-SA 3.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Madrid_Gran_Via_Metropolis_(28895522813).jpg" rel="noopener">Nan Palmero from San Antonio, TX, USA</a>, CC BY 2.0</li>
+      <li>Kuala Lumpur : jour <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Skyline-03.jpg" rel="noopener">CEphoto, Uwe Aranas</a>, CC BY-SA 3.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg" rel="noopener">James Kerwin from Tbilisi</a>, CC BY 2.0</li>
+      <li>New York : jour <a href="https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Governors_Island_with_a_fishing_boat_(46294p).jpg" rel="noopener">Rhododendrites</a>, CC BY-SA 4.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:2024-11-17-Lower_Manhattan-0593.jpg" rel="noopener">Superbass</a>, CC BY-SA 4.0</li>
+      <li>Sofia : jour <a href="https://commons.wikimedia.org/wiki/File:Saint_Alexander_Nevsky_Cathedral,_Fa%C3%A7ade_from_Northeast.jpg" rel="noopener">Julian Lupyan</a>, Public domain ; nuit <a href="https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral,_Sofia_at_night_20180224-2.jpg" rel="noopener">Suicasmo</a>, CC BY-SA 4.0</li>
+      <li>Sydney : jour <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(3)_2019-06-21.jpg" rel="noopener">Benh LIEU SONG (Flickr)</a>, CC BY-SA 4.0 ; nuit <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_at_Night,_2025.jpg" rel="noopener">JustARandomEditor123</a>, CC BY-SA 4.0</li>
     </ul>
     <p>Photos de Wikimedia Commons, recadrées et compressées. Liens vers chaque photo et sa licence.</p>
   </details>
@@ -523,7 +526,7 @@
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
-<script src="app.js?v=202612110012" defer></script>
-<script src="logo-vivant.js?v=202612110012" defer></script>
+<script src="app.js?v=202612151405" defer></script>
+<script src="logo-vivant.js?v=202612151405" defer></script>
 </body>
 </html>
