@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr" data-theme="jour">
+<head>
+<title>Page introuvable, Destino</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/destino-site/img/logo/favicon.ico" sizes="48x48">
+<link rel="icon" href="/destino-site/img/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/destino-site/img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+  try {
+    const m = sessionStorage.getItem('destino-mode')
+    const h = new Date().getHours()
+    const nuit = m ? m === 'nuit' : h < 7 || h >= 20
+    document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="/destino-site/style.css?v=202612201200">
+<link rel="stylesheet" href="/destino-site/pages.css?v=202612201200">
+</head>
+<body>
+<header class="barre collee">
+  <a class="marque" href="/destino-site/" aria-label="Destino, accueil">
+    <img class="marque-symbole" src="/destino-site/img/logo/chrome-symbole-sombre.svg" alt="" width="34" height="34">
+    <span>Destino</span>
+  </a>
+  <div class="barre-actions" style="margin-left:auto">
+    <a class="bouton bouton-or bouton-petit" href="/destino-site/#demo">Demander une démo</a>
+  </div>
+</header>
+<main class="introuvable">
+  <h1>Cette page n'existe pas</h1>
+  <p>Le lien est peut-être ancien ou mal recopié. Revenez à l'accueil, ou écrivez-nous si vous cherchiez quelque chose de précis.</p>
+  <div class="actions">
+    <a class="bouton bouton-or" href="/destino-site/">Revenir à l'accueil</a>
+    <a class="bouton bouton-perle" href="https://wa.me/14389948668" rel="noopener">Nous écrire sur WhatsApp</a>
+  </div>
+</main>
+</body>
+</html>

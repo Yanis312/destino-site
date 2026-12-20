@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr" data-theme="jour">
+<head>
+<title>Confidentialité, Destino</title>
+<meta name="description" content="Ce que le site de Destino garde quand vous le visitez ou demandez une démonstration, et comment Destino protège les dossiers de vos candidats.">
+<link rel="canonical" href="https://yanis312.github.io/destino-site/confidentialite.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+<link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+  try {
+    const m = sessionStorage.getItem('destino-mode')
+    const h = new Date().getHours()
+    const nuit = m ? m === 'nuit' : h < 7 || h >= 20
+    document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css?v=202612201200">
+<link rel="stylesheet" href="pages.css?v=202612201200">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre collee">
+  <a class="marque" href="./" aria-label="Destino, accueil">
+    <img class="marque-symbole" src="img/logo/chrome-symbole-sombre.svg" alt="" width="34" height="34">
+    <span>Destino</span>
+  </a>
+  <div class="barre-actions" style="margin-left:auto">
+    <a class="bouton bouton-or bouton-petit" href="./#demo">Demander une démo</a>
+  </div>
+</header>
+<main id="contenu" class="page-simple">
+  <h1>Confidentialité</h1>
+  <div class="trait-or"></div>
+  <p class="version">Mise à jour le 20 décembre 2026</p>
+
+  <p>Cette page parle de ce site. Pour l'application Destino elle-même, les agences reçoivent leur propre politique de confidentialité et un contrat qui protège les données de leurs candidats.</p>
+
+  <h2>Ce que le site garde</h2>
+  <ul>
+    <li><strong>Rien, si vous ne faites que regarder.</strong> Pas de compte, pas de cookie de publicité ni de pistage, pas d'outil de mesure d'audience.</li>
+    <li><strong>Votre estimation</strong> (formule et nombre de licences) et le <strong>brouillon du formulaire</strong> restent dans votre navigateur, pour les retrouver à votre prochaine visite. Ils ne nous sont pas envoyés tant que vous ne cliquez pas sur « Envoyer ». Le brouillon s'efface après l'envoi.</li>
+    <li><strong>Le mode jour ou nuit</strong> que vous choisissez est gardé le temps de votre visite.</li>
+  </ul>
+
+  <h2>Quand vous demandez une démo</h2>
+  <p>Le formulaire envoie votre nom, le nom de votre agence, votre e-mail, votre message et votre estimation. Nous nous en servons seulement pour vous répondre et organiser la démonstration. Nous ne les vendons pas et ne les utilisons pas pour de la publicité.</p>
+  <p>Si vous passez par WhatsApp, votre message suit les règles de WhatsApp.</p>
+
+  <h2>Les services utilisés par le site</h2>
+  <ul>
+    <li><strong>Web3Forms</strong> transmet le formulaire jusqu'à notre boîte e-mail.</li>
+    <li><strong>Google Fonts</strong> fournit les polices d'écriture. Votre navigateur les télécharge chez Google, qui voit alors votre adresse IP.</li>
+    <li><strong>GitHub Pages</strong> héberge le site.</li>
+  </ul>
+  <p>Ces trois services sont situés hors d'Algérie. Ils ne reçoivent jamais les dossiers de vos candidats : ceux-ci restent dans l'application Destino.</p>
+
+  <h2>Combien de temps</h2>
+  <p>Nous gardons une demande de démo tant que nous échangeons avec vous, puis un an au plus si vous ne devenez pas client.</p>
+
+  <h2>Vos droits</h2>
+  <p>Vous pouvez nous demander de voir, corriger ou effacer ce que vous nous avez envoyé, en répondant à notre e-mail ou sur <a href="https://wa.me/14389948668" rel="noopener">WhatsApp</a>. Nous répondons sous un mois. Vous pouvez aussi saisir l'ANPDP, l'autorité algérienne de protection des données personnelles.</p>
+
+  <h2>Les dossiers de vos candidats, dans l'application</h2>
+  <ul>
+    <li>Chaque agence est isolée des autres. L'équipe Destino ne voit jamais les candidats, les dossiers ni les documents.</li>
+    <li>Les identifiants Campus France ou IRCC sont chiffrés et ne s'affichent qu'avec un code personnel.</li>
+    <li>Chaque document passe à l'antivirus à son arrivée, et chaque action est notée dans le journal de l'agence.</li>
+    <li>Les sauvegardes sont chiffrées, chaque nuit.</li>
+  </ul>
+
+  <p style="margin-top:48px"><a class="bouton bouton-or" href="./#demo">Demander une démo</a></p>
+</main>
+<footer class="pied">
+  <div class="pied-haut">
+    <a class="marque" href="./" aria-label="Destino, accueil">
+      <img class="marque-symbole" src="img/logo/chrome-symbole-sombre.svg" alt="" width="34" height="34">
+      <span>Destino</span>
+    </a>
+    <nav class="pied-liens" aria-label="Liens du pied de page"><a href="./">Accueil</a><a href="./#tarifs">Tarifs</a><a href="confidentialite.html" aria-current="page">Confidentialité</a></nav>
+  </div>
+  <p class="credits">Développé par Yanis Garoui et Sidali Hemdane</p>
+</footer>
+</body>
+</html>

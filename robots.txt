@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yanis312.github.io/destino-site/sitemap.xml

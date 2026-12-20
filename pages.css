@@ -1,0 +1,20 @@
+/* Pages simples du site (confidentialité, page introuvable). Reprend les couleurs et les polices de style.css. */
+.page-simple { max-width: 720px; margin: 0 auto; padding: 140px var(--marge) 96px; }
+.page-simple h1 { font-family: var(--titre); font-weight: 600; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; margin: 0 0 12px; }
+.page-simple h2 { font-family: var(--titre); font-weight: 600; font-size: 28px; line-height: 1.2; margin: 48px 0 12px; }
+.page-simple p, .page-simple li { color: var(--encre-2); }
+.page-simple strong { color: var(--encre); font-weight: 600; }
+.page-simple ul { padding-left: 1.2em; }
+.page-simple li + li { margin-top: 6px; }
+.page-simple a { color: var(--or-texte); text-underline-offset: 3px; }
+.page-simple .version { font-size: 15px; margin: 0 0 40px; }
+.page-simple .trait-or { height: 2px; width: 96px; background: var(--chrome-trait); border-radius: 2px; margin: 0 0 24px; }
+.introuvable { min-height: 100dvh; display: grid; place-content: center; text-align: center; padding: 120px var(--marge) 80px; }
+.introuvable h1 { font-family: var(--titre); font-weight: 600; font-size: clamp(44px, 7vw, 72px); line-height: 1.05; margin: 0 0 16px; }
+.introuvable p { color: var(--encre-2); max-width: 30em; margin: 0 auto 32px; }
+.introuvable .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.pied-liens { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+.pied-liens a { color: var(--encre-2); text-underline-offset: 3px; }
+.pied-liens a:hover { color: var(--or-texte); }
+.pied > .pied-liens { margin-top: 24px; }
+.page-simple h2 { text-wrap: wrap; max-width: none; }
