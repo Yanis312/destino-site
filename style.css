@@ -259,7 +259,9 @@ html[data-theme='nuit'] .photo-nuit { opacity: 1; }
 /* Changement d'ambiance : la nouvelle page s'ouvre en cercle depuis la lampe (app.js). */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { z-index: 2; }
+::view-transition-new(root) { z-index: 2;
+  -webkit-mask-image: linear-gradient(115deg, transparent 0 42%, #000 58% 100%); mask-image: linear-gradient(115deg, transparent 0 42%, #000 58% 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
 html.en-bascule *, html.en-bascule *::before, html.en-bascule *::after { transition: none !important; }
 
 .hero-voile {

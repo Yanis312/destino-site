@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destino, le suivi des dossiers d'études et de visa pour les agences et les cybers</title>
-<meta name="description" content="Destino aide les agences d'études et les cybers en Algérie à suivre chaque dossier d'études et de visa : pièces, étapes, échéances et messages, de la première pièce jusqu'au départ.">
+<title>Destino, le suivi des dossiers d'études et de visa pour les agences d'études, de visa et de voyage</title>
+<meta name="description" content="Destino aide les agences d'études, de visa et de voyage en Algérie à suivre chaque dossier d'études et de visa : pièces, étapes, échéances et messages, de la première pièce jusqu'au départ.">
 <meta name="theme-color" content="#0a0e1a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_DZ">
 <meta property="og:title" content="Destino, le dossier jusqu'au départ">
-<meta property="og:description" content="Le suivi des dossiers d'études et de visa pour les agences et les cybers, pour toutes vos destinations.">
+<meta property="og:description" content="Le suivi des dossiers d'études et de visa pour les agences d'études, de visa et de voyage, pour toutes vos destinations.">
 <meta property="og:url" content="https://yanis312.github.io/destino-site/">
 <meta property="og:image" content="https://yanis312.github.io/destino-site/img/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Destino, le dossier jusqu'au départ : le suivi des dossiers d'études et de visa pour les agences et les cybers">
+<meta property="og:image:alt" content="Destino, le dossier jusqu'au départ : le suivi des dossiers d'études et de visa pour les agences d'études, de visa et de voyage">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://yanis312.github.io/destino-site/">
 <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
@@ -33,6 +33,13 @@
     document.documentElement.dataset.theme = nuit ? 'nuit' : 'jour'
   } catch (e) {}
 </script>
+<script>
+  // Ouverture : une fois par visite, et jamais si le visiteur demande moins d'animations.
+  try {
+    if (!sessionStorage.getItem('destino-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro')
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="style.css?v=202612151405">
 <link rel="stylesheet" href="pages.css?v=202612201200">
 <script type="application/ld+json">
@@ -43,13 +50,33 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "inLanguage": "fr",
-  "description": "Logiciel de suivi des dossiers d'études et de visa pour les agences d'études et les cybers en Algérie.",
+  "description": "Logiciel de suivi des dossiers d'études et de visa pour les agences d'études, de visa et de voyage en Algérie.",
   "areaServed": "DZ",
   "creator": [{"@type": "Person", "name": "Sidali Hemdane"}, {"@type": "Person", "name": "Yanis Garoui"}]
 }
 </script>
 </head>
 <body>
+<div id="intro">
+  <svg class="intro-ciel" aria-hidden="true"></svg>
+  <div class="intro-centre" aria-hidden="true">
+    <svg class="intro-logo" viewBox="0 0 256 256">
+      <defs>
+        <linearGradient id="intro-or" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="216" y2="226"><stop offset="0" stop-color="#7a5216"/><stop offset="0.14" stop-color="#e6bd58"/><stop offset="0.27" stop-color="#fff6d6"/><stop offset="0.33" stop-color="#f2d27c"/><stop offset="0.42" stop-color="#b7862e"/><stop offset="0.47" stop-color="#5e3d0e"/><stop offset="0.53" stop-color="#6e4912"/><stop offset="0.64" stop-color="#d9ae4c"/><stop offset="0.76" stop-color="#fdeab0"/><stop offset="0.82" stop-color="#e9c467"/><stop offset="1" stop-color="#8f6420"/></linearGradient>
+        <linearGradient id="intro-reflet" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="200" y2="220"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+        <radialGradient id="intro-bille" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#f0cd6a"/><stop offset=".75" stop-color="#b98a30"/><stop offset="1" stop-color="#6e4a12"/></radialGradient>
+      </defs>
+      <path class="intro-trait" d="M116 202H122A74 74 0 0 0 122 54H66V152" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8a6220" stroke-width="30"/>
+      <path class="intro-trait" d="M116 202H122A74 74 0 0 0 122 54H66V152" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#intro-or)" stroke-width="25" transform="translate(-1 -1)"/>
+      <path class="intro-trait" d="M116 202H122A74 74 0 0 0 122 54H66V152" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff6dc" stroke-width="25" transform="translate(-1 -1)"/>
+      <path class="intro-reflet" d="M66 152V54H122A74 74 0 0 1 122 202H116" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="url(#intro-reflet)" stroke-width="7" transform="translate(-4 -4)" opacity="0"/>
+      <g class="intro-bille" style="transform-origin:66px 202px;transform-box:view-box"><circle cx="66" cy="202" r="19" fill="url(#intro-bille)"/><ellipse cx="59" cy="195" rx="6.5" ry="4" fill="#fff" opacity=".6" transform="rotate(-35 59 195)"/></g>
+    </svg>
+    <div class="intro-nom"><span>D</span><span>e</span><span>s</span><span>t</span><span>i</span><span>n</span><span>o</span></div>
+  </div>
+  <div class="intro-comete"><div class="intro-queue"></div><div class="intro-tete"></div></div>
+  <button class="intro-passer" type="button">Passer</button>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icone-whatsapp" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
@@ -65,7 +92,7 @@
   </nav>
   <div class="barre-actions">
     <div class="veilleuse" data-etat="jour"></div>
-    <a class="bouton bouton-or bouton-petit" href="#demo">Demander une démo</a>
+    <a class="bouton bouton-or bouton-petit" href="#demo">Essayer avec mon agence</a>
   </div>
 </header>
 
@@ -91,13 +118,13 @@
   <div class="hero-voile" aria-hidden="true"></div>
 
   <div class="hero-texte">
-    <h1>Chaque dossier d'études et de visa, suivi jusqu'au départ.</h1>
-    <p>Destino réunit les pièces, les étapes, les échéances et les messages de vos étudiants. Ils suivent leur dossier sur leur téléphone. Vous voyez toute votre agence d'un coup d'œil.</p>
+    <h1>Chaque dossier d'études, de visa et de voyage, suivi jusqu'au départ.</h1>
+    <p>Destino réunit les pièces, les étapes, les paiements et les messages de vos candidats et de vos voyageurs. Ils suivent leur dossier sur leur téléphone. Vous voyez toute votre agence d'un coup d'œil.</p>
     <div class="hero-boutons">
-      <a class="bouton bouton-or" href="#demo">Demander une démo</a>
+      <a class="bouton bouton-or" href="#demo">Essayer avec mon agence</a>
       <a class="bouton bouton-perle" href="#formules" data-vers-estimation>Estimer mon prix</a>
     </div>
-    <p class="hero-prix">À partir de <b>1&nbsp;200&nbsp;DA</b> par mois, l'espace des étudiants compris.</p>
+    <p class="hero-prix">À partir de <b>1&nbsp;200&nbsp;DA</b> par mois, l'espace des candidats compris.</p>
   </div>
 
   <div class="hero-destination">
@@ -129,9 +156,9 @@
     <h2>Quand une agence grandit, le suivi des dossiers prend toute la journée.</h2>
     <ul class="probleme-liste">
       <li><strong>Des pièces partout.</strong> Passeports, relevés et attestations arrivent par WhatsApp, par e-mail ou sur une clé USB. Il faut les retrouver au moment du dépôt.</li>
-      <li><strong>Des dates notées à la main.</strong> Un dépôt Campus France, une admission, un rendez-vous de visa&nbsp;: une date ratée peut coûter une année à l'étudiant.</li>
-      <li><strong>Le téléphone qui sonne sans arrêt.</strong> «&nbsp;Mon dossier en est où&nbsp;?&nbsp;» revient dix fois par jour, pour chaque étudiant.</li>
-      <li><strong>Un employé absent, des dossiers bloqués.</strong> Personne d'autre ne sait où il en était, ni ce qu'il avait promis à l'étudiant.</li>
+      <li><strong>Des dates notées à la main.</strong> Un dépôt Campus France, une admission, un rendez-vous de visa&nbsp;: une date ratée peut coûter une année au candidat.</li>
+      <li><strong>Le téléphone qui sonne sans arrêt.</strong> «&nbsp;Mon dossier en est où&nbsp;?&nbsp;» revient dix fois par jour, pour chaque candidat.</li>
+      <li><strong>Un employé absent, des dossiers bloqués.</strong> Personne d'autre ne sait où il en était, ni ce qu'il avait promis au candidat.</li>
     </ul>
   </section>
 
@@ -140,17 +167,17 @@
     <div class="etapes">
       <article class="etape">
         <div class="etape-texte">
-          <h3>Vous créez le dossier et invitez l'étudiant</h3>
+          <h3>Vous créez le dossier et invitez le candidat</h3>
           <p>Nom, téléphone et démarche&nbsp;: le dossier se crée avec toutes les étapes de la destination choisie. L'invitation part par WhatsApp ou par e-mail.</p>
         </div>
-        <figure class="ecran ecran-bureau"><img class="vue-clair" src="img/app/cyber-dossier-clair.webp" alt="Destino : la fiche d'un dossier, avec le bouton pour inviter l'étudiant" loading="lazy" width="1440" height="900"><img class="vue-sombre" src="img/app/cyber-dossier-sombre.webp" alt="" loading="lazy" width="1440" height="900"></figure>
+        <figure class="ecran ecran-bureau"><img class="vue-clair" src="img/app/cyber-dossier-clair.webp" alt="Destino : la fiche d'un dossier, avec le bouton pour inviter le candidat" loading="lazy" width="1440" height="900"><img class="vue-sombre" src="img/app/cyber-dossier-sombre.webp" alt="" loading="lazy" width="1440" height="900"></figure>
       </article>
       <article class="etape">
         <div class="etape-texte">
-          <h3>L'étudiant envoie ses pièces depuis son téléphone</h3>
+          <h3>Le candidat envoie ses pièces depuis son téléphone</h3>
           <p>Il voit sa prochaine étape, photographie ses documents et les envoie. Si une pièce est refusée, il lit pourquoi et la renvoie.</p>
         </div>
-        <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-pieces-clair.webp" alt="Espace de l'étudiant sur téléphone : les pièces à envoyer" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-pieces-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
+        <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-pieces-clair.webp" alt="Espace du candidat sur téléphone : les pièces à envoyer" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-pieces-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
       </article>
       <article class="etape">
         <div class="etape-texte">
@@ -162,32 +189,115 @@
     </div>
   </section>
 
+  <section class="espaces" id="espaces">
+    <div class="espaces-tete">
+      <h2>Deux espaces, une seule agence</h2>
+      <div class="bascule-espace" role="group" aria-label="Choisir un espace">
+        <button type="button" data-espace="demarches" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Démarches</button>
+        <button type="button" data-espace="voyage" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Voyage</button>
+        <span class="bascule-curseur" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="espace-panneau" data-panneau="demarches">
+      <div class="espace-texte">
+        <p class="espace-nom">Destino Démarches</p>
+        <h3>Études et visas, étape par étape</h3>
+        <ul>
+          <li>Les étapes de chaque pays, prêtes à suivre ou faites par vous</li>
+          <li>Les pièces demandées, vérifiées, gardées dans le coffre-fort</li>
+          <li>Les échéances qui remontent toutes seules le matin</li>
+          <li>Les frais de chaque démarche et ce qui reste à encaisser</li>
+        </ul>
+      </div>
+      <div class="maquette maquette-dossier" aria-hidden="true">
+        <div class="mq-tete"><span class="mq-photo" style="background-image:url(img/villes/paris-jour-p720.webp)"><i style="background-image:url(img/drapeaux/fr.svg)"></i></span><div><b>Amine</b><small>Études en France</small></div><em class="mq-badge">En cours</em></div>
+        <ol class="mq-etapes"><li class="fait">Compte Campus France</li><li class="fait">Vœux</li><li class="actuel">Entretien</li><li>Visa</li></ol>
+        <div class="mq-ligne"><span>Passeport</span><em class="ok">Validé</em></div>
+        <div class="mq-ligne"><span>Relevés de notes</span><em class="ok">Validé</em></div>
+        <div class="mq-ligne"><span>Attestation de prise en charge</span><em class="attente">Demandé</em></div>
+        <div class="mq-pied"><span>Entretien dans <b>6 jours</b></span><span class="mq-bouton">Ouvrir le dossier</span></div>
+      </div>
+    </div>
+
+    <div class="espace-panneau" data-panneau="voyage" hidden>
+      <div class="espace-texte">
+        <p class="espace-nom">Destino Voyage</p>
+        <h3>Omra, circuits et voyages en famille</h3>
+        <ul>
+          <li>Chaque voyage avec ses dates, son prix et ses places</li>
+          <li>Les familles regroupées, chaque voyageur avec son passeport</li>
+          <li>Les acomptes, les soldes et les retards, en un coup d'œil</li>
+          <li>Le contrat de voyage signé avant le départ</li>
+        </ul>
+      </div>
+      <div class="maquette maquette-voyage" aria-hidden="true">
+        <div class="mq-couverture" style="background-image:url(img/villes/istanbul-jour-960.webp)"><span>Départ dans 5 jours</span><i style="background-image:url(img/drapeaux/tr.svg)"></i></div>
+        <div class="mq-corps">
+          <b class="mq-titre">Turquie en famille</b><small>Du 28 déc. au 7 janv.</small>
+          <div class="mq-chiffres"><div><small>Prix par personne</small><b>120 000 DA</b></div><div><small>Voyageurs</small><b>3</b></div></div>
+          <div class="mq-ligne"><span>Inès, solde</span><em class="attente">40 000 DA restants</em></div>
+          <div class="mq-ligne"><span>Karim, contrat</span><em class="ok">Signé</em></div>
+          <div class="mq-jauge"><span style="width:66%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="atouts">
     <h2>Ce que Destino change dans votre agence</h2>
     <dl class="atouts-liste">
       <div><dt>Toutes vos destinations</dt><dd>France, Canada, Belgique, Allemagne, Espagne, Italie, Turquie, Malaisie et bien d'autres. Partez d'un modèle de démarche ou créez la vôtre.</dd></div>
       <div><dt>Une équipe organisée</dt><dd>Chaque employé suit ses dossiers. Vous transférez un dossier en un clic et voyez la charge de chacun.</dd></div>
-      <div><dt>Les messages avec le dossier</dt><dd>Vous répondez à l'étudiant avec son résumé sous les yeux&nbsp;: vœux, étape en cours, paiements.</dd></div>
-      <div><dt>Les formulaires officiels</dt><dd>Vous déposez le formulaire vierge une fois. L'étudiant le télécharge, le remplit et le renvoie.</dd></div>
-      <div><dt>Les vœux suivis par écrit</dt><dd>L'étudiant propose ses établissements, vous validez ou vous le mettez en garde. Tout reste dans le dossier.</dd></div>
-      <div><dt>Votre agence à vos couleurs</dt><dd>Votre logo et votre couleur apparaissent dans l'espace de vos étudiants.</dd></div>
+      <div><dt>Les messages avec le dossier</dt><dd>Vous répondez au candidat avec son résumé sous les yeux&nbsp;: vœux, étape en cours, paiements.</dd></div>
+      <div><dt>Les formulaires officiels</dt><dd>Vous déposez le formulaire vierge une fois. Le candidat le télécharge, le remplit et le renvoie.</dd></div>
+      <div><dt>Les vœux suivis par écrit</dt><dd>Le candidat propose ses établissements, vous validez ou vous le mettez en garde. Tout reste dans le dossier.</dd></div>
+      <div><dt>Votre agence à vos couleurs</dt><dd>Votre logo et votre couleur apparaissent dans l'espace de vos candidats.</dd></div>
     </dl>
   </section>
 
+  <section class="destinations" id="destinations" aria-label="Destinations">
+    <div class="dest-colle">
+      <div class="dest-tete">
+        <h2>Toutes les destinations de vos candidats</h2>
+        <p>Études, visas, voyages organisés&nbsp;: chaque pays a ses étapes dans Destino. Partez d'un modèle ou créez le vôtre.</p>
+      </div>
+      <ul class="dest-piste">
+        <li class="dest-carte"><img src="img/villes/paris-jour-p720.webp" alt="Paris, France" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/fr.svg" alt="" width="28" height="28"><span><b>Paris</b>France</span></div></li>
+        <li class="dest-carte"><img src="img/villes/montreal-jour-p720.webp" alt="Montréal, Canada" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/ca.svg" alt="" width="28" height="28"><span><b>Montréal</b>Canada</span></div></li>
+        <li class="dest-carte"><img src="img/villes/new-york-jour-p720.webp" alt="New York, États-Unis" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/us.svg" alt="" width="28" height="28"><span><b>New York</b>États-Unis</span></div></li>
+        <li class="dest-carte"><img src="img/villes/rome-jour-p720.webp" alt="Rome, Italie" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/it.svg" alt="" width="28" height="28"><span><b>Rome</b>Italie</span></div></li>
+        <li class="dest-carte"><img src="img/villes/madrid-jour-p720.webp" alt="Madrid, Espagne" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/es.svg" alt="" width="28" height="28"><span><b>Madrid</b>Espagne</span></div></li>
+        <li class="dest-carte"><img src="img/villes/londres-jour-p720.webp" alt="Londres, Royaume-Uni" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/gb-eng.svg" alt="" width="28" height="28"><span><b>Londres</b>Royaume-Uni</span></div></li>
+        <li class="dest-carte"><img src="img/villes/istanbul-jour-p720.webp" alt="Istanbul, Turquie" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/tr.svg" alt="" width="28" height="28"><span><b>Istanbul</b>Turquie</span></div></li>
+        <li class="dest-carte"><img src="img/villes/kuala-lumpur-jour-p720.webp" alt="Kuala Lumpur, Malaisie" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/my.svg" alt="" width="28" height="28"><span><b>Kuala Lumpur</b>Malaisie</span></div></li>
+        <li class="dest-carte"><img src="img/villes/sofia-jour-p720.webp" alt="Sofia, Bulgarie" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/bg.svg" alt="" width="28" height="28"><span><b>Sofia</b>Bulgarie</span></div></li>
+        <li class="dest-carte"><img src="img/villes/sydney-jour-p720.webp" alt="Sydney, Australie" loading="lazy" width="720" height="1080"><div class="dest-legende"><img class="dest-drapeau" src="img/drapeaux/au.svg" alt="" width="28" height="28"><span><b>Sydney</b>Australie</span></div></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="etudiant">
-    <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-accueil-clair.webp" alt="Accueil de l'étudiant : son projet, son conseiller et sa prochaine étape" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-accueil-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
+    <figure class="ecran ecran-telephone"><img class="vue-clair" src="img/app/etudiant-accueil-clair.webp" alt="Accueil du candidat : son projet, son conseiller et sa prochaine étape" loading="lazy" width="390" height="844"><img class="vue-sombre" src="img/app/etudiant-accueil-sombre.webp" alt="" loading="lazy" width="390" height="844"></figure>
     <div class="etudiant-texte">
-      <h2>Vos étudiants savent toujours où ils en sont</h2>
+      <h2>Vos candidats savent toujours où ils en sont</h2>
       <p>Leur destination, leur conseiller, leur prochaine étape et la date à ne pas manquer. Ils n'ont plus besoin d'appeler pour le savoir&nbsp;: c'est écrit sur leur téléphone.</p>
       <p>Destino s'installe sur l'écran d'accueil, sur Android comme sur iPhone, et s'ouvre comme une application. Rien à télécharger dans un magasin d'applications.</p>
-      <p>Pour un étudiant mineur, l'accord parental fait partie du dossier.</p>
+      <p>Pour un candidat mineur, l'accord parental fait partie du dossier.</p>
     </div>
   </section>
 
   <section class="tarifs" id="tarifs">
     <div class="tarifs-intro">
       <h2>Tarifs</h2>
-      <p>Votre formule dépend du nombre de pays que votre agence traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos étudiants est compris.</p>
+      <p>Votre formule dépend du nombre de pays que votre agence traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos candidats est compris.</p>
+    </div>
+
+    <div class="durees" role="radiogroup" aria-label="Durée de paiement">
+      <button type="button" role="radio" aria-checked="true" data-mois="1"><b>1 mois</b><span>Sans engagement</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mois="6"><b>6 mois</b><span class="remise">−10&nbsp;%</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mois="12"><b>12 mois</b><span class="remise">2 mois offerts</span><em>Le plus avantageux</em></button>
+      <span class="durees-curseur" aria-hidden="true"></span>
     </div>
 
     <dl class="licences">
@@ -210,7 +320,7 @@
                 <p class="plaque-pays">2 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;200</b>&nbsp;DA par mois</p>
-              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <p class="carte-note">Par licence Full. L'espace des candidats est compris.</p>
               <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
@@ -253,7 +363,7 @@
             </div>
           </div>
         </article>
-        <article class="formule-carte" data-formule="gold">
+        <article class="formule-carte vedette" data-formule="gold">
           <div class="carte-interieur">
             <div class="carte-face carte-recto">
               <div class="carte-plaque">
@@ -264,7 +374,7 @@
                 <p class="plaque-pays">Jusqu'à 5 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;500</b>&nbsp;DA par mois</p>
-              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <p class="carte-note">Par licence Full. L'espace des candidats est compris.</p>
               <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
@@ -318,7 +428,7 @@
                 <p class="plaque-pays">Jusqu'à 10 pays de destination</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>1&nbsp;800</b>&nbsp;DA par mois</p>
-              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <p class="carte-note">Par licence Full. L'espace des candidats est compris.</p>
               <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
@@ -372,7 +482,7 @@
                 <p class="plaque-pays">Pays sans limite</p>
               </div>
               <p class="carte-prix"><span>À partir de</span><b>2&nbsp;000</b>&nbsp;DA par mois</p>
-              <p class="carte-note">Par licence Full. L'espace des étudiants est compris.</p>
+              <p class="carte-note">Par licence Full. L'espace des candidats est compris.</p>
               <button class="lien-aide" type="button" popovertarget="aide-licences">Ce que permet chaque licence</button>
               <button class="bouton bouton-or" type="button" data-tourner>Estimer mon prix</button>
             </div>
@@ -427,8 +537,8 @@
   <section class="confiance" id="confiance">
     <h2>Vos dossiers restent à vous</h2>
     <div class="confiance-texte">
-      <p><strong>Chaque agence est isolée.</strong> Une autre agence ne peut jamais voir vos étudiants ni leurs documents. Dans votre équipe, chacun ne voit que ce que vous lui confiez.</p>
-      <p><strong>Pensé pour la loi algérienne.</strong> Destino est conçu pour respecter la loi 18-07 sur les données personnelles, modifiée en 2025. L'étudiant sait ce que l'agence fait de ses données et donne son accord.</p>
+      <p><strong>Chaque agence est isolée.</strong> Une autre agence ne peut jamais voir vos candidats ni leurs documents. Dans votre équipe, chacun ne voit que ce que vous lui confiez.</p>
+      <p><strong>Pensé pour la loi algérienne.</strong> Destino est conçu pour respecter la loi 18-07 sur les données personnelles, modifiée en 2025. Le candidat sait ce que l'agence fait de ses données et donne son accord.</p>
     </div>
   </section>
 
@@ -436,7 +546,7 @@
     <div class="demo-intro">
       <canvas class="logo-vivant demo-logo" width="480" height="480" aria-hidden="true" data-repli="img/logo/chrome-symbole-sombre.svg"></canvas>
       <h2>Voyez Destino avec vos propres démarches</h2>
-      <p>Une démonstration de 30 minutes, sur vos destinations. Laissez votre e-mail et nous vous répondons pour fixer le moment. Vous préférez le téléphone&nbsp;? Écrivez-nous sur WhatsApp.</p>
+      <p>Une présentation de 30 minutes, sur vos destinations. Laissez votre e-mail et nous vous répondons pour fixer le moment. Vous préférez le téléphone&nbsp;? Écrivez-nous sur WhatsApp.</p>
     </div>
     <form class="demande" novalidate>
       <div class="champ">
@@ -485,7 +595,7 @@
         <tr><td></td><th scope="col">Full<small>Propriétaire</small></th><th scope="col">Pro<small>Superviseur</small></th><th scope="col">Basic<small>Employé</small></th></tr>
       </thead>
       <tbody>
-          <tr><th scope="row">Dossiers des étudiants</th><td>Tous</td><td>Les siens</td><td>Ceux qu'on lui confie</td></tr>
+          <tr><th scope="row">Dossiers des candidats</th><td>Tous</td><td>Les siens</td><td>Ceux qu'on lui confie</td></tr>
           <tr><th scope="row">Messages et agenda</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td></tr>
           <tr><th scope="row">Tableau de bord de l'agence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Équipe et licences</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
@@ -534,6 +644,10 @@
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
+<link rel="stylesheet" href="effets.css">
+<script src="effets.js" defer></script>
+<script src="intro.js" defer></script>
+<script src="effets-theme.js" defer></script>
 <script src="app.js?v=202612151405" defer></script>
 <script src="logo-vivant.js?v=202612151405" defer></script>
 </body>

@@ -34,21 +34,16 @@ const changerMode = (mode) => {
   try { sessionStorage.setItem('destino-mode', mode) } catch (e) {}
   veilleuse.etat(mode)
 }
-// La nouvelle ambiance s'ouvre en cercle depuis la lampe, sur toute la page.
+// La nouvelle ambiance glisse sur la page comme un voile de soie, depuis le côté de la lampe.
 const appliquerMode = (mode, anime = true) => {
   if (racine.dataset.theme === mode) return
   if (!anime || mouvementReduit || !document.startViewTransition) return changerMode(mode)
-  const lampe = document.querySelector('.veilleuse-lampe')
-  const r = lampe ? lampe.getBoundingClientRect() : { left: innerWidth, top: 0, width: 0, height: 0 }
-  const x = r.left + r.width / 2
-  const y = r.top + r.height / 2
-  const rayon = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   racine.classList.add('en-bascule')
   const passage = document.startViewTransition(() => changerMode(mode))
   passage.ready.then(() => {
     racine.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rayon}px at ${x}px ${y}px)`] },
-      { duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+      { maskPosition: ['0% 0', '100% 0'], webkitMaskPosition: ['0% 0', '100% 0'] },
+      { duration: 1100, easing: 'cubic-bezier(.6, 0, .25, 1)', pseudoElement: '::view-transition-new(root)' },
     )
   }).catch(() => {})
   passage.finished.finally(() => racine.classList.remove('en-bascule'))
@@ -635,7 +630,7 @@ const message = (texte, erreur = false) => {
 
 const texteWhatsapp = () => {
   const [nom, cyber, , mot] = champs.map((c) => c.value.trim())
-  let t = 'Bonjour, je voudrais une démonstration de Destino'
+  let t = 'Bonjour, je voudrais essayer Destino avec mon agence'
   if (cyber) t += ` pour ${cyber}`
   t += '.'
   if (nom) t += ` Je suis ${nom}.`
@@ -689,7 +684,7 @@ formulaire.addEventListener('submit', async (e) => {
     if (!reponse.ok || String(retour.success) !== 'true') throw new Error(String(reponse.status))
     localStorage.removeItem(CLE_BROUILLON)
     formulaire.reset()
-    message('Demande envoyée. Nous vous répondons par e-mail pour fixer la démonstration.')
+    message('Demande envoyée. Nous vous répondons par e-mail pour fixer la présentation.')
   } catch (err) {
     message("La demande n'est pas partie. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.", true)
   } finally {

@@ -1,0 +1,22 @@
+/* Ouverture : une étoile filante se pose et trace le logo, puis le site s'ouvre depuis le point. */
+#intro { display: none; }
+html.intro #intro { display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: #f6ecd6;
+  background: radial-gradient(ellipse 80% 70% at 50% 100%, #2a1c0b 0%, #120d0a 45%, #0b0a10 80%);
+  -webkit-mask-image: linear-gradient(115deg, #000 0 42%, transparent 58% 100%); mask-image: linear-gradient(115deg, #000 0 42%, transparent 58% 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+html.intro, html.intro body { overflow: hidden; }
+#intro .intro-ciel { position: absolute; inset: 0; width: 100%; height: 100%; }
+#intro .intro-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vmin; }
+#intro .intro-logo { width: min(34vmin, 260px); height: min(34vmin, 260px); overflow: visible; }
+#intro .intro-nom { font-family: var(--titre, 'Cormorant Garamond', serif); font-weight: 600; font-size: clamp(56px, 11vmin, 120px); line-height: 1; letter-spacing: .01em; }
+#intro .intro-nom span { display: inline-block; opacity: 0; }
+#intro .intro-comete { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+#intro .intro-queue { position: absolute; right: 0; top: -2px; width: min(60vw, 640px); height: 4px; transform-origin: 100% 50%; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(230,189,88,0), rgba(230,189,88,.35) 55%, #fff4d2); }
+#intro .intro-tete { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fffaf0;
+  box-shadow: 0 0 0 3px rgba(253,234,176,.5), 0 0 18px 5px rgba(230,189,88,.5); }
+#intro .intro-passer { position: absolute; right: 24px; bottom: 24px; min-height: 44px; padding: 0 20px; border-radius: 22px; cursor: pointer;
+  border: 1px solid rgba(246,236,214,.35); background: rgba(246,236,214,.06); color: #f6ecd6; font: 600 15px/1 var(--texte, sans-serif); }
+#intro .intro-passer:hover { background: rgba(246,236,214,.14); }
+#intro .intro-passer:focus-visible { outline: 2px solid #e6bd58; outline-offset: 3px; }
+#intro .intro-bille { transform: scale(0); }
