@@ -605,7 +605,7 @@ if (!mouvementReduit && matchMedia('(hover: hover)').matches) {
 /* ---------- Le rappel de l'estimation, en bas de l'écran ---------- */
 
 const rappel = document.querySelector('.rappel')
-const zonesSansRappel = [hero, document.querySelector('.formules'), document.getElementById('demo')]
+const zonesSansRappel = [hero, document.querySelector('.formules'), document.getElementById('demo'), document.getElementById('equipe')]
 const visibles = new Set()
 const observateurRappel = new IntersectionObserver((entrees) => {
   entrees.forEach((en) => (en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target)))

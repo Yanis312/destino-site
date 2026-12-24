@@ -170,3 +170,26 @@ html[data-theme='nuit'] .durees .remise { color: #ff7a7a !important; }
 .effet-theme { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 900; pointer-events: none; view-transition-name: effet-theme; }
 ::view-transition-group(effet-theme) { z-index: 10; animation: none; }
 ::view-transition-old(effet-theme), ::view-transition-new(effet-theme) { animation: none; }
+
+/* Qui sommes-nous */
+.equipe { display: grid; gap: clamp(32px, 5vw, 56px); }
+.equipe-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 100px); align-items: end; }
+.equipe-intro p { color: var(--encre-2); max-width: 60ch; }
+.fondateurs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.fondateur { display: grid; justify-items: center; text-align: center; padding: 40px 28px 32px; border-radius: 28px; background: var(--fond-2); border: 1px solid var(--trait); }
+.fondateur-photo { width: clamp(180px, 18vw, 240px); aspect-ratio: 1; border-radius: 50%; padding: 6px; background: linear-gradient(135deg, #fdeab0, #e6bd58 50%, #a87a26); box-shadow: 0 24px 50px rgb(0 0 0 / .22); }
+.fondateur-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.fondateur h3 { margin-top: 24px; font-family: var(--titre); font-size: clamp(32px, 3vw, 44px); font-weight: 600; line-height: 1.1; }
+.fondateur-role { margin-top: 6px; color: var(--or-2); font-weight: 600; }
+.fondateur-liens { margin-top: 20px; display: flex; align-items: center; gap: 20px; }
+.fondateur-qr { width: 112px; height: 112px; border-radius: 14px; background: #fff; padding: 6px; box-shadow: 0 0 0 1px var(--trait); }
+.fondateur-texte { margin-top: 16px; color: var(--encre-2); font-size: 15px; }
+.bouton-linkedin { background: #0a66c2; color: #fff; }
+.bouton-linkedin svg { width: 18px; height: 18px; fill: currentColor; }
+.equipe-offre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 32px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--or-2) 45%, transparent); }
+.equipe-offre p { max-width: 60ch; }
+.equipe-boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) {
+  .equipe-intro, .fondateurs { grid-template-columns: 1fr; }
+  .fondateur-qr { display: none; }
+}
