@@ -62,7 +62,7 @@
 
 // Durée de paiement : 1 mois, 6 mois (-10 %), 12 mois (2 mois offerts). Les prix défilent jusqu'à la nouvelle valeur.
 addEventListener('DOMContentLoaded', () => {
-  const groupe = document.querySelector('.durees')
+  const groupe = document.querySelector('.durees-temps')
   if (!groupe || typeof FORMULES === 'undefined') return
   const FACTEUR = { 1: 1, 6: 0.9, 12: 10 / 12 }
   let mois = 1
@@ -93,9 +93,12 @@ addEventListener('DOMContentLoaded', () => {
     const f = FACTEUR[mois]
     document.querySelectorAll('.formule-carte').forEach((carte) => {
       const cle = carte.dataset.formule
-      const base = FORMULES[cle].full
+      const deux = typeof etat !== 'undefined' && etat.offre === 'deux'
+      const base = typeof prixLicence === 'function' ? prixLicence(cle, 'full') : FORMULES[cle].full
+      const plein = FORMULES[cle].full * (deux ? 2 : 1)
+      const remises = [deux ? '−20 %' : '', mois === 6 ? '−10 %' : mois === 12 ? '2 mois offerts' : ''].filter(Boolean).join(' et ')
       animer(carte.querySelector('.carte-prix b'), base * f)
-      carte.querySelector('.prix-barre').innerHTML = mois === 1 ? '' : `<s>${fmt(base)} DA</s><span class="remise-carte">${mois === 6 ? '−10 %' : '2 mois offerts'}</span>`
+      carte.querySelector('.prix-barre').innerHTML = remises ? `<s>${fmt(plein)} DA</s><span class="remise-carte">${remises}</span>` : ''
       carte.querySelector('.prix-duree').textContent = mois === 1 ? 'Payé chaque mois, sans engagement' : `Soit ${fmt(base * f * mois)} DA payés pour ${mois} mois`
       const total = typeof totalPour === 'function' ? totalPour(cle) : 0
       const v = carte.querySelector('.verso-duree')
@@ -108,7 +111,7 @@ addEventListener('DOMContentLoaded', () => {
     groupe.style.setProperty('--i', i)
     maj()
   }))
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-pas]')) setTimeout(maj, 0) })
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-pas], [data-offre]')) setTimeout(maj, 0) })
   document.addEventListener('input', (e) => { if (e.target.matches('[data-licence]')) setTimeout(maj, 0) })
   maj()
 })

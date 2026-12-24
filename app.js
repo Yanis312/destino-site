@@ -423,22 +423,30 @@ const FORMULES = {
   diamond: { nom: 'Diamond', pays: 'pays sans limite', full: 2000, pro: 1800, basic: 1500 },
 }
 const LICENCES = ['full', 'pro', 'basic']
+// Destino Voyage au même prix que Démarches ; les deux espaces ensemble : 20 % de moins (décision de Yanis du 24 déc.).
+const OFFRES = {
+  demarches: { nom: 'Destino Démarches', facteur: 1 },
+  voyage: { nom: 'Destino Voyage', facteur: 1 },
+  deux: { nom: 'Destino Démarches et Destino Voyage (−20 %)', facteur: 1.6 },
+}
 const CLE_ESTIMATION = 'destino-estimation-2'
 const da = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0DA`
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0')
 
 // Une seule estimation pour tout le site : la formule choisie et le nombre de licences.
-const etat = { formule: 'silver', full: 1, pro: 0, basic: 2 }
+const etat = { offre: 'demarches', formule: 'silver', full: 1, pro: 0, basic: 2 }
 try {
   const garde = JSON.parse(localStorage.getItem(CLE_ESTIMATION) || '{}')
   if (FORMULES[garde.formule]) etat.formule = garde.formule
+  if (OFFRES[garde.offre]) etat.offre = garde.offre
   for (const l of LICENCES) if (Number.isInteger(garde[l])) etat[l] = garde[l]
 } catch (e) {}
 
-const totalPour = (cle) => LICENCES.reduce((s, l) => s + etat[l] * FORMULES[cle][l], 0)
+const prixLicence = (cle, l) => FORMULES[cle][l] * OFFRES[etat.offre].facteur
+const totalPour = (cle) => LICENCES.reduce((s, l) => s + etat[l] * prixLicence(cle, l), 0)
 const resumeEstimation = () => {
   const f = FORMULES[etat.formule]
-  return `Mon estimation : formule ${f.nom} (${f.pays}), ${etat.full} licence${etat.full > 1 ? 's' : ''} Full, ${etat.pro} Pro, ${etat.basic} Basic, soit ${da(totalPour(etat.formule))} par mois.`
+  return `Mon estimation : ${OFFRES[etat.offre].nom}, formule ${f.nom} (${f.pays}), ${etat.full} licence${etat.full > 1 ? 's' : ''} Full, ${etat.pro} Pro, ${etat.basic} Basic, soit ${da(totalPour(etat.formule))} par mois.`
 }
 const texteEstimation = () => `Bonjour, je voudrais en savoir plus sur Destino. ${resumeEstimation()}`
 
@@ -453,6 +461,7 @@ const majEstimation = () => {
   document.querySelectorAll('.formule-carte').forEach((carte) => {
     const cle = carte.dataset.formule
     carte.querySelector('[data-total]').textContent = nombre(totalPour(cle))
+    for (const l of LICENCES) { const t = carte.querySelector(`label[for="l-${cle}-${l}"] span`); if (t) t.textContent = `${da(prixLicence(cle, l))} par mois` }
     carte.querySelectorAll('[data-licence]').forEach((champ) => {
       if (document.activeElement !== champ || champ.value !== '') champ.value = etat[champ.dataset.licence]
     })
@@ -461,6 +470,11 @@ const majEstimation = () => {
     const champ = document.getElementById(b.dataset.pour)
     const v = etat[champ.dataset.licence]
     b.disabled = b.dataset.pas === '-1' ? v <= Number(champ.min) : v >= Number(champ.max)
+  })
+  document.querySelectorAll('[data-offre]').forEach((b, i) => {
+    const choisi = b.dataset.offre === etat.offre
+    b.setAttribute('aria-checked', String(choisi))
+    if (choisi) b.parentElement.style.setProperty('--i', i)
   })
   ecrire('formule', FORMULES[etat.formule].nom)
   ecrire('total', nombre(totalPour(etat.formule)))
@@ -482,6 +496,10 @@ document.querySelectorAll('[data-licence]').forEach((champ) => {
     majEstimation()
   })
 })
+document.querySelectorAll('[data-offre]').forEach((b) => b.addEventListener('click', () => {
+  etat.offre = b.dataset.offre
+  majEstimation()
+}))
 document.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => {
   const champ = document.getElementById(b.dataset.pour)
   const l = champ.dataset.licence

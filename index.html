@@ -290,10 +290,17 @@
   <section class="tarifs" id="tarifs">
     <div class="tarifs-intro">
       <h2>Tarifs</h2>
-      <p>Votre formule dépend du nombre de pays que votre agence traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos candidats est compris.</p>
+      <p>Votre formule dépend du nombre de pays que votre agence traite. Ensuite, chaque personne qui se connecte a sa licence. L'espace de vos candidats est compris. Destino Voyage coûte le même prix que Destino Démarches, et les deux espaces ensemble coûtent 20&nbsp;% de moins.</p>
     </div>
 
-    <div class="durees" role="radiogroup" aria-label="Durée de paiement">
+    <div class="durees offres" role="radiogroup" aria-label="Espaces">
+      <button type="button" role="radio" aria-checked="true" data-offre="demarches"><b>Démarches</b><span>Études et visas</span></button>
+      <button type="button" role="radio" aria-checked="false" data-offre="voyage"><b>Voyage</b><span>Omra et voyages</span></button>
+      <button type="button" role="radio" aria-checked="false" data-offre="deux"><b>Les deux</b><span class="remise">−20&nbsp;%</span><em>Le meilleur prix</em></button>
+      <span class="durees-curseur" aria-hidden="true"></span>
+    </div>
+
+    <div class="durees durees-temps" role="radiogroup" aria-label="Durée de paiement">
       <button type="button" role="radio" aria-checked="true" data-mois="1"><b>1 mois</b><span>Sans engagement</span></button>
       <button type="button" role="radio" aria-checked="false" data-mois="6"><b>6 mois</b><span class="remise">−10&nbsp;%</span></button>
       <button type="button" role="radio" aria-checked="false" data-mois="12"><b>12 mois</b><span class="remise">2 mois offerts</span><em>Le plus avantageux</em></button>
@@ -302,7 +309,7 @@
 
     <dl class="licences">
       <div><dt>Full</dt><dd>Le propriétaire. Toute l'agence : dossiers, équipe, réglages et abonnement.</dd></div>
-      <div><dt>Pro</dt><dd>Le superviseur. Ses dossiers, plus les pages que le propriétaire lui confie : tableau de bord, équipe, services, destinations.</dd></div>
+      <div><dt>Pro</dt><dd>Le superviseur. Ses dossiers, plus les pages que le propriétaire lui confie : tableau de bord, équipe, services, journal.</dd></div>
       <div><dt>Basic</dt><dd>L'employé. Les dossiers qu'on lui confie, les messages et l'agenda.</dd></div>
     </dl>
     <button class="bouton-aide" type="button" popovertarget="aide-licences"><span class="aide-rond" aria-hidden="true">?</span>Comparer Full, Pro et Basic</button>
@@ -599,7 +606,7 @@
           <tr><th scope="row">Messages et agenda</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="oui" role="img" aria-label="Oui"></span></td></tr>
           <tr><th scope="row">Tableau de bord de l'agence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Équipe et licences</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
-          <tr><th scope="row">Services et destinations</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
+          <tr><th scope="row">Services</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Démarches et apparence</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Journal des actions</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="confie">Si confié</span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
           <tr><th scope="row">Abonnement</th><td><span class="oui" role="img" aria-label="Oui"></span></td><td><span class="non" role="img" aria-label="Non"></span></td><td><span class="non" role="img" aria-label="Non"></span></td></tr>
@@ -644,11 +651,11 @@
   <a class="rond rond-whatsapp" href="#" data-whatsapp="estimation" aria-label="Recevoir l'estimation sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
 </aside>
 
-<link rel="stylesheet" href="effets.css">
-<script src="effets.js" defer></script>
+<link rel="stylesheet" href="effets.css?v=202612241200">
+<script src="effets.js?v=202612241200" defer></script>
 <script src="intro.js" defer></script>
 <script src="effets-theme.js" defer></script>
-<script src="app.js?v=202612151405" defer></script>
+<script src="app.js?v=202612241200" defer></script>
 <script src="logo-vivant.js?v=202612151405" defer></script>
 </body>
 </html>
