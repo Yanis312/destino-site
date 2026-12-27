@@ -528,7 +528,7 @@ html[data-theme='nuit'] .df-ligne { color: var(--t1); }
 .marques-plus::after { rotate: 90deg; }
 .ouverture h1 { margin-top: clamp(22px, 3vh, 34px); font-size: clamp(42px, 5.6vw, 86px); display: grid; justify-items: center; }
 .ouverture h1::after { margin-top: 18px; }
-.machine { color: var(--or-texte); min-height: 1em; }
+.machine { color: var(--or-texte); min-height: 1.05em; white-space: nowrap; }
 .machine::after {
   content: '';
   display: inline-block;
@@ -1142,3 +1142,51 @@ html[data-choix-offre='deux'] .resume2 .reglages-resume b:first-of-type { text-d
 /* Petites étiquettes des choix, assorties à l'onglet. */
 .durees em { padding: 3px 10px; font-weight: 600; letter-spacing: .02em; color: #fff; background: var(--feu); box-shadow: 0 4px 12px -4px rgb(224 36 94 / .55); }
 
+
+/* ===== 3h. Fond du haut : le globe et les départs depuis Alger ===== */
+.ouverture-fond { overflow: hidden; }
+.carte-departs { position: absolute; top: 0; left: 0; }
+.carte-departs.sans-anim * { animation: none !important; stroke-dashoffset: 0 !important; opacity: revert-layer; }
+.carte-departs.sans-anim .carte-escale { opacity: 1 !important; }
+.carte-departs.sans-anim .carte-trajet { stroke-dasharray: .006 .012 !important; }
+.carte-stop-or { stop-color: #c9a24a; }
+.carte-stop-violet { stop-color: #7c5cf0; }
+.carte-globe, .carte-horizon { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.carte-globe { opacity: .16; }
+.carte-horizon { opacity: .38; }
+.carte-trajet { fill: none; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: .006 .012; opacity: .7; }
+.carte-trajet.carte-or { stroke: #c49a3c; }
+.carte-trajet.carte-violet { stroke: #7656ea; }
+.carte-anneau { fill: var(--fond); stroke-width: 1.5; }
+.carte-or .carte-anneau { stroke: #c49a3c; }
+.carte-violet .carte-anneau { stroke: #7656ea; }
+.carte-ville { font: 600 13px/1 var(--texte-police, 'Plus Jakarta Sans', sans-serif); fill: var(--encre-2, #5b5446); letter-spacing: .01em; }
+.carte-alger-point { fill: #c49a3c; }
+.carte-alger-anneau { fill: none; stroke: #c49a3c; stroke-width: 1.5; opacity: .5; }
+html[data-theme='nuit'] .carte-globe { opacity: .22; }
+html[data-theme='nuit'] .carte-horizon { opacity: .5; }
+html[data-theme='nuit'] .carte-trajet { opacity: .85; }
+html[data-theme='nuit'] .carte-trajet.carte-or, html[data-theme='nuit'] .carte-or .carte-anneau { stroke: #e0b95c; }
+html[data-theme='nuit'] .carte-trajet.carte-violet, html[data-theme='nuit'] .carte-violet .carte-anneau { stroke: #a78bfa; }
+html[data-theme='nuit'] .carte-ville { fill: rgb(244 241 234 / .62); }
+
+/* Le tracé, une seule fois, quand l'ouverture du site est finie. */
+@media (prefers-reduced-motion: no-preference) {
+  .carte-trajet { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .carte-departs.trace .carte-trajet { animation: carte-trace 1.3s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 110ms) forwards; }
+  @keyframes carte-trace { 0% { stroke-dashoffset: 1; stroke-dasharray: 1; } 99% { stroke-dashoffset: 0; stroke-dasharray: 1; } 100% { stroke-dashoffset: 0; stroke-dasharray: .006 .012; } }
+  .carte-escale { opacity: 0; transform-box: fill-box; }
+  .carte-departs.trace .carte-escale { animation: carte-escale .5s ease-out calc(var(--i) * 110ms + 1.05s) forwards; }
+  @keyframes carte-escale { to { opacity: 1; } }
+  .carte-globe, .carte-horizon { transition: opacity 1s; }
+  .carte-departs:not(.trace) .carte-globe, .carte-departs:not(.trace) .carte-horizon { opacity: 0; }
+}
+
+/* Sur téléphone, le texte prend la largeur : le fond se fait plus discret. */
+@media (max-width: 760px) {
+  .carte-ville { display: none; }
+  .carte-trajet { opacity: .5; }
+}
+@media (max-width: 760px) {
+  .ouverture-tete { padding-bottom: 210px; }
+}
