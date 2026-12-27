@@ -1083,3 +1083,32 @@ html[data-theme='nuit'] .pay-bientot { color: #ffc35a; }
 .conf-icone .trou { fill: #b8862a; }
 .conf-icone .trou-trait { fill: none; stroke: #b8862a; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .atout2-icone svg { width: 34px; height: 34px; } .conf-icone svg { width: 30px; height: 30px; }
+
+/* Version 3f : résumé léger avant les cartes, paiement discret après. */
+.resume2, html[data-theme='nuit'] .resume2 { display: block; margin-top: 18px; padding: 0; background: none; box-shadow: none; }
+.resume2 .reglages-resume { gap: 12px; font-size: 16px; }
+.resume2-icone { width: 34px; height: 34px; }
+.resume2-icone svg { width: 19px; height: 19px; }
+.resume2 .reglages-resume b { padding: 0 9px; }
+.paiement2 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--trait); }
+.paiement2-titre { font: 600 20px/1.1 var(--titre); }
+.paiement2 ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.paiement2 .pay { padding: 5px 12px 5px 5px; border-radius: 12px; gap: 9px; background: transparent; }
+.paiement2 .pay-carte { width: 46px; height: 30px; padding: 4px 5px; border-radius: 6px; }
+.paiement2 .pay-ccp .pay-carte::before { height: 8px; }
+.paiement2 .pay-ccp .pay-carte i { display: none; }
+.paiement2 .pay-ccp .pay-carte b { font-size: 12px; }
+.paiement2 .pay-dahabia .pay-carte b { font-size: 6.5px; }
+.paiement2 .pay-cib .pay-carte b { font-size: 10px; }
+.paiement2 .pay-carte s { top: 5px; left: 5px; width: 10px; height: 8px; }
+.paiement2 .pay b { font-size: 13.5px; }
+.paiement2 .pay small { font-size: 11.5px; }
+.paiement2-app { flex-basis: 100%; font-size: 14px; color: var(--encre-2); }
+@media (min-width: 1100px) { .paiement2-app { flex-basis: auto; margin-left: auto; max-width: 30ch; } }
+@media (max-width: 560px) {
+  .paiement2 { gap: 12px; }
+  .paiement2 ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .paiement2 .pay { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; }
+  .resume2 .reglages-resume { font-size: 15px; }
+}
+.resume2 .reglages-resume > span:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
