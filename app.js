@@ -605,11 +605,11 @@ if (!mouvementReduit && matchMedia('(hover: hover)').matches) {
 /* ---------- Le rappel de l'estimation, en bas de l'écran ---------- */
 
 const rappel = document.querySelector('.rappel')
-const zonesSansRappel = [hero, document.querySelector('.formules'), document.getElementById('demo'), document.getElementById('equipe')]
+const zonesSansRappel = []
 const visibles = new Set()
 const observateurRappel = new IntersectionObserver((entrees) => {
   entrees.forEach((en) => (en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target)))
-  // Caché sur le héro, sur les cartes et sur le formulaire, qui montrent déjà le prix.
+  // La barre reste toujours visible.
   rappel.toggleAttribute('data-cache', visibles.size > 0)
 }, { threshold: 0.12 })
 zonesSansRappel.forEach((z) => observateurRappel.observe(z))
