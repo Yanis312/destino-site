@@ -532,7 +532,8 @@ const allerEstimation = (retourner) => {
   const entete = document.querySelector('.barre').getBoundingClientRect().bottom
   const haut = zone.getBoundingClientRect().top + scrollY - entete - 20
   const doux = mouvementReduit ? 'auto' : 'smooth'
-  scrollTo({ top: Math.max(0, haut), behavior: doux })
+  if (window.lenis && !mouvementReduit) window.lenis.scrollTo(Math.max(0, haut), { duration: 0.9 })
+  else scrollTo({ top: Math.max(0, haut), behavior: doux })
   piste.scrollTo({ left: carte.offsetLeft - piste.offsetLeft - parseFloat(getComputedStyle(piste).paddingLeft), behavior: doux })
   if (retourner && !carte.classList.contains('tournee')) setTimeout(() => tourner(carte, true), mouvementReduit ? 0 : 650)
 }

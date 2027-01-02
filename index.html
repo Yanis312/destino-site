@@ -189,64 +189,7 @@
 <main id="contenu">
   
 
-  <section class="villes2" id="destinations" aria-labelledby="villes-titre">
-    <div class="villes2-texte">
-      <h2 id="villes-titre">Toutes les destinations de vos candidats</h2>
-      <p>France, Canada, Turquie, Italie, Malaisie et bien d'autres. Chaque pays a ses étapes dans Destino&nbsp;: partez d'un modèle ou créez le vôtre.</p>
-      <ul class="catalogue" aria-label="Quelques destinations">
-          <li><img src="img/villes/paris-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/fr.svg" alt="" width="18" height="18"><b>Paris</b><span>France</span></p></li>
-          <li><img src="img/villes/montreal-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/ca.svg" alt="" width="18" height="18"><b>Montréal</b><span>Canada</span></p></li>
-          <li><img src="img/villes/istanbul-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/tr.svg" alt="" width="18" height="18"><b>Istanbul</b><span>Turquie</span></p></li>
-          <li><img src="img/villes/rome-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/it.svg" alt="" width="18" height="18"><b>Rome</b><span>Italie</span></p></li>
-          <li><img src="img/villes/kuala-lumpur-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/my.svg" alt="" width="18" height="18"><b>Kuala Lumpur</b><span>Malaisie</span></p></li>
-          <li><img src="img/villes/madrid-jour-p720.webp" alt="" loading="lazy" width="720" height="1080"><p><img src="img/drapeaux/es.svg" alt="" width="18" height="18"><b>Madrid</b><span>Espagne</span></p></li>
-      </ul>
-    </div>
-    <div class="hero villes-cadre" role="region" aria-label="Diaporama des destinations">
-  <div class="hero-scene" aria-hidden="true">
-    <div class="ville-photo visible" data-ville="paris">
-      <picture>
-        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-jour-p720.webp?v=2 720w, img/villes/paris-jour-p1080.webp?v=2 1080w, img/villes/paris-jour-p1440.webp?v=2 1440w">
-        <img class="photo-jour" alt="" fetchpriority="high" sizes="100vw" src="img/villes/paris-jour-1920.webp?v=2"
-          srcset="img/villes/paris-jour-960.webp?v=2 960w, img/villes/paris-jour-1920.webp?v=2 1920w, img/villes/paris-jour-2880.webp?v=2 2880w">
-      </picture>
-      <picture>
-        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-nuit-p720.webp?v=2 720w, img/villes/paris-nuit-p1080.webp?v=2 1080w, img/villes/paris-nuit-p1440.webp?v=2 1440w">
-        <img class="photo-nuit" alt="" sizes="100vw" src="img/villes/paris-nuit-1920.webp?v=2"
-          srcset="img/villes/paris-nuit-960.webp?v=2 960w, img/villes/paris-nuit-1920.webp?v=2 1920w, img/villes/paris-nuit-2880.webp?v=2 2880w">
-      </picture>
-    </div>
-    <div class="ville-photo" data-ville="">
-      <img class="photo-jour" alt="" sizes="100vw" decoding="async">
-      <img class="photo-nuit" alt="" sizes="100vw" decoding="async">
-    </div>
-  </div>
-  <div class="hero-voile" aria-hidden="true"></div>
 
-  <div class="hero-destination">
-    <p class="trajet" aria-hidden="true">
-      <span>Alger</span>
-      <svg class="trajet-ligne" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M6 10H394"/><circle cx="6" cy="10" r="4"/></svg>
-    </p>
-    <p class="ville" aria-label="France, Paris"><span class="ville-drapeau" aria-hidden="true" style="background-image: url(img/drapeaux/fr.svg)"></span><span class="ville-pays">France</span> <span class="ville-nom">Paris</span></p>
-  </div>
-
-  <div class="hero-commandes">
-    <p class="compteur"><span class="compteur-actuel">1</span> sur <span class="compteur-total">10</span></p>
-    <button class="rond" type="button" data-sens="-1" aria-label="Ville précédente">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
-    </button>
-    <button class="rond pause" type="button" aria-pressed="false" aria-label="Mettre en pause le défilement des villes">
-      <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-      <svg class="icone-lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9-5.5z"/></svg>
-    </button>
-    <button class="rond" type="button" data-sens="1" aria-label="Ville suivante">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
-    </button>
-  </div>
-  <div class="progression" aria-hidden="true"><span></span></div>
-</div>
-  </section>
 
   <section class="fonctionnement" id="fonctionnement">
     <h2>Comment ça marche</h2>
@@ -291,31 +234,173 @@
           <h3>Chaque matin, Ma journée vous dit quoi faire</h3>
           <p>Les relances du jour, les échéances des sept prochains jours et la charge de chaque employé. Vous savez où agir sans ouvrir chaque dossier.</p>
         </div>
-        <figure class="etape2-visuel bureau"><img class="vue-clair" src="img/app/demarches-journee-clair.webp" alt="Destino : Ma journée, avec les dossiers à traiter aujourd'hui et les sept prochains jours" loading="lazy" width="1440" height="824"><img class="vue-sombre" src="img/app/demarches-journee-sombre.webp" alt="" loading="lazy" width="1440" height="824"></figure>
+        <figure class="etape2-visuel bureau"><img class="vue-clair" src="img/app/demarches-journee-clair.webp" alt="Destino : Ma journée, avec les dossiers à traiter aujourd'hui et les sept prochains jours" loading="lazy" width="1440" height="824"><img class="vue-sombre" src="img/app/demarches-journee-sombre.webp" alt="" loading="lazy" width="1440" height="824"><div class="points3">
+          <button type="button" class="point3" style="--x:61%;--y:26%" aria-expanded="false" aria-label="Ce qui vous attend aujourd'hui">1</button><span class="bulle3" style="--x:61%;--y:26%" role="tooltip">Ce qui vous attend aujourd'hui, le plus urgent en premier.</span>
+          <button type="button" class="point3" style="--x:29%;--y:64%" aria-expanded="false" aria-label="La prochaine action de chaque dossier">2</button><span class="bulle3" style="--x:29%;--y:64%;--bx:-20%" role="tooltip">Chaque carte dit l'action à faire et son échéance. Un clic, et vous êtes dans le dossier.</span>
+          <button type="button" class="point3" style="--x:87%;--y:18%" aria-expanded="false" aria-label="La charge de l'équipe">3</button><span class="bulle3" style="--x:87%;--y:18%;--bx:-85%" role="tooltip">La charge de chaque employé, d'un coup d'œil. Vous répartissez avant que ça déborde.</span>
+          <button type="button" class="point3" style="--x:83%;--y:5%" aria-expanded="false" aria-label="Nouveau candidat">4</button><span class="bulle3" style="--x:83%;--y:5%;--bx:-85%" role="tooltip">Un nouveau dossier en une minute, depuis n'importe quelle page.</span>
+        </div></figure>
       </li>
     </ol>
   </section>
+  <section class="parcours3" id="parcours" data-espace="demarches" aria-labelledby="parcours-titre">
+    <div class="parcours3-tete">
+      <div>
+        <h2 id="parcours-titre">Du premier jour au visa</h2>
+        <p>Faites défiler : le dossier avance sous vos yeux, comme dans Destino.</p>
+      </div>
+      <div class="espace3" role="group" aria-label="Choisir l'espace">
+        <span class="glisse" aria-hidden="true"></span>
+        <button type="button" data-espace="demarches" aria-pressed="true">Études et visas</button>
+        <button type="button" data-espace="voyage" aria-pressed="false">Voyage</button>
+      </div>
+    </div>
+    <div class="parcours3-corps">
+      <div class="parcours3-etapes">
+        <ol data-pour="demarches">
+          <li><small>Lundi, au guichet</small><h3>Yassine pousse la porte de l'agence</h3><p>Il veut étudier en France. Son nom, son téléphone et la démarche Études en France : le dossier est créé avec toutes ses étapes.</p><div class="detail3"><p class="puces3"><span class="p3-or">Études en France</span><span>Responsable : Samir</span><span class="p3-vert">Invitation envoyée sur WhatsApp</span></p><p class="qui3">Samir a créé le dossier à 9 h 12</p></div></li>
+          <li data-zoom="passeport"><small>Cinq minutes plus tard</small><h3>Une photo du passeport suffit</h3><p>Destino redresse la page, lit les deux lignes du bas et remplit le nom, le numéro et les dates. Il prévient si le passeport expire bientôt.</p><div class="detail3"><p class="puces3"><span class="p3-vert">Nom et prénom remplis</span><span>N° DZ4829163</span><span class="p3-orange">Expire le 15 avril 2027</span></p><p class="qui3">Lu en quelques secondes, rien à retaper</p></div></li>
+          <li><small>La semaine suivante</small><h3>Ses vœux, ses documents</h3><p>Yassine envoie ses relevés depuis son téléphone. Vous validez en un clic, ou vous demandez un remplacement avec un motif tout prêt.</p><div class="detail3"><ul class="lignes3"><li><span>Relevé de notes du bac</span><em class="p3-vert">Validé</em></li><li><span>Attestation d'hébergement</span><em class="p3-orange">Photo floue, à renvoyer</em></li><li><span>Université Lyon 1, licence informatique</span><em class="p3-vert">Vœu accepté</em></li></ul><p class="qui3">Inès a validé 3 pièces ce matin</p></div></li>
+          <li><small>En février</small><h3>L'entretien Campus France</h3><p>Le rendez-vous arrive dans votre agenda et dans son espace, avec un rappel la veille.</p><div class="detail3"><p class="rdv3"><b>11</b><span>février</span><span class="rdv3-texte">9 h 30, Campus France Alger<small>Entretien, avec son relevé et son passeport</small></span></p><p class="qui3">Rappel envoyé à Yassine la veille, à 18 h</p></div></li>
+          <li data-zoom="visa"><small>En juin</small><h3>Visa accordé</h3><p>Le dossier se termine sur une bonne nouvelle. Et vous savez exactement qui a fait quoi, à chaque étape.</p><div class="detail3"><p class="puces3"><span class="p3-vert">Visa long séjour études accordé</span><span>Rentrée en septembre</span></p><p class="qui3">Yassine a reçu la nouvelle dans son espace</p></div></li>
+        </ol>
+        <ol data-pour="voyage">
+          <li><small>Samedi, à l'agence</small><h3>La famille Amrani choisit Istanbul</h3><p>Quatre voyageurs, un circuit de huit jours. Le dossier du voyage est créé avec ses étapes et ses paiements.</p><div class="detail3"><p class="puces3"><span class="p3-violet">Circuit Istanbul, 8 jours</span><span>4 voyageurs</span><span>Départ le 12 avril</span></p><p class="qui3">Bilal a ouvert le dossier à 10 h 05</p></div></li>
+          <li data-zoom="passeport-v"><small>Le même jour</small><h3>Les passeports lus en photo</h3><p>Une photo par passeport : noms, numéros et dates sont remplis tout seuls, sans faute de frappe.</p><div class="detail3"><p class="puces3"><span class="p3-vert">4 passeports sur 4</span><span>Kahina, Karim, Lina, Rayan</span></p><p class="qui3">Aucune faute de frappe sur les billets</p></div></li>
+          <li><small>Deux semaines plus tard</small><h3>L'acompte, puis le solde</h3><p>Chaque versement est noté, avec son reçu. Vous voyez d'un coup d'œil ce qui reste à payer.</p><div class="detail3"><ul class="lignes3"><li><span>Acompte, 120 000 DA</span><em class="p3-vert">Payé, reçu envoyé</em></li><li><span>Solde, 180 000 DA</span><em class="p3-orange">À régler avant le 1er avril</em></li></ul><p class="qui3">Bilal a noté l'acompte en espèces</p></div></li>
+          <li><small>Avant le départ</small><h3>Vols et hôtel confirmés</h3><p>Les billets et le programme arrivent dans l'espace de la famille, sur leur téléphone.</p><div class="detail3"><p class="puces3"><span class="p3-vert">Vol Alger Istanbul, 9 h 40</span><span class="p3-vert">Hôtel confirmé, 7 nuits</span><span>Programme envoyé</span></p><p class="qui3">La famille a tout sur son téléphone</p></div></li>
+          <li data-zoom="visa-v"><small>Le jour J</small><h3>Bon voyage</h3><p>Tout est réglé, tout est envoyé. La famille part sereine, et votre équipe aussi.</p><div class="detail3"><p class="puces3"><span class="p3-vert">Tout est soldé</span><span>Retour le 19 avril</span></p><p class="qui3">Dossier archivé, prêt pour le prochain voyage</p></div></li>
+        </ol>
+      </div>
+      <div class="parcours3-scene" aria-hidden="true">
+        <div class="dossier3">
+          <div class="dossier3-tete" data-pour="demarches"><img src="img/drapeaux/fr.svg" alt="" width="52" height="52"><div><b>Yassine</b><span>Études en France, rentrée 2027</span></div><span class="dossier3-etat">En cours</span></div>
+          <div class="dossier3-tete" data-pour="voyage"><img src="img/drapeaux/tr.svg" alt="" width="52" height="52"><div><b>Famille Amrani</b><span>Circuit Istanbul, 4 voyageurs</span></div><span class="dossier3-etat">En cours</span></div>
+          <div class="dossier3-avance"><s></s></div>
+          <p class="dossier3-compte" data-pour="demarches"><b>0</b> étape sur 5</p>
+          <p class="dossier3-compte" data-pour="voyage"><b>0</b> étape sur 5</p>
+          <ol class="dossier3-liste" data-pour="demarches">
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Dossier créé</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Passeport lu</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Vœux et documents</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Entretien Campus France</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Réponse du visa</li>
+          </ol>
+          <ol class="dossier3-liste" data-pour="voyage">
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Inscription au circuit</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Passeports lus</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Acompte et solde</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Vols et hôtel</li>
+            <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i>Départ</li>
+          </ol>
+          <div class="dossier3-zoom" data-zoom="passeport" data-pour="demarches">
+            <div>
+              <div class="passeport3">
+                <div class="passeport3-haut">République algérienne démocratique et populaire</div>
+                <div class="passeport3-corps"><div class="passeport3-photo"></div><div class="passeport3-champs"><div><span>Nom</span><b>HADDAD</b></div><div><span>Prénom</span><b>YASSINE</b></div><div><span>N° du passeport</span><b>DZ4829163</b></div><div><span>Expire le</span><b>15.04.2027</b></div></div></div>
+                <div class="passeport3-mrz">P&lt;DZAHADDAD&lt;&lt;YASSINE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>DZ48291639DZA0703149M2704151&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;02</div>
+              </div>
+              <p class="passeport3-lu">Lu à 100 %, expire bientôt</p>
+            </div>
+          </div>
+          <div class="dossier3-zoom" data-zoom="passeport-v" data-pour="voyage">
+            <div>
+              <div class="passeport3">
+                <div class="passeport3-haut">République algérienne démocratique et populaire</div>
+                <div class="passeport3-corps"><div class="passeport3-photo"></div><div class="passeport3-champs"><div><span>Nom</span><b>AMRANI</b></div><div><span>Prénom</span><b>KAHINA</b></div><div><span>N° du passeport</span><b>DZ5170284</b></div><div><span>Expire le</span><b>02.09.2031</b></div></div></div>
+                <div class="passeport3-mrz">P&lt;DZAAMRANI&lt;&lt;KAHINA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>DZ51702846DZA8806112F3109022&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;06</div>
+              </div>
+              <p class="passeport3-lu">Lu à 100 %, 4 passeports sur 4</p>
+            </div>
+          </div>
+          <div class="dossier3-zoom" data-zoom="visa" data-pour="demarches"><div class="visa3"><span class="visa3-tampon">Visa<br>accordé</span><p>Félicitations, Yassine.</p></div></div>
+          <div class="dossier3-zoom" data-zoom="visa-v" data-pour="voyage"><div class="visa3"><span class="visa3-tampon">Bon<br>voyage</span><p>Départ le 12 avril, vol de 9 h 40.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   
 
   <section class="atouts2" aria-labelledby="atouts-titre">
     <h2 id="atouts-titre">Ce que Destino change dans votre agence</h2>
     <ul class="atouts2-grille">
-      <li class="atout2" data-ton="or">
+      <li class="atout2 atout2-villes" data-ton="or" id="destinations">
+        <div class="atout2-villes-texte">
         <span class="atout2-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="12" cy="12" r="9.5"/><path class="trait" d="M2.8 12h18.4M12 2.6c3 3.2 3 15.6 0 18.8M12 2.6c-3 3.2-3 15.6 0 18.8"/></svg></span>
         <h3>Toutes vos destinations</h3>
         <p>France, Canada, Belgique, Allemagne, Espagne, Italie, Turquie, Malaisie et bien d'autres. Partez d'un modèle de démarche ou créez la vôtre.</p>
         <p class="atout2-drapeaux" aria-hidden="true"><img src="img/drapeaux/fr.svg" alt="" width="34" height="34"><img src="img/drapeaux/ca.svg" alt="" width="34" height="34"><img src="img/drapeaux/es.svg" alt="" width="34" height="34"><img src="img/drapeaux/it.svg" alt="" width="34" height="34"><img src="img/drapeaux/tr.svg" alt="" width="34" height="34"><img src="img/drapeaux/my.svg" alt="" width="34" height="34"><img src="img/drapeaux/gb-eng.svg" alt="" width="34" height="34"><img src="img/drapeaux/us.svg" alt="" width="34" height="34"><img src="img/drapeaux/au.svg" alt="" width="34" height="34"><img src="img/drapeaux/bg.svg" alt="" width="34" height="34"></p>
+        </div>
+    <div class="hero villes-cadre" role="region" aria-label="Diaporama des destinations">
+  <div class="hero-scene" aria-hidden="true">
+    <div class="ville-photo visible" data-ville="paris">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-jour-p720.webp?v=2 720w, img/villes/paris-jour-p1080.webp?v=2 1080w, img/villes/paris-jour-p1440.webp?v=2 1440w">
+        <img class="photo-jour" alt="" fetchpriority="high" sizes="100vw" src="img/villes/paris-jour-1920.webp?v=2"
+          srcset="img/villes/paris-jour-960.webp?v=2 960w, img/villes/paris-jour-1920.webp?v=2 1920w, img/villes/paris-jour-2880.webp?v=2 2880w">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" sizes="100vw" srcset="img/villes/paris-nuit-p720.webp?v=2 720w, img/villes/paris-nuit-p1080.webp?v=2 1080w, img/villes/paris-nuit-p1440.webp?v=2 1440w">
+        <img class="photo-nuit" alt="" sizes="100vw" src="img/villes/paris-nuit-1920.webp?v=2"
+          srcset="img/villes/paris-nuit-960.webp?v=2 960w, img/villes/paris-nuit-1920.webp?v=2 1920w, img/villes/paris-nuit-2880.webp?v=2 2880w">
+      </picture>
+    </div>
+    <div class="ville-photo" data-ville="">
+      <img class="photo-jour" alt="" sizes="100vw" decoding="async">
+      <img class="photo-nuit" alt="" sizes="100vw" decoding="async">
+    </div>
+  </div>
+  <div class="hero-voile" aria-hidden="true"></div>
+
+  <div class="hero-destination">
+    <p class="trajet" aria-hidden="true">
+      <span>Alger</span>
+      <svg class="trajet-ligne" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M6 10H394"/><circle cx="6" cy="10" r="4"/></svg>
+    </p>
+    <p class="ville" aria-label="France, Paris"><span class="ville-drapeau" aria-hidden="true" style="background-image: url(img/drapeaux/fr.svg)"></span><span class="ville-pays">France</span> <span class="ville-nom">Paris</span></p>
+  </div>
+
+  <div class="hero-commandes">
+    <p class="compteur"><span class="compteur-actuel">1</span> sur <span class="compteur-total">10</span></p>
+    <button class="rond" type="button" data-sens="-1" aria-label="Ville précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+    </button>
+    <button class="rond pause" type="button" aria-pressed="false" aria-label="Mettre en pause le défilement des villes">
+      <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="icone-lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9-5.5z"/></svg>
+    </button>
+    <button class="rond" type="button" data-sens="1" aria-label="Ville suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="progression" aria-hidden="true"><span></span></div>
+</div>
       </li>
       <li class="atout2" data-ton="bleu">
         <span class="atout2-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="plein" cx="9" cy="7.6" r="3.8"/><path class="plein" d="M2 19.6c.6-3.9 3.4-6 7-6s6.4 2.1 7 6a1 1 0 0 1-1 1.1H3a1 1 0 0 1-1-1.1z"/><circle class="plein" cx="17.2" cy="8.6" r="3" opacity=".75"/><path class="plein" d="M17.4 13.9c2.6.3 4.3 2 4.6 5.1a1 1 0 0 1-1 1.1h-3.1c.1-2.4-.6-4.5-1.9-6.1z"/></svg></span>
         <h3>Une équipe organisée</h3>
         <p>Chaque employé suit ses dossiers. Vous transférez un dossier en un clic et voyez la charge de chacun.</p>
+        <div class="atout2-demo demo-equipe" aria-hidden="true">
+          <p class="de-tete"><b>Charge de l'équipe</b><span>Aujourd'hui</span></p>
+          <ul>
+            <li><span class="de-nom">Inès<small>Visas</small></span><span class="de-barre"><i style="--v:.9"></i></span><span class="de-nb">18</span></li>
+            <li><span class="de-nom">Samir<small>Accueil</small></span><span class="de-barre"><i style="--v:.62"></i></span><span class="de-nb">12</span></li>
+            <li class="de-recoit"><span class="de-nom">Amel<small>Visas</small></span><span class="de-barre"><i style="--v:.24"></i></span><span class="de-nb">5</span></li>
+          </ul>
+          <p class="de-etat"><i></i>Dossier de Yassine transféré d'Inès à Amel</p>
+        </div>
       </li>
       <li class="atout2" data-ton="vert">
         <span class="atout2-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M4.5 3.5h15a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9.2l-4.6 3.8a.8.8 0 0 1-1.3-.6V17h.1a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path class="trait" d="M7.8 9h8.4M7.8 12.4h5.4"/></svg></span>
         <h3>Les messages avec le dossier</h3>
         <p>Vous répondez au candidat avec son résumé sous les yeux&nbsp;: vœux, étape en cours, paiements.</p>
+        <div class="atout2-demo demo-messages" aria-hidden="true">
+          <p class="dm-resume"><span>2 vœux validés</span><span>Étape Visa</span><span>Acompte payé</span></p>
+          <p class="dm-bulle dm-eux">Bonjour, j'ai envoyé mon relevé de notes. Il manque autre chose&nbsp;?</p>
+          <p class="dm-bulle dm-nous">Bien reçu Kahina. Il reste l'attestation d'hébergement, puis on dépose.</p>
+        </div>
       </li>
       <li class="atout2" data-ton="rose">
         <span class="atout2-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M7 2.5h7.2l5.3 5.3V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5z"/><path class="trait" d="M9 13h6M9 16.6h4"/></svg></span>
@@ -341,6 +426,19 @@
         <span class="atout2-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 2.5a9.5 9.5 0 1 0 0 19c1.3 0 2-.9 2-1.9 0-1.4-1.3-1.7-1.3-3 0-1 .9-1.7 2-1.7H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.3 17.3 2.5 12 2.5z"/><circle class="trou" cx="7.5" cy="11" r="1.4"/><circle class="trou" cx="10.6" cy="6.9" r="1.4"/><circle class="trou" cx="15.2" cy="7.4" r="1.4"/></svg></span>
         <h3>Votre agence à vos couleurs</h3>
         <p>Votre logo et votre couleur apparaissent dans l'espace de vos candidats.</p>
+        <div class="atout2-demo demo-couleurs">
+          <div class="dc-ecran" aria-hidden="true">
+            <p class="dc-barre"><b>Horizon Études</b><span>Mon dossier</span></p>
+            <p class="dc-corps"><span class="dc-titre">Bonjour Yassine</span><span class="dc-pas"><i></i><i></i><i></i><i></i></span><span class="dc-bouton">Envoyer une pièce</span></p>
+          </div>
+          <div class="dc-teintes" role="radiogroup" aria-label="Essayer une couleur d'agence">
+            <button type="button" role="radio" aria-checked="true" style="--m:#1ba99b" aria-label="Turquoise"></button>
+            <button type="button" role="radio" aria-checked="false" style="--m:#c39436" aria-label="Or"></button>
+            <button type="button" role="radio" aria-checked="false" style="--m:#2456b8" aria-label="Bleu"></button>
+            <button type="button" role="radio" aria-checked="false" style="--m:#9b1d3a" aria-label="Bordeaux"></button>
+            <button type="button" role="radio" aria-checked="false" style="--m:#5b3cc4" aria-label="Violet"></button>
+          </div>
+        </div>
       </li>
     </ul>
   </section>
@@ -352,18 +450,28 @@
   <section class="tarifs" id="tarifs">
     <div class="tarifs-intro">
       <h2>Tarifs</h2>
-      <p>Choisissez l'espace et la durée&nbsp;: les quatre cartes changent tout de suite. La formule dépend du nombre de pays, et chaque personne qui se connecte a sa licence. L'espace de vos candidats est toujours compris.</p>
+      <p>Votre prix se calcule en trois choix. L'espace de vos candidats est toujours compris, sans frais en plus.</p>
     </div>
 
-    <div class="licences2">
-      <p class="licences2-titre">Trois licences, selon le rôle de chacun</p>
-      <ul>
-        <li><span class="lic-icone lic-full"><svg viewBox="0 0 24 24"><path class="plein" d="M3.2 8.6a1 1 0 0 1 1.6-.9l3.6 2.9 2.8-5.2a1 1 0 0 1 1.7 0l2.8 5.2 3.6-2.9a1 1 0 0 1 1.6.9l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.2H6.3a1.5 1.5 0 0 1-1.5-1.2z"/></svg></span><span><b>Full</b> propriétaire<small>Toute l'agence, l'équipe et l'abonnement</small></span></li>
-        <li><span class="lic-icone lic-pro"><svg viewBox="0 0 24 24"><path class="plein" d="M12 2.5l7.6 2.9a1 1 0 0 1 .6.9V12c0 4.6-3.3 8.5-8 9.5-4.7-1-8-4.9-8-9.5V6.3a1 1 0 0 1 .6-.9z"/><path class="trait" d="M8.6 12.1l2.4 2.4 4.4-4.8"/></svg></span><span><b>Pro</b> superviseur<small>Ses dossiers et les pages confiées</small></span></li>
-        <li><span class="lic-icone lic-basic"><svg viewBox="0 0 24 24"><circle class="plein" cx="12" cy="7.8" r="4.3"/><path class="plein" d="M3.8 20.2c.6-4.3 3.9-6.7 8.2-6.7s7.6 2.4 8.2 6.7a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1z"/></svg></span><span><b>Basic</b> employé<small>Ses dossiers, les messages et l'agenda</small></span></li>
-      </ul>
-      <button class="bouton-aide" type="button" popovertarget="aide-licences"><span class="aide-rond" aria-hidden="true">?</span>Comparer en détail</button>
-    </div>
+    <ol class="calcul3">
+      <li class="c3-or">
+        <h3>Choisissez <em>l'espace</em></h3>
+        <p>Démarches pour les études et les visas, Voyage pour l'Omra et les circuits. Même prix pour les deux.</p>
+        <div class="c3-puces"><span>Démarches</span><span>Voyage</span><span>Les deux <b>−20&nbsp;%</b></span></div>
+      </li>
+      <li class="c3-bleu">
+        <h3>Choisissez <em>la formule</em></h3>
+        <p>Elle dépend du nombre de pays que vous ouvrez à vos candidats.</p>
+        <div class="c3-puces"><span>Silver <b>2 pays</b></span><span>Gold <b>5</b></span><span>Platinum <b>10</b></span><span>Diamond <b>illimité</b></span></div>
+      </li>
+      <li class="c3-vert">
+        <h3>Ajoutez <em>les licences</em></h3>
+        <p>Une par personne qui se connecte, selon son rôle&nbsp;: Full pour le propriétaire, Pro pour un superviseur, Basic pour un employé.</p>
+        <div class="c3-puces"><span>Full <b>propriétaire</b></span><span>Pro <b>superviseur</b></span><span>Basic <b>employé</b></span></div>
+        <p style="margin-top:12px"><button class="bouton-aide" type="button" popovertarget="aide-licences"><span class="aide-rond" aria-hidden="true">?</span>Comparer en détail</button></p>
+      </li>
+    </ol>
+    <p class="exemple3"><strong>Exemple</strong><span>Gold, Démarches, payé chaque mois&nbsp;: 1 Full pour vous et 2 Basic pour vos employés, soit 1&nbsp;500 + 2 × 1&nbsp;000</span><span class="egal">3&nbsp;500&nbsp;DA <small>par mois</small></span></p>
 
     <div class="reglages-prix">
       <div class="durees offres" role="radiogroup" aria-label="Espaces">
@@ -817,10 +925,19 @@
 
 <link rel="stylesheet" href="effets.css?v=202612241300">
 <link rel="stylesheet" href="v3.css?v=24">
+<link rel="stylesheet" href="parcours.css?v=3">
+<link rel="stylesheet" href="tarifs3.css?v=1">
+<link rel="stylesheet" href="atouts3.css?v=3">
+<link rel="stylesheet" href="lenis.css?v=1">
+<script src="lenis.min.js?v=1.3.11" defer></script>
+<script src="lisse.js?v=1" defer></script>
 <script src="effets.js?v=202612241200" defer></script>
 <script src="intro.js?v=2" defer></script>
 <script src="effets-theme.js" defer></script>
-<script src="app.js?v=202612271900" defer></script>
+<script src="app.js?v=202701011950" defer></script>
+<script src="tarifs3.js?v=1" defer></script>
+<script src="atouts3.js?v=1" defer></script>
+<script src="parcours.js?v=1" defer></script>
 <script src="logo-vivant.js?v=202612151405" defer></script>
 <script>
 window.VITRINE = [

@@ -1,0 +1,72 @@
+/* Tarifs, refonte du 29 déc. : les 4 cartes tiennent dans la largeur, prix en rouge,
+   le calcul expliqué en 3 étapes, et une vue « focus » en 3D quand on calcule son prix. */
+
+/* Prix en rouge, lisible de jour comme de nuit. */
+.tarifs { --rouge-prix: #c8163b; }
+html[data-theme='nuit'] .tarifs, html[data-theme='nuit'] .formules.focus3 { --rouge-prix: #ff5d73; }
+.carte-prix b, .verso-total b { color: var(--rouge-prix); }
+
+/* Les 4 cartes côte à côte, sans débordement, sur ordinateur. */
+@media (min-width: 1100px) {
+  .formules-piste { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding-inline: 0; cursor: default; }
+  .formules-commandes { display: none !important; }
+}
+
+/* Le calcul en 3 étapes. */
+.calcul3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4vw, 48px); counter-reset: c3; }
+.calcul3 > li { list-style: none; position: relative; padding: 24px 24px 22px; border-radius: 22px; background: color-mix(in srgb, var(--c) 9%, var(--fond-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
+.calcul3 > li::before { counter-increment: c3; content: counter(c3); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 14px; font: 700 15px/1 var(--texte); color: #fff; background: var(--c); }
+.calcul3 h3 { font: 600 clamp(24px, 2vw, 28px)/1.1 var(--titre); margin-bottom: 8px; }
+.calcul3 h3 em { font-style: normal; color: var(--c-texte, var(--c)); }
+.calcul3 p { color: var(--encre-2); font-size: 15.5px; }
+.calcul3 .c3-or { --c: #c39436; --c-texte: #9c7022; }
+.calcul3 .c3-bleu { --c: #3f7be6; --c-texte: #2456b8; }
+.calcul3 .c3-vert { --c: #23a35a; --c-texte: #157a40; }
+html[data-theme='nuit'] .calcul3 .c3-or { --c-texte: #e7c46f; }
+html[data-theme='nuit'] .calcul3 .c3-bleu { --c-texte: #8fb7ff; }
+html[data-theme='nuit'] .calcul3 .c3-vert { --c-texte: #8ff0b4; }
+.c3-puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.c3-puces span { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c-texte, var(--c)); }
+.c3-puces span b { color: var(--encre); font-weight: 700; }
+.exemple3 { margin-top: 16px; padding: 18px 22px; border-radius: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; background: color-mix(in srgb, var(--rouge-prix) 7%, var(--fond-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rouge-prix) 24%, transparent); }
+.exemple3 strong { font-weight: 700; color: var(--rouge-prix); }
+.exemple3 span { color: var(--encre-2); font-size: 15.5px; }
+.exemple3 .egal { margin-left: auto; font: 600 30px/1 var(--titre); color: var(--rouge-prix); font-variant-numeric: lining-nums; }
+.exemple3 .egal small { font: 500 14px var(--texte); color: var(--encre-2); }
+@media (max-width: 900px) { .calcul3 { grid-template-columns: minmax(0, 1fr); } .exemple3 .egal { margin-left: 0; } }
+
+/* Vue focus : la carte choisie vient au premier plan, les autres tournent sur les côtés. */
+.formules.focus3 { position: fixed; inset: 0; z-index: 90; margin: 0; display: grid; place-items: center; background: rgb(6 8 16 / .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: f3-entre .35s var(--sortie); }
+html[data-theme='jour'] .formules.focus3 { background: rgb(246 242 232 / .78); }
+@keyframes f3-entre { from { opacity: 0 } }
+.formules.focus3 .formules-piste { display: block; position: relative; width: 100%; height: 100%; margin: 0; padding: 0; overflow: visible; perspective: 1600px; cursor: default; }
+.formules.focus3 .formule-carte { position: absolute; left: 50%; top: 50%; width: min(400px, 86vw); margin: 0; --o: 0;
+  transform: translate(-50%, -50%) translateX(calc(var(--o) * min(330px, 42vw))) translateZ(calc(var(--a) * -260px)) rotateY(calc(var(--o) * -38deg)) scale(calc(var(--fit, 1) * (1 - var(--a) * .06))) !important;
+  opacity: calc(1 - var(--a) * .38); filter: blur(calc(var(--a) * 1.4px)); z-index: calc(10 - var(--a));
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1), opacity .5s, filter .5s; animation: none !important; }
+.formules.focus3 .formule-carte:not(.actif3) { cursor: pointer; }
+.formules.focus3 .formule-carte:not(.actif3) * { pointer-events: none; }
+.formules.focus3 .formule-carte.actif3 .carte-face { box-shadow: 0 40px 90px -40px rgb(0 0 0 / .8), 0 0 60px -20px rgb(var(--halo) / .8); }
+.f3-fermer, .f3-fleche { position: fixed; z-index: 95; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; color: var(--encre); background: color-mix(in srgb, var(--fond-2) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--encre) 14%, transparent); }
+.f3-fermer { top: 18px; right: 18px; }
+.f3-fleche { top: 50%; translate: 0 -50%; }
+.f3-fleche[data-sens='-1'] { left: clamp(10px, 3vw, 44px); }
+.f3-fleche[data-sens='1'] { right: clamp(10px, 3vw, 44px); }
+.f3-fermer svg, .f3-fleche svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.f3-fermer:focus-visible, .f3-fleche:focus-visible { outline: 2px solid #e7c46f; outline-offset: 3px; }
+.f3-points { position: fixed; z-index: 95; left: 50%; bottom: 22px; translate: -50% 0; display: flex; gap: 8px; }
+.f3-points button { width: 9px; height: 9px; border: 0; padding: 0; border-radius: 999px; cursor: pointer; background: color-mix(in srgb, var(--encre) 30%, transparent); transition: width .35s var(--sortie), background .35s; }
+.f3-points button[aria-current='true'] { width: 30px; background: var(--encre); }
+.f3-nom { position: fixed; z-index: 95; left: 50%; top: 26px; translate: -50% 0; font: 600 15px var(--texte); color: var(--encre-2); }
+html.f3-ouvert { overflow: hidden; }
+.f3-place { display: none; }
+.formules.focus3 .formules-commandes { display: none !important; }
+@media (max-width: 700px) { .f3-fleche { display: none; } .formules.focus3 .formule-carte { transform: translate(-50%, -50%) translateX(calc(var(--o) * 90vw)) scale(calc(var(--fit, 1) * (1 - var(--a) * .08))) !important; } }
+@media (prefers-reduced-motion: reduce) { .formules.focus3 .formule-carte { transition: none; } .formules.focus3 { animation: none; } }
+
+/* Moins de vide avant « Vos dossiers restent à vous ». */
+.tarifs { padding-bottom: clamp(32px, 4vw, 56px) !important; }
+.tarifs + .confiance2, .confiance2 { padding-top: clamp(40px, 5vw, 72px) !important; }
+/* Le verso ne doit jamais élargir la carte au-delà de sa case. */
+.carte-interieur { grid-template-columns: minmax(0, 1fr); }
+.carte-face { min-width: 0; }

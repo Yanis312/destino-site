@@ -1,0 +1,124 @@
+/* Section « Du premier jour au visa » : le dossier avance au défilement. Points à survoler sur les captures. */
+.parcours3 { --acc: #c39436; --acc-fort: #8a6116; --acc-doux: #fbf1d6; --acc-trait: var(--or-trait, linear-gradient(90deg, #9c7022, #e7c46f, #c39436));
+  padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 72px); max-width: 1320px; margin: 0 auto; }
+.parcours3[data-espace='voyage'] { --acc: #6c4bd8; --acc-fort: #4a2bb4; --acc-doux: #efe9fd; --acc-trait: linear-gradient(90deg, #4b2fb0, #b9a3ff, #6c4bd8); }
+html[data-theme='nuit'] .parcours3 { --acc: #e7c46f; --acc-fort: #f3d27e; --acc-doux: #2a2210; }
+html[data-theme='nuit'] .parcours3[data-espace='voyage'] { --acc: #b9a3ff; --acc-fort: #d9ccff; --acc-doux: #221b45; }
+
+.parcours3-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(40px, 6vw, 72px); }
+.parcours3-tete h2 { font: 600 clamp(40px, 5.4vw, 76px)/1.02 var(--titre); letter-spacing: -.015em; max-width: 14ch; }
+.parcours3-tete h2::after { content: ''; display: block; width: 120px; height: 3px; margin-top: 20px; border-radius: 3px; background: var(--acc-trait); transition: background .5s var(--sortie); }
+.parcours3-tete p { color: var(--encre-2); font-size: 18px; max-width: 34rem; margin-top: 16px; }
+
+.espace3 { display: inline-flex; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--encre) 6%, transparent); position: relative; }
+.espace3 button { position: relative; z-index: 1; border: 0; background: none; font: 600 15px var(--texte, inherit); color: var(--encre-2); padding: 11px 22px; border-radius: 999px; cursor: pointer; transition: color .3s var(--sortie); }
+.espace3 button[aria-pressed='true'] { color: #fff; }
+.espace3 .glisse { position: absolute; top: 5px; bottom: 5px; left: 5px; border-radius: 999px; background: var(--acc); transition: transform .45s var(--sortie), width .45s var(--sortie), background .45s var(--sortie); }
+html[data-theme='nuit'] .espace3 button[aria-pressed='true'] { color: #14110a; }
+.espace3 button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.parcours3-corps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); }
+.parcours3-etapes { list-style: none; margin: 0; padding: 0; }
+.parcours3-etapes > ol > li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .32; transition: opacity .5s var(--sortie); }
+.parcours3-etapes > ol > li.actif { opacity: 1; }
+.parcours3-etapes h3 { font: 600 clamp(28px, 2.6vw, 38px)/1.1 var(--titre); margin-bottom: 12px; max-width: 18ch; }
+.parcours3-etapes p { color: var(--encre-2); font-size: 17px; max-width: 30rem; }
+.parcours3-etapes small { display: block; font-weight: 600; font-size: 14px; color: var(--acc-fort); margin-bottom: 10px; }
+
+.parcours3-scene { position: sticky; top: max(96px, calc(50vh - 290px)); height: fit-content; }
+.dossier3 { border-radius: 24px; padding: 28px; background: var(--fond-2, #fff); box-shadow: 0 1px 0 color-mix(in srgb, var(--encre) 8%, transparent), 0 24px 60px -28px rgb(20 16 8 / .35); position: relative; overflow: hidden; }
+html[data-theme='nuit'] .dossier3 { background: #121726; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), 0 30px 70px -30px #000; }
+.dossier3-tete { display: flex; align-items: center; gap: 16px; }
+.dossier3-tete img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 3px var(--acc-doux); }
+.dossier3-tete b { display: block; font: 600 28px/1.1 var(--titre); }
+.dossier3-tete span { color: var(--encre-2); font-size: 14px; }
+.dossier3-etat { margin-left: auto; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--acc-doux); color: var(--acc-fort); transition: background .4s, color .4s; white-space: nowrap; }
+.dossier3[data-fini] .dossier3-etat { background: #dff4e7; color: #157a40; }
+html[data-theme='nuit'] .dossier3[data-fini] .dossier3-etat { background: #133322; color: #8ff0b4; }
+
+.dossier3-avance { height: 6px; border-radius: 6px; margin: 22px 0 8px; background: color-mix(in srgb, var(--encre) 8%, transparent); overflow: hidden; }
+.dossier3-avance s { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 6px; background: var(--acc); transition: width .6s var(--sortie), background .45s; }
+.dossier3-compte { font-size: 13px; color: var(--encre-2); font-variant-numeric: tabular-nums; }
+
+.dossier3-liste { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 4px; }
+.dossier3-liste li { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px; font-size: 15px; color: var(--encre-2); transition: background .4s var(--sortie), color .4s; }
+.dossier3-liste i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--encre) 18%, transparent); transition: background .4s, box-shadow .4s; }
+.dossier3-liste i svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s var(--sortie); }
+.dossier3-liste li.fait { color: var(--encre); }
+.dossier3-liste li.fait i { background: var(--acc); box-shadow: none; }
+.dossier3-liste li.fait i svg { opacity: 1; transform: none; }
+html[data-theme='nuit'] .dossier3-liste li.fait i svg { stroke: #14110a; }
+.dossier3-liste li.encours { background: var(--acc-doux); color: var(--encre); font-weight: 600; }
+.dossier3-liste li.encours i { box-shadow: inset 0 0 0 2px var(--acc); }
+
+/* Le gros plan : le passeport lu, puis le visa. */
+.dossier3-zoom { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; background: color-mix(in srgb, var(--fond-2, #fff) 88%, transparent); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .45s var(--sortie); }
+html[data-theme='nuit'] .dossier3-zoom { background: rgb(18 23 38 / .9); }
+.dossier3-zoom.vu { opacity: 1; }
+.passeport3 { width: 100%; max-width: 440px; border-radius: 14px; overflow: hidden; background: #ece8d6; color: #1d1d18; box-shadow: 0 18px 40px -18px rgb(0 0 0 / .5); transform: scale(calc(1 + var(--z, 0) * .14)); transform-origin: 50% 100%; transition: transform .2s linear; }
+.passeport3-haut { background: #1c5c3c; color: #fff; font: 700 11px/1 var(--texte, inherit); letter-spacing: .02em; padding: 10px 14px; }
+.passeport3-corps { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding: 14px; }
+.passeport3-photo { aspect-ratio: 3 / 4; border-radius: 6px; background: linear-gradient(#c8c4b4, #aaa696); }
+.passeport3-champs { display: grid; gap: 6px; font-size: 12px; }
+.passeport3-champs span { color: #5a5a50; display: block; font-size: 10px; }
+.passeport3-champs b { font-size: 13px; }
+.passeport3-champs b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #23a35a; vertical-align: 1px; opacity: var(--ok, 0); transition: opacity .3s; }
+.passeport3-mrz { background: #f6f3e6; padding: 10px 14px 12px; font: 700 clamp(9px, 1.05vw, 12.5px)/1.5 ui-monospace, Consolas, monospace; letter-spacing: .04em; white-space: nowrap; overflow: hidden; position: relative; }
+.passeport3-mrz::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #23a35a; box-shadow: 0 0 14px 4px rgb(35 163 90 / .45); transform: translateX(calc(var(--balaye, 0) * 460px)); opacity: calc(1 - var(--ok, 0)); }
+.passeport3-lu { margin: 16px auto 0; width: fit-content; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: #dff4e7; color: #157a40; opacity: var(--ok, 0); transition: opacity .3s; }
+
+.visa3 { text-align: center; }
+.visa3-tampon { display: inline-grid; place-items: center; width: 190px; height: 190px; border-radius: 50%; border: 5px double #157a40; color: #157a40; font: 700 30px/1.05 var(--titre); transform: rotate(-12deg) scale(1.6); opacity: 0; transition: transform .7s cubic-bezier(.2, 1.4, .4, 1), opacity .3s; }
+.dossier3-zoom.vu .visa3-tampon { transform: rotate(-12deg) scale(1); opacity: 1; }
+html[data-theme='nuit'] .visa3-tampon { border-color: #8ff0b4; color: #8ff0b4; }
+.visa3 p { margin-top: 22px; font-size: 16px; color: var(--encre-2); }
+
+.parcours3[data-espace='demarches'] [data-pour='voyage'], .parcours3[data-espace='voyage'] [data-pour='demarches'] { display: none !important; }
+
+@media (max-width: 900px) {
+  .parcours3-corps { grid-template-columns: minmax(0, 1fr); }
+  .parcours3-scene { order: -1; top: 76px; z-index: 2; }
+  .dossier3 { padding: 18px; }
+  .dossier3-liste { display: none; }
+  .dossier3-zoom { display: none !important; }
+  .dossier3-tete b { font-size: 22px; }
+  .parcours3-etapes > ol > li { min-height: 46vh; }
+}
+
+/* Points à survoler sur une capture. */
+.points3 { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.point3 { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); pointer-events: auto; width: 30px; height: 30px; border: 0; border-radius: 50%; cursor: pointer; background: #c39436; color: #fff; font: 700 14px/30px var(--texte, inherit); box-shadow: 0 0 0 6px rgb(195 148 54 / .28), 0 6px 16px -6px rgb(0 0 0 / .5); transition: box-shadow .3s var(--sortie), transform .3s var(--sortie); }
+.point3:hover, .point3:focus-visible, .point3[aria-expanded='true'] { box-shadow: 0 0 0 10px rgb(195 148 54 / .32), 0 6px 16px -6px rgb(0 0 0 / .5); outline: none; }
+.point3 + .bulle3 { position: absolute; left: var(--x); top: var(--y); width: min(260px, 70vw); transform: translate(var(--bx, -50%), calc(-100% - 26px)); padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; background: #16130c; color: #f7ebc9; box-shadow: 0 16px 40px -16px rgb(0 0 0 / .6); opacity: 0; translate: 0 6px; pointer-events: none; transition: opacity .25s var(--sortie), translate .25s var(--sortie); z-index: 3; }
+.point3:hover + .bulle3, .point3:focus-visible + .bulle3, .point3[aria-expanded='true'] + .bulle3 { opacity: 1; translate: 0 0; }
+@media (max-width: 700px) { .point3 { width: 24px; height: 24px; line-height: 24px; font-size: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .parcours3 *, .parcours3 *::after { transition: none !important; }
+  .passeport3 { transform: none; }
+}
+
+/* ---------- Détails concrets sous chaque étape ---------- */
+.detail3 { margin-top: 14px; display: grid; gap: 10px; }
+.puces3 { display: flex; flex-wrap: wrap; gap: 6px; }
+.puces3 span, .lignes3 em { font-size: 13px; font-weight: 600; font-style: normal; padding: 5px 11px; border-radius: 999px; color: var(--encre-2); background: color-mix(in srgb, var(--encre) 7%, transparent); }
+.p3-or { color: #8a6116 !important; background: rgb(195 148 54 / .16) !important; }
+.p3-violet { color: #5b3cc4 !important; background: rgb(122 88 224 / .14) !important; }
+.p3-vert { color: #176b3a !important; background: rgb(35 163 90 / .14) !important; }
+.p3-orange { color: #8a4b0c !important; background: rgb(240 140 40 / .17) !important; }
+html[data-theme='nuit'] .p3-or { color: #e7c46f !important; }
+html[data-theme='nuit'] .p3-violet { color: #c4b2ff !important; }
+html[data-theme='nuit'] .p3-vert { color: #8ff0b4 !important; }
+html[data-theme='nuit'] .p3-orange { color: #ffc37a !important; }
+.lignes3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 30rem; }
+.lignes3 li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 12px; font-size: 14.5px; background: color-mix(in srgb, var(--encre) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--encre) 8%, transparent); }
+.lignes3 em { flex: none; }
+.rdv3 { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; max-width: 30rem; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--encre) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--encre) 8%, transparent); }
+.rdv3 > b { grid-row: 1; font: 600 30px/1 var(--titre); color: var(--or-texte, #9c7022); }
+.rdv3 > span:not(.rdv3-texte) { grid-row: 2; grid-column: 1; font-size: 12px; color: var(--encre-2); }
+.rdv3-texte { grid-row: 1 / span 2; grid-column: 2; display: grid; gap: 2px; font-weight: 600; font-size: 15px; }
+.rdv3-texte small { font-weight: 400; font-size: 13px; color: var(--encre-2); }
+.qui3 { display: flex; align-items: center; gap: 8px; font-size: 13px !important; color: var(--encre-2); }
+.qui3::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #23a35a; }
+.parcours3 .detail3 small { display: block; margin: 0; font-weight: 400; font-size: 13px; color: var(--encre-2); }
+.parcours3 .detail3 p { max-width: 32rem; }

@@ -262,7 +262,7 @@ html[data-theme='nuit'] {
 .catalogue b { font: 600 18px/1.05 var(--titre); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .catalogue p span { font-size: 11.5px; color: rgb(255 255 255 / .8); }
 
-.villes2 .villes-cadre {
+.atout2-villes .villes-cadre {
   min-height: 0;
   height: clamp(440px, 46vw, 640px);
   border-radius: 28px;
@@ -270,25 +270,25 @@ html[data-theme='nuit'] {
   grid-template-rows: 1fr auto;
   box-shadow: 0 50px 90px -50px rgb(10 14 26 / .7);
 }
-.villes2 .villes-cadre[data-cote] .hero-voile::before { opacity: 1; background: linear-gradient(0deg, rgb(8 11 20 / .78) 0%, rgb(8 11 20 / .35) 34%, transparent 60%); }
-.villes2 .villes-cadre[data-cote] .hero-voile::after { opacity: 0; }
-.villes2 .villes-cadre[data-cote] .hero-destination { grid-row: 2; justify-self: start; align-self: end; width: 100%; }
-.villes2 .villes-cadre[data-cote] .hero-commandes { left: auto; right: 20px; top: 20px; bottom: auto; }
-.villes2 .villes-cadre .trajet { font-size: 13px; max-width: 22rem; }
-.villes2 .villes-cadre .ville { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: clamp(32px, 3.2vw, 48px); }
-.villes2 .villes-cadre .ville-drapeau { order: 0; width: 30px; height: 30px; margin: 0; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
-.villes2 .villes-cadre .ville-nom { order: 1; margin: 0; font: 600 1em/1 var(--titre); color: #fff; vertical-align: 0; }
-.villes2 .villes-cadre .ville-pays { order: 2; align-self: flex-end; padding-bottom: .3em; font: 500 15px/1 var(--texte); color: rgb(255 255 255 / .8); }
-.villes2 .villes-cadre .rond { width: 40px; height: 40px; }
+.atout2-villes .villes-cadre[data-cote] .hero-voile::before { opacity: 1; background: linear-gradient(0deg, rgb(8 11 20 / .78) 0%, rgb(8 11 20 / .35) 34%, transparent 60%); }
+.atout2-villes .villes-cadre[data-cote] .hero-voile::after { opacity: 0; }
+.atout2-villes .villes-cadre[data-cote] .hero-destination { grid-row: 2; justify-self: start; align-self: end; width: 100%; }
+.atout2-villes .villes-cadre[data-cote] .hero-commandes { left: auto; right: 20px; top: 20px; bottom: auto; }
+.atout2-villes .villes-cadre .trajet { font-size: 13px; max-width: 22rem; }
+.atout2-villes .villes-cadre .ville { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: clamp(32px, 3.2vw, 48px); }
+.atout2-villes .villes-cadre .ville-drapeau { order: 0; width: 30px; height: 30px; margin: 0; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+.atout2-villes .villes-cadre .ville-nom { order: 1; margin: 0; font: 600 1em/1 var(--titre); color: #fff; vertical-align: 0; }
+.atout2-villes .villes-cadre .ville-pays { order: 2; align-self: flex-end; padding-bottom: .3em; font: 500 15px/1 var(--texte); color: rgb(255 255 255 / .8); }
+.atout2-villes .villes-cadre .rond { width: 40px; height: 40px; }
 @media (max-width: 960px) {
   .villes2 { grid-template-columns: minmax(0, 1fr); }
-  .villes2 .villes-cadre { height: 440px; }
+  .atout2-villes .villes-cadre { height: 440px; }
 }
 @media (max-width: 560px) {
   .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalogue li:nth-child(n+5) { display: none; }
-  .villes2 .villes-cadre { height: 380px; padding: 20px; border-radius: 22px; }
-  .villes2 .villes-cadre .compteur { display: none; }
+  .atout2-villes .villes-cadre { height: 380px; padding: 20px; border-radius: 22px; }
+  .atout2-villes .villes-cadre .compteur { display: none; }
 }
 
 

@@ -1,0 +1,83 @@
+/* ---------- Ce que Destino change : répartition des tuiles et exemples concrets ----------
+   Ordinateur, 3 colonnes : Destinations (toute la largeur) / Équipe (2) + Messages (1) / Formulaires (1) + Vœux (2) / Couleurs (toute la largeur). */
+.atouts2-grille > .atout2:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); column-gap: 40px; }
+.atouts2-grille > .atout2:nth-child(n) > * { grid-column: 1; }
+.atouts2-grille > .atout2:nth-child(n) > .atout2-demo { grid-row: auto; margin-top: 8px; }
+.atouts2-grille > .atout2[data-ton='or'], .atouts2-grille > .atout2[data-ton='turquoise'] { grid-column: 1 / -1; }
+.atouts2-grille > .atout2[data-ton='bleu'], .atouts2-grille > .atout2[data-ton='violet'] { grid-column: span 2; }
+/* Tuiles larges : texte à gauche, exemple à droite. */
+.atouts2-grille > .atout2:is([data-ton='bleu'], [data-ton='violet'], [data-ton='turquoise']) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.atouts2-grille > .atout2:is([data-ton='bleu'], [data-ton='violet'], [data-ton='turquoise']) > .atout2-demo { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+
+/* Destinations : le diaporama des villes dans la tuile. */
+.atouts2-grille > .atout2-villes:nth-child(n) { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(14px, 1.4vw, 18px); padding-left: clamp(24px, 2.6vw, 36px); }
+.atouts2-grille > .atout2-villes:nth-child(n) > .villes-cadre { grid-column: 2; }
+.atout2-villes-texte { display: grid; gap: 14px; align-content: center; }
+.atout2-villes .villes-cadre { height: clamp(320px, 30vw, 420px) !important; border-radius: 18px !important; padding: 22px !important; box-shadow: none !important; }
+.atout2-villes .villes-cadre .ville { font-size: clamp(28px, 2.6vw, 40px) !important; }
+
+/* Équipe : la charge de chacun. */
+.demo-equipe, .demo-messages, .dc-ecran { padding: 18px; border-radius: 18px; background: var(--fond); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t2) 20%, transparent), 0 24px 40px -28px var(--t3); }
+.de-tete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.de-tete b { font-size: 15px; }
+.de-tete span, .de-nom small { font-size: 12.5px; color: var(--encre-2); }
+.demo-equipe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.demo-equipe li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; }
+.de-nom { display: grid; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.de-barre { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--t2) 14%, transparent); overflow: hidden; }
+.de-barre i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--t2), var(--t3)); }
+.demo-equipe li:first-child .de-barre i { background: linear-gradient(90deg, #f0a43a, #d9612b); }
+.de-nb { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.de-recoit { background: color-mix(in srgb, var(--t2) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t2) 30%, transparent); }
+.de-etat { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--encre-2); }
+.de-etat i, .df-etat i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #23a35a; }
+
+/* Messages : le résumé au-dessus de la conversation. */
+.demo-messages { display: grid; gap: 10px; }
+.dm-resume { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--encre) 10%, transparent); }
+.dm-resume span { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; color: var(--t3); background: color-mix(in srgb, var(--t2) 14%, transparent); }
+html[data-theme='nuit'] .dm-resume span { color: var(--t1); }
+.dm-bulle { max-width: 88%; padding: 10px 14px; font-size: 14.5px; line-height: 1.45; border-radius: 16px; }
+.dm-eux { justify-self: start; border-bottom-left-radius: 4px; background: color-mix(in srgb, var(--encre) 7%, transparent); color: var(--encre); }
+.dm-nous { justify-self: end; border-bottom-right-radius: 4px; color: #fff; background: linear-gradient(165deg, var(--t2), var(--t3)); }
+
+/* Couleurs : on clique une teinte, l'écran du candidat change. */
+.demo-couleurs { display: grid; gap: 14px; }
+.dc-ecran { --m: #1ba99b; padding: 0; overflow: hidden; }
+.dc-barre { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; color: #fff; background: var(--m); transition: background-color .4s var(--sortie); }
+.dc-barre b { font: 600 19px/1 var(--titre); }
+.dc-barre span { font-size: 13px; opacity: .85; }
+.dc-corps { display: grid; gap: 12px; padding: 16px; }
+.dc-titre { font: 600 22px/1.1 var(--titre); }
+.dc-pas { display: flex; gap: 6px; }
+.dc-pas i { flex: 1; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--encre) 12%, transparent); }
+.dc-pas i:nth-child(-n+2) { background: var(--m); transition: background-color .4s var(--sortie); }
+.dc-bouton { justify-self: start; padding: 9px 16px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #fff; background: var(--m); transition: background-color .4s var(--sortie); }
+.dc-teintes { display: flex; gap: 10px; }
+.dc-teintes button { width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--m); box-shadow: 0 0 0 3px var(--tf), 0 0 0 4px color-mix(in srgb, var(--encre) 16%, transparent); transition: transform .2s var(--sortie), box-shadow .2s; }
+html[data-theme='nuit'] .dc-teintes button { box-shadow: 0 0 0 3px var(--fond), 0 0 0 4px color-mix(in srgb, var(--encre) 20%, transparent); }
+.dc-teintes button[aria-checked='true'] { box-shadow: 0 0 0 3px var(--tf), 0 0 0 5px var(--m); }
+html[data-theme='nuit'] .dc-teintes button[aria-checked='true'] { box-shadow: 0 0 0 3px var(--fond), 0 0 0 5px var(--m); }
+.dc-teintes button:active { transform: scale(.94); }
+.dc-teintes button:focus-visible { outline: 2px solid var(--encre); outline-offset: 6px; }
+
+@media (max-width: 900px) {
+  .atouts2-grille > .atout2:nth-child(n) { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) !important; }
+  .atouts2-grille > .atout2:nth-child(n) > * { grid-column: 1 !important; grid-row: auto !important; }
+  .atouts2-grille > .atout2:nth-child(n) > .atout2-demo { margin-top: 8px; }
+  .atouts2-grille > .atout2-villes:nth-child(n) { padding: clamp(20px, 4vw, 28px); }
+  .atout2-villes .villes-cadre { height: 340px !important; }
+}
+@media (max-width: 560px) { .atout2-villes .villes-cadre { height: 300px !important; padding: 16px !important; } }
+@media (prefers-reduced-motion: reduce) { .dc-barre, .dc-bouton, .dc-pas i { transition: none; } }
+/* Les paragraphes des exemples ne suivent pas la règle générale des tuiles. */
+.atout2 .atout2-demo p { max-width: none; font-size: inherit; }
+.atout2 .dm-bulle { font-size: 14.5px; }
+.atout2 .dm-eux { color: var(--encre); }
+.atout2 .dm-nous { color: #fff; }
+.atout2 .dc-barre { color: #fff; }
+.atout2 .dc-barre b { color: #fff; }
+.atout2 .de-etat, .atout2 .df-etat { font-size: 13px; }
+/* Tuiles larges : le texte reste groupé en haut, l'exemple centré à côté. */
+.atouts2-grille > .atout2:is([data-ton='bleu'], [data-ton='violet'], [data-ton='turquoise']) { grid-template-rows: auto auto 1fr; }
+@media (max-width: 900px) { .atouts2-grille > .atout2:nth-child(n) { grid-template-rows: none; } }
